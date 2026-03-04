@@ -1,0 +1,43 @@
+\chapter{Introdução}\label{cap:introducao}
+
+A automação residencial tem se expandido rapidamente nas últimas décadas, impulsionada pela popularização da Internet das Coisas (IoT) e pelo interesse crescente em soluções que promovam conforto, segurança e eficiência energética. No entanto, apesar do avanço de protocolos modernos como Zigbee, Z-Wave, Thread, BLE e, mais recentemente, o padrão Matter, uma parte significativa dos dispositivos instalados hoje em residências permanece baseada em tecnologias legadas de rádio frequência (RF) na faixa de 433 MHz, utilizados em controles de portões, sensores, alarmes e interruptores sem fio. Essa faixa opera em bandas ISM (Industrial, Scientific and Medical), sendo de uso livre e de baixo custo, o que explica sua adoção massiva por fabricantes  \cite{DavidAlandeOliveiraFerreira2018}.
+
+Dispositivos que operam em 433 MHz geralmente utilizam protocolos simples baseados em modulação OOK/ASK, com formatos de mensagem classificados como fixed code (código fixo) ou rolling code (código rolante). Em sistemas fixed code, o transmissor envia sempre a mesma sequência de bits, o que reduz o custo, mas também expõe vulnerabilidades como clonagem de sinais e ataques de repetição. Já sistemas rolling code utilizam algoritmos que geram uma nova palavra-código a cada transmissão, como no protocolo KeeLoq, amplamente estudado devido às suas fragilidades criptográficas \cite{Ghanem2022}.
+Embora o rolling code represente um avanço em segurança, ambos os protocolos compartilham uma limitação: não oferecem interoperabilidade nativa com plataformas de automação modernas.
+
+Em nosso cotidiano, temos uma faixa bem conhecida que também não é licenciada: 2.4 GHz. No entanto, temos muitos dispositivos sendo usados neste espectro, o que o torna extremamente ocupado e ruidoso. A literatura demonstra que dispositivos Sub-GHz apresentam menor atenuação, maior alcance e menor consumo de energia em comparação às frequências mais altas, como 2,4 GHz, sendo ideais para sensores de baixo custo em ambientes residenciais \cite{DavidAlandeOliveiraFerreira2018}.
+Estudos recentes também mostram que redes baseadas em 433 MHz podem operar com confiabilidade aceitável, mesmo em ambientes com múltiplos obstáculos físicos, justamente pela maior penetração do sinal \cite{Ghanem2022}.
+
+Nos últimos anos, a fragmentação tecnológica na área de IoT intensificou-se exponencialmente.
+Cada fabricante tende a adotar seus próprios padrões, resultando em ecossistemas fechados e incompatíveis entre si \cite{Mota2024}. 
+O problema surge quando esses dispositivos precisam integrar-se a ecossistemas modernos, compostos por assistentes virtuais (Alexa, Google Home) e hubs inteligentes que utilizam protocolos seguros e padronizados, como o Matter. 
+A ausência de interoperabilidade direta cria a necessidade de gateways proprietários, geralmente limitados, caros ou dependentes de múltiplos aplicativos, fragmentando a experiência do usuário e dificultando a adoção da automação residencial em larga escala.
+
+Diante desse cenário, este trabalho propõe o desenvolvimento de um gateway físico baseado em ESP32 e transceptor CC1101, acompanhado de um aplicativo móvel responsável por configurar e mapear dispositivos RF legados ao ecossistema Matter. Neste projeto, o usuário define explicitamente no aplicativo:
+\begin{itemize}
+    \item o tipo de protocolo (fixed code ou rolling code);
+    \item o tipo de dispositivo (ex.: portão, interruptor, tomada);
+    \item o modo de operação do gateway (escuta ou emissão);
+    \item e a associação a um endpoint Matter correspondente.
+\end{itemize}
+
+Essa abordagem oferece maior controle, reduz a complexidade na implementação e evita interpretações incorretas de protocolos RF proprietários. A integração Matter é realizada utilizando a pilha esp-matter, garantindo compatibilidade com assistentes virtuais e hubs contemporâneos. A adoção do Matter é reforçada pela literatura como um passo fundamental para a padronização e interoperabilidade da IoT doméstica \cite{Zegeye2023}. % revisar certinho em que ponto colocar melhor essa ref
+
+Este trabalho, portanto, busca responder ao seguinte problema de pesquisa: Como integrar dispositivos RF legados baseados em fixed code e rolling code a ecossistemas modernos compatíveis com Matter utilizando um gateway configurável e um aplicativo de suporte?
+
+A relevância científica e tecnológica deste estudo está na criação de um sistema capaz de modernizar dispositivos RF amplamente presentes em residências sem exigir sua substituição — promovendo sustentabilidade, redução de custos e acessibilidade tecnológica.
+A metodologia empregada combina Pesquisa \& Desenvolvimento (P\&D) e avaliação experimental, envolvendo:
+
+\begin{enumerate}
+    \item projeto e construção do hardware (ESP32 + CC1101);
+    \item implementação de firmware compatível com fixed e rolling code;
+    \item desenvolvimento de aplicativo móvel para configuração;
+    \item integração Matter utilizando esp-matter;
+    \item testes funcionais com dispositivos reais e assistentes comerciais.
+\end{enumerate}
+
+Os resultados documentados na literatura sobre vulnerabilidades de rolling code, desempenho de sistemas 433 MHz e limitações de modelos proprietários reforçam a importância de soluções abertas e configuráveis. 
+Assim, o gateway desenvolvido neste trabalho representa uma alternativa prática e aderente às tendências atuais da automação residencial.
+
+
+% escrever sobre os resultados

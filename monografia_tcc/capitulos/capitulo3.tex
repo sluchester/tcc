@@ -1,0 +1,50 @@
+\chapter{Desenvolvimento}\label{cap:desenvolvimento}
+
+\section{Desenvolvimento da Solução Proposta}
+\label{desenvolvimento_solucao}
+
+Este capítulo detalha a metodologia de projeto e as etapas de engenharia para a construção do Gateway de Integração. A solução proposta atua como uma ponte lógica e física (\textit{Matter Bridge}) entre dispositivos de rádio frequência (RF) legados e ecossistemas de casa inteligente baseados em IP.
+
+\subsection{Arquitetura do Sistema}
+A arquitetura do sistema é composta por três camadas principais: a Camada de Borda (Dispositivos RF), a Camada de Intermediação (o Gateway Proposto) e a Camada de Aplicação (Ecossistema Matter).
+
+O Gateway opera interceptando sinais de RF na frequência de 433 MHz modulares em OOK/ASK. O firmware do dispositivo processa esses sinais, identifica o protocolo (Fixed ou Rolling Code) e consulta uma tabela interna de mapeamento. Se o sinal for reconhecido, o Gateway traduz o evento para um comando Matter (ex: atualizar o atributo \textit{OnOff} de um cluster) e o envia via Wi-Fi para o controlador Matter da rede (como um Google Nest ou Amazon Echo) \cite{Zegeye2023}. O fluxo inverso também é verdadeiro: comandos recebidos via Matter acionam o transmissor RF para controlar atuadores legados.
+
+\subsection{Especificação de Hardware}
+Para atender aos requisitos de processamento da pilha Matter e à manipulação de sinais de rádio em tempo real, foram selecionados os seguintes componentes:
+
+\begin{itemize}
+    \item \textbf{Microcontrolador (SoC):} Será utilizado o \textbf{ESP32} da Espressif. A escolha justifica-se pelo suporte nativo a Wi-Fi e Bluetooth Low Energy (BLE) — essencial para o comissionamento Matter — e pela arquitetura \textit{dual-core} que permite dedicar um núcleo ao gerenciamento da conexão IP e outro ao processamento de interrupções de RF, garantindo baixa latência \cite{Mota2024}.
+    \item \textbf{Transceptor de RF:} Será empregado o módulo \textbf{CC1101} da Texas Instruments. Diferente de receptores regenerativos baratos e ruidosos, o CC1101 é um transceptor sub-1GHz configurável via interface SPI. Ele permite ajuste fino da frequência central (433.92 MHz), largura de banda e filtragem digital da modulação OOK, mitigando a suscetibilidade a ruídos descrita na literatura \cite{Li2015}.
+\end{itemize}
+
+\subsection{Desenvolvimento de Firmware}
+O firmware será desenvolvido sobre o \textit{framework} ESP-IDF, integrando a pilha \texttt{esp-matter}. A lógica de software será dividida em dois blocos funcionais:
+
+\subsubsection{Motor de Decodificação RF}
+Um serviço de "escuta" operará em segundo plano, monitorando o pino de dados do CC1101. Algoritmos específicos serão implementados para identificar os padrões de temporização (preâmbulo e largura de pulso):
+\begin{itemize}
+    \item \textbf{Fixed Code:} Decodificação baseada na largura de pulso (ex: protocolos HT12E/PT2262), convertendo o sinal em uma \textit{string} hexadecimal única.
+    \item \textbf{Rolling Code:} Implementação de captura da porção pública do sinal (número de série) e, quando possível, da porção cifrada para identificação única do transmissor, contornando a necessidade de descriptografia completa para fins de acionamento simples, focando na identificação do evento de transmissão \cite{Ghanem2022}.
+\end{itemize}
+
+\subsubsection{A Ponte Matter (Matter Bridge)}
+Utilizando o modelo de dispositivo \textit{Bridge} da especificação Matter, o firmware criará dinamicamente "Endpoits Virtuais". Cada dispositivo RF cadastrado (ex: um sensor de porta) será instanciado no software como um nó virtual com seus respectivos \textit{Clusters} (ex: \textit{Boolean State Cluster} para sensores de contato). A pilha \texttt{esp-matter} gerenciará toda a criptografia, descoberta mDNS e comunicação IPv6 com a rede doméstica \cite{Mota2024}.
+
+\subsection{Aplicativo de Configuração e Mapeamento}
+Para viabilizar a usabilidade, será desenvolvido um aplicativo móvel (Android/iOS) que se comunica com o Gateway via Bluetooth ou rede local. Este aplicativo permitirá ao usuário:
+\begin{enumerate}
+    \item Colocar o Gateway em "Modo de Aprendizagem" para capturar um sinal RF existente.
+    \item Definir o tipo de dispositivo capturado (Lâmpada, Tomada, Sensor, Portão).
+    \item Realizar o mapeamento lógico: "O sinal RF hexadecimal \texttt{0xA1B2} corresponde ao Endpoint Matter 2".
+\end{enumerate}
+Esta abordagem desacopla a complexidade do protocolo RF da interface do usuário final, resolvendo o problema de fragmentação de aplicativos proprietários \cite{Belli2024}.
+
+\subsection{Validação Experimental}
+O projeto será validado através de um cenário de teste real composto por:
+\begin{itemize}
+    \item \textbf{Dispositivos Legados:} Um controle remoto de portão (Rolling Code 433 MHz) e um sensor de abertura de porta genérico (Fixed Code).
+    \item \textbf{Ecossistema Matter:} Um Hub comercial (ex: Google Nest Hub ou Amazon Echo Dot compatível com Matter) e um smartphone com o aplicativo Google Home/Alexa.
+\end{itemize}
+
+Serão medidos o tempo de resposta (latência entre o clique físico no controle RF e a notificação no assistente de voz) e a estabilidade da conexão (taxa de sucesso em 100 acionamentos consecutivos), conforme metodologias de análise de desempenho em redes de automação \cite{Ouldzira2019}.

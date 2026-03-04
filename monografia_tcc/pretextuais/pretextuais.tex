@@ -1,0 +1,152 @@
+%-----------------------------------------------%
+% Folha de rosto
+% (o * indica que haverá a ficha bibliográfica)
+%-----------------------------------------------%
+% \imprimirfolhaderosto*
+\imprimirfolhaderosto
+%-----------------------------------------------%
+
+%-----------------------------------------------%
+% ficha bibliográfica
+%
+% Pegue com a Biblioteca do IFSC um PDF com a
+% ficha correta, salve o arquivo no diretório
+% deste projeto e descomente as linhas abaixo
+% \begin{fichacatalografica}
+%     \includepdf{ficha-catalografica.pdf}
+% \end{fichacatalografica}
+%-----------------------------------------------%
+
+%-----------------------------------------------%
+
+
+%-----------------------------------------------%
+% folha de aprovação
+%-----------------------------------------------%
+% \begin{folhadeaprovacao}
+
+%     \begin{center}
+%         {\ABNTEXchapterfont\large\imprimirautor}
+
+%         \vspace*{\fill}\vspace*{\fill}
+%         \begin{center}
+%             \ABNTEXchapterfont\Large\imprimirtitulo
+%         \end{center}
+%         \vspace*{\fill}
+
+%         \imprimirtextoaprovacao
+
+%         \vspace*{1cm}
+
+%         \imprimirlocal, 8 de agosto de 2024:
+
+%         \vspace*{\fill}
+%     \end{center}
+
+%     % Alterando o espaço para assinatura de 0.7cm para 1.5cm
+%     \setlength{\ABNTEXsignskip}{1.5cm}
+
+%     \assinatura{\textbf{\imprimirorientador} \\ Orientador\\Instituto Federal de Santa Catarina}
+%     \assinatura{\textbf{Professor Fulano, Dr.} \\ Instituto Federal de Santa Catarina }
+%     \assinatura{\textbf{Professora Fulana, Dra. } \\ Instituto Federal de Santa Catarina}
+%     % \assinatura{\textbf{Professor Beltrano, Dr.} \\ Instituto Z}
+
+%     \vspace*{1cm}
+
+% \end{folhadeaprovacao}
+%-----------------------------------------------%
+
+
+%-----------------------------------------------%
+% Dedicatória
+%-----------------------------------------------%
+% \begin{dedicatoria}
+%     \vspace*{\fill}
+%     \begin{flushright}
+%     \noindent
+%     \textit{ Este trabalho é dedicado às crianças adultas que,\\
+%     quando pequenas, sonharam em se tornar cientistas.}\vspace*{2cm}
+%     \end{flushright}
+%  \end{dedicatoria}
+
+%-----------------------------------------------%
+
+
+%-----------------------------------------------%
+% Agradecimentos
+%-----------------------------------------------%
+% \begin{agradecimentos}
+%     Os agradecimentos principais são direcionados à Gerald Weber, Miguel Frasson,
+%     Leslie H. Watter, Bruno Parente Lima, Flávio de Vasconcellos Corrêa, Otavio Real
+%     Salvador, Renato Machnievscz\footnote{Os nomes dos integrantes do primeiro
+%     projeto abn\TeX\ foram extraídos de
+%     \url{http://codigolivre.org.br/projects/abntex/}} e todos aqueles que
+%     contribuíram para que a produção de trabalhos acadêmicos conforme
+%     as normas ABNT com \LaTeX\ fosse possível.
+
+%     Agradecimentos especiais são direcionados ao Centro de Pesquisa em Arquitetura
+%     da Informação\footnote{\url{http://www.cpai.unb.br/}} da Universidade de
+%     Brasília (CPAI), ao grupo de usuários
+%     \emph{latex-br}\footnote{\url{http://groups.google.com/group/latex-br}} e aos
+%     novos voluntários do grupo
+%     \emph{\abnTeX}\footnote{\url{http://groups.google.com/group/abntex2} e
+%     \url{http://www.abntex.net.br/}}~que contribuíram e que ainda
+%     contribuirão para a evolução do \abnTeX.
+% \end{agradecimentos}
+%-----------------------------------------------%
+
+
+%-----------------------------------------------%
+% Epígrafe
+%-----------------------------------------------%
+% \begin{epigrafe}
+%     \vspace*{\fill}
+%     \begin{flushright}
+%         \textit{Sempre que te perguntarem se podes fazer um trabalho,\\
+%         respondas que sim e te ponhas em seguida a aprender como se faz.\\
+%         T. Roosevelt}
+%     \end{flushright}
+% \end{epigrafe}
+%-----------------------------------------------%
+
+
+%-----------------------------------------------%
+% Resumo e abstract
+%-----------------------------------------------%
+% ajusta o espaçamento dos parágrafos do resumo
+\setlength{\absparsep}{18pt}
+\begin{resumo}
+    
+    A automação residencial tem evoluído rapidamente, exigindo interoperabilidade, segurança e usabilidade para integrar diferentes dispositivos de borda.
+    Muitos desses dispositivos, especialmente os que operam em RF na faixa de 433 MHz, utilizam tecnologias como \textit{fixed code} ou \textit{rolling code}, que são relativamente obsoletas e não se integram diretamente a ecossistemas modernos de automação, dependendo de dispositivos intermediários caros e de difícil configuração.
+    Este trabalho propõe o desenvolvimento de um gateway e de um aplicativo associado para automação residencial, com o objetivo de configurar, controlar e integrar dispositivos RF legados (fixed code ou rolling code) a plataformas modernas via Matter. 
+    O sistema permite que o usuário, por meio de um aplicativo móvel, defina o tipo de dispositivo, o modo de operação (modo escuta ou emissão) e associe o dispositivo a um endpoint Matter, eliminando a necessidade de múltiplos apps de fabricantes e facilitando a disseminação da automação.
+
+    O método adotado combina Pesquisa \& Desenvolvimento (P\&D) com avaliação experimental: desenvolvimento de hardware baseado em ESP32 e transceptor RF (433 MHz), firmware para suporte a fixed/rolling code, e aplicativo de configuração; seguido por testes de integração com assistentes virtuais compatíveis com Matter.
+    Para a implementação, foi utilizada a pilha esp-matter para a integração Matter no ESP32; o rádio sub-GHz empregado foi baseado em um transceptor CC1101, configurado para modulações OOK/ASK típicas de 433 MHz.
+
+    Os resultados obtidos demonstram boa compatibilidade de dispositivos RF legados configurados via aplicativo e integração eficaz ao ecossistema Matter. 
+    Conclui-se que a solução é viável e oferece um caminho prático para modernizar dispositivos legados, contribuindo para maior acessibilidade e usabilidade em ambientes domésticos inteligentes.
+
+    \textbf{Palavras-chave}: Matter. Automação Residencial. RF. Interoperabilidade.
+\end{resumo}
+
+%-----------------------------------------------%
+\begin{resumo}[Abstract]
+\begin{otherlanguage*}{english}
+
+    Home automation has been rapidly evolving, demanding interoperability, security, and usability to integrate different edge devices. Many of these devices, especially those operating on RF in the 433 MHz band, use technologies such as fixed code or rolling code, which are relatively obsolete and do not integrate directly into modern automation ecosystems, relying on expensive and difficult-to-configure intermediary devices.
+
+    This work proposes the development of a gateway and an associated application for home automation, with the goal of configuring, controlling, and integrating legacy RF devices (fixed code or rolling code) into modern platforms via Matter. The system allows the user, through a mobile application, to define the device type, the mode of operation (listening mode or emission mode), and associate the device with a Matter endpoint, eliminating the need for multiple manufacturer apps and facilitating the dissemination of automation.
+
+    The method adopted combines Research \& Development (R\&D) with experimental evaluation: development of hardware based on ESP32 and an RF transceiver (433 MHz), firmware for fixed/rolling code support, and a configuration application; followed by integration tests with Matter-compatible virtual assistants. For implementation, the esp-matter stack was used for Matter integration on the ESP32; the sub-GHz radio employed was based on a CC1101 transceiver, configured for typical OOK/ASK modulations at 433 MHz.
+
+    The results obtained demonstrate good compatibility of legacy RF devices configured via the application and effective integration into the Matter ecosystem. It is concluded that the solution is viable and offers a practical path to modernize legacy devices, contributing to greater accessibility and usability in smart home environments.
+    
+\vspace{\onelineskip}
+
+\noindent
+\textbf{Keywords}: Matter. Home Automation. RF. Interoperability.
+\end{otherlanguage*}
+\end{resumo}
+%-----------------------------------------------%
