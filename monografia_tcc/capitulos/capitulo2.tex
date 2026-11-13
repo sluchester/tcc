@@ -1,246 +1,176 @@
-\chapter{Fundamentação teórica}\label{cap:fundamentacao}
+\chapter{Fundamentação teórica}
+\label{cap:fundamentacao}
 
-\section{O Espectro de Frequência}
+Este capítulo apresenta os conceitos necessários para compreender a solução proposta neste trabalho. Inicialmente, são
+discutidos o contexto regulatório do espectro de radiofrequências e as características da operação na região de 433 MHz. Em 
+seguida, são apresentadas as técnicas de modulação ASK e OOK e o princípio de funcionamento dos sistemas baseados em código 
+fixo, incluindo suas limitações de segurança. Por fim, são abordados o problema da interoperabilidade em automação residencial, 
+o protocolo Matter, o conceito de ponte Matter e a utilização da plataforma esp-matter como base para a integração desenvolvida.
+
+\section{Espectro de radiofrequência e contexto regulatório}
 \label{o_espectro_frequencia}
 
-\subsection{Contexto Histórico e Necessidade de Ordem}
-\label{contexto_historico_nece}
+O espectro de radiofrequências corresponde à parcela do espectro eletromagnético empregada em sistemas de radiocomunicação. Por constituir um recurso compartilhado, sua utilização deve ser organizada de modo a possibilitar a coexistência entre diferentes serviços e reduzir a ocorrência de interferências prejudiciais.
 
-Após a descoberta física das ondas eletromagnéticas por Maxwell e Hertz, houve um grande desenvolvimento de tecnologias de comunicação, começando pelo telégrafo sem fio e pelo rádio. Percebeu-se rapidamente que o espectro é um recurso natural finito e escasso. Se duas emissoras tentassem transmitir na mesma frequência na mesma região, o resultado seria ruído e inutilidade para ambas.
+No Brasil, a administração do espectro de radiofrequências é responsabilidade da Agência Nacional de Telecomunicações (Anatel). Além da atribuição e destinação das faixas de frequência, a Agência estabelece condições técnicas de utilização, requisitos para equipamentos e procedimentos relacionados à avaliação da conformidade e à homologação de produtos de telecomunicações.
 
-Foi essa necessidade de evitar o caos de interferências que transformou o espectro de uma curiosidade científica em um ativo estatal altamente regulado, exigindo coordenação não apenas entre vizinhos, mas também entre nações.
+Para aplicações de baixa potência e curto alcance, uma categoria importante é a dos equipamentos de radiocomunicação de radiação restrita. Esses equipamentos podem operar sem que cada usuário obtenha individualmente uma autorização para uso da radiofrequência, desde que sejam atendidas as condições técnicas e os limites estabelecidos pela regulamentação aplicável \cite{Anatel2017, Anatel2018}.
 
-\subsection{A ITU (União Internacional de Telecomunicações)}
-\label{a_itu}
+\subsection{Operação na região de 433 MHz}
+\label{operacao_433mhz}
 
-A ITU (\textit{International Telecommunication Union}) é a agência especializada das Nações Unidas para tecnologias da informação e comunicação. Fundada em 1865 (originalmente para o telégrafo), é a organização internacional mais antiga em operação técnica \cite{Schuster2015}.
+A região próxima de 433 MHz é empregada por diferentes dispositivos de baixa potência, incluindo controles remotos, sensores, sistemas de alarme e equipamentos de automação. No Brasil, sua utilização por equipamentos de radiação restrita deve observar os requisitos técnicos estabelecidos pela Anatel.
 
-A ITU coordena o uso global do espectro de radiofrequência e as órbitas dos satélites. 
-O objetivo é garantir que os serviços de comunicação funcionem sem interferência cruzada entre países.
-Ela divide o mundo em três regiões administrativas (o Brasil está na Região 2, Américas). 
-Através das "Conferências Mundiais de Radiocomunicação", a ITU revisa e atualiza o Regulamento de Rádio, um tratado internacional que harmoniza quais faixas de frequência devem ser usadas para quais propósitos (ex: reservar uma faixa específica globalmente para comunicações marítimas de socorro) \cite{Schuster2015}.
+O Ato nº 14.448, de 4 de dezembro de 2017, estabelece condições de operação para equipamentos de radiação restrita e contempla a operação entre 433 MHz e 435 MHz, sujeita aos limites de emissão definidos pela regulamentação \cite{Anatel2018}. Dessa forma, a utilização dessa região do espectro no presente trabalho não deve ser interpretada simplesmente como consequência de uma classificação internacional de banda ISM, mas como uma aplicação de radiofrequência submetida às condições regulatórias brasileiras para equipamentos de baixa potência.
 
-\subsection{A Anatel e a Regulação no Brasil}
-\label{anatel_regulacao_brasil}
+A frequência de 433,92 MHz aparece com frequência em equipamentos comerciais destinados a aplicações de curto alcance. Entretanto, a frequência efetivamente observada em um equipamento real pode apresentar pequenos desvios em relação ao valor nominal em função das características do transmissor, do oscilador utilizado e das tolerâncias de fabricação. A caracterização experimental desse comportamento constitui, portanto, parte relevante da avaliação de um sistema destinado a receber e retransmitir sinais de dispositivos comerciais.
 
-No Brasil, a Anatel (Agência Nacional de Telecomunicações) é responsável por administrar o espectro, seguindo as diretrizes macro da ITU, mas adaptando-as à realidade nacional \cite{ANATEL2025}.
+\section{Sistemas de radiofrequência em 433 MHz aplicados à automação residencial}
+\label{sistemas_433mhz_automacao}
 
-Segundo a Lei Geral de Telecomunicações, o espectro é classificado como um bem público e limitado. 
-A principal ferramenta da Anatel é o Plano de Atribuição, Destinação e Distribuição de Faixas de Frequências (PDFF). 
-Este documento técnico define o "zoneamento" do espectro no Brasil, especificando o que pode operar em cada faixa disponível \cite{ANATEL2025}.
+Sistemas de comunicação na região de 433 MHz são utilizados em aplicações nas quais pequenas quantidades de informação precisam ser transmitidas sem fio com baixa complexidade de hardware. \cite{DavidAlandeOliveiraFerreira2018} avaliaram módulos de RF em 433 MHz empregados em um protótipo de monitoramento residencial, considerando aspectos como transmissão, perdas de sinal e viabilidade de utilização em dispositivos relacionados à Internet das Coisas. \cite{Ouldzira2019} também demonstraram a utilização de comunicação em 433 MHz em um sistema de monitoramento remoto baseado em dispositivos embarcados.
 
-A Anatel não apenas vende o direito de uso (através de leilões, como o do 5G), mas também monitora o uso eficiente desse recurso. 
-Ela possui, também, poder de polícia para fiscalizar e punir emissões piratas ou equipamentos que causem interferência em serviços críticos, como a aviação ou a segurança pública \cite{ANATEL2025}.
+Em aplicações residenciais, a informação transmitida geralmente corresponde a eventos ou estados relativamente simples, como o acionamento de um botão, a abertura de um sensor ou a solicitação de mudança de estado de um atuador. Essa característica possibilita a utilização de taxas de transmissão reduzidas e de técnicas de modulação relativamente simples.
+
+O alcance efetivamente obtido por um sistema de 433 MHz, entretanto, não depende apenas da frequência utilizada. Potência transmitida, sensibilidade do receptor, ganho e orientação das antenas, obstáculos, interferências, largura de banda e características construtivas do ambiente influenciam diretamente o enlace. Dessa forma, valores de alcance encontrados na literatura ou especificados por fabricantes não devem ser tratados como propriedades universais da faixa de 433 MHz, sendo necessária a caracterização das condições específicas de cada aplicação \cite{DavidAlandeOliveiraFerreira2018}.
+
+Outra característica relevante dos dispositivos legados é que muitos deles foram projetados para executar uma função específica entre um transmissor e um receptor, sem a preocupação de integrar-se a uma rede doméstica IP. Consequentemente, mesmo quando continuam funcionais, esses equipamentos não possuem mecanismos nativos para serem descobertos ou controlados por plataformas modernas de automação residencial.
 
 
-\subsection{Classificação das Faixas e Usos Práticos}
-\label{classificacao_faixas_usos_praticos}
+\section{Modulação digital em sistemas de baixa potência}
+\label{modulacao_digital_baixa_potencia}
 
-O espectro de frequência brasileiro é segmentado em bandas, onde cada uma tem um uso predominante. Abaixo estão as principais faixas utilizadas no cotidiano \cite{Teleco2022}:
-\begin{itemize}
-    \item VHF (Very High Frequency - 30 a 300 MHz): Devido ao seu longo alcance, é usada para Rádio FM (88-108 MHz), comunicação aeronáutica (torre-avião) e serviços marítimos.
-    \item UHF (Ultra High Frequency - 300 MHz a 3 GHz): TV Digital, Celular (4G/LTE), ISM (Industrial, Scientific, Medical)
-    \item SHF (Super High Frequency - 3 a 30 GHz): 5G e Satélites.
-\end{itemize}
+A modulação é o processo pelo qual uma característica de uma onda portadora é alterada de acordo com a informação a ser transmitida. Em sistemas digitais de baixa complexidade, técnicas baseadas na variação da amplitude são comuns devido à simplicidade do transmissor e do receptor.
 
-\section{Modulação Digital em Sistemas de Baixa Potência}
-\label{modulacao_digital}
+Entre essas técnicas encontram-se o \textit{Amplitude Shift Keying} (ASK) e o \textit{On-Off Keying} (OOK), utilizados em diferentes aplicações de radiofrequência na região de 433 MHz \cite{DavidAlandeOliveiraFerreira2018,Li2015}.
 
-A escolha da técnica de modulação é crítica em sistemas de automação e monitoramento sem fio, pois impacta diretamente a complexidade do transceptor, a eficiência espectral e, fundamentalmente, o consumo de energia. Dispositivos que operam na faixa ISM de 433 MHz frequentemente adotam modulações de amplitude devido à simplicidade de implementação em hardware \cite{DavidAlandeOliveiraFerreira2018}.
 
 \subsection{Amplitude Shift Keying (ASK)}
 \label{ask}
 
-A modulação ASK (\textit{Amplitude Shift Keying}) altera a amplitude da onda portadora para representar os dados digitais, mantendo a frequência e a fase constantes. Em implementações práticas de baixo custo, como sensores de monitoramento residencial, o sinal é modulado para ser transmitido na frequência de 433,92 MHz, onde a simplicidade do circuito receptor (frequentemente super-regenerativo ou super-heteródino simples) reduz o custo final do dispositivo \cite{DavidAlandeOliveiraFerreira2018}. Embora funcional, a modulação ASK pura é suscetível a variações de ganho e ruídos de amplitude, o que pode degradar a relação sinal-ruído (SNR) em ambientes ruidosos.
+No chaveamento por deslocamento de amplitude, ou ASK, diferentes valores de amplitude da portadora são empregados para representar símbolos digitais. A frequência nominal da portadora permanece essencialmente constante durante a transmissão, enquanto sua amplitude é modificada de acordo com a informação transmitida.
+
+A simplicidade dessa abordagem permite a construção de transmissores de baixo custo e baixa complexidade. Entretanto, como a informação está associada à amplitude recebida, variações provocadas pelo canal, por interferência ou por ruído também podem influenciar o processo de detecção.
+
+Em aplicações como as estudadas neste trabalho, a importância da ASK está principalmente em constituir a família de modulações à qual pertence a OOK, técnica particularmente comum em transmissores simples de baixa potência.
 
 \subsection{On-Off Keying (OOK)}
 \label{ook}
 
-A técnica OOK (\textit{On-Off Keying}) é a forma mais simples de ASK e a predominante em dispositivos legados de 433 MHz, como controles de portão e sensores de pressão de pneus (TPMS). No OOK, a presença da portadora representa o bit '1' e a ausência representa o bit '0'.
+A modulação OOK pode ser compreendida como um caso particular de ASK no qual os símbolos são representados pela presença ou ausência da portadora. Assim, durante determinados intervalos a portadora é transmitida e, durante outros, sua transmissão é interrompida ou significativamente reduzida.
 
-Estudos focados em transmissores de ultra-baixa potência demonstram que a modulação OOK é ideal para sistemas alimentados por bateria (ou \textit{batteryless}) devido à sua eficiência energética superior. Um transmissor OOK consome potência significativa apenas durante a transmissão do bit '1'; durante o bit '0', o amplificador de potência (PA) e partes do sintetizador de frequência podem ser desligados ou colocados em modo de espera profundo \cite{Li2015}.
+Essa característica simplifica a implementação do transmissor e pode reduzir o consumo energético, razão pela qual a técnica é utilizada em diferentes aplicações alimentadas por bateria. \cite{Li2015}, por exemplo, apresentam um transmissor de baixa potência em 433 MHz baseado em OOK destinado a um sistema de monitoramento de pressão de pneus.
 
-\begin{itemize}
-    \item \textbf{Eficiência Energética:} Em projetos de transmissores para sistemas de monitoramento (como TPMS), a arquitetura de modulação direta via PLL (\textit{Phase-Locked Loop}) combinada com OOK permite correntes de operação muito baixas (na ordem de 10mA para -10dBm de potência de saída), viabilizando o uso de baterias de botão por longos períodos \cite{Li2015}.
-    \item \textbf{Desempenho Prático:} Testes experimentais em protótipos de monitoramento doméstico confirmam que, apesar da simplicidade, a modulação OOK oferece um alcance satisfatório (até 45m em ambientes com obstáculos) e uma taxa de transmissão adequada para comandos simples e leituras de sensores, que geralmente requerem baixo \textit{throughput} (taxas de dados baixas, tipicamente em torno de 9.6 kbps a 30 kbps) \cite{Ouldzira2019, DavidAlandeOliveiraFerreira2018, Li2015}.
-\end{itemize}
+Para a recepção de comandos digitais, a informação relevante pode ser obtida a partir da sequência temporal de intervalos em que a portadora está presente e ausente. Diferentes durações de pulsos e espaços podem representar símbolos distintos, sincronização, preâmbulos ou separação entre quadros.
 
-Contudo, a literatura aponta limitações. A modulação OOK apresenta um desempenho inferior em termos de rejeição de ruído comparada a modulações de frequência (FSK). Além disso, a presença de componentes de corrente contínua (DC offset) no esquema de modulação pode levar a uma taxa de erro de bit (BER) relativamente mais alta se não houver um condicionamento adequado do sinal no receptor \cite{Li2015}. A arquitetura proposta neste trabalho, utilizando um transceptor CC1101, visa mitigar essas limitações através de filtragem digital e tratamento de sinal mais robusto do que os receptores regenerativos analógicos tradicionais.
+Esse comportamento é particularmente relevante para o gateway desenvolvido neste trabalho, pois permite que o sinal demodulado seja analisado no domínio do tempo, possibilitando o reconhecimento de sequências previamente cadastradas sem que seja necessário reproduzir toda a cadeia analógica utilizada originalmente pelo controle remoto.
 
+\section{Código fixo em sistemas RF legados}
+\label{codigo_fixo}
 
-\section{A Faixa ISM}
-\label{faixa_ism}
+A modulação determina como os símbolos são transportados pela onda de radiofrequência, mas não define, por si só, o significado do conteúdo transmitido. Sobre a modulação existe uma estrutura lógica que estabelece os padrões correspondentes a identificadores, funções e comandos.
 
-As faixas ISM (Industrial, Scientific and Medical) são porções do espectro de radiofrequência reservadas internacionalmente para uso não comercial de RF (Radiofrequência), destinadas originalmente a equipamentos industriais, científicos e médicos, e não para telecomunicações.
-Com o tempo, engenheiros perceberam que essas faixas, por serem "livres" e não exigirem uma licença estatal cara para operar, eram perfeitas para comunicações de curto alcance e baixa potência. Foi assim que tecnologias como Wi-Fi e Bluetooth nasceram: elas foram projetadas para operar no meio do "ruído" das faixas ISM, usando técnicas robustas de modulação para sobreviver à interferência. Por isso, hoje, elas são a "espinha dorsal" da Internet das Coisas (IoT) e das redes domésticas \cite{AndreWilsonLopesBezerra2017}.
+Nos sistemas denominados de código fixo, uma determinada função é associada a um padrão lógico que permanece invariável entre acionamentos equivalentes. Dessa forma, quando o mesmo comando é solicitado repetidamente, o receptor espera reconhecer novamente o mesmo código ou uma representação logicamente equivalente dele.
 
-No Brasil, o uso dessas faixas é regulado pela Anatel sob a categoria de "Equipamentos de Radiocomunicação de Radiação Restrita". As normas principais são: 
+\cite{Ghanem2022}, ao analisar sistemas de acionamento remoto, descreve uma geração de controles baseada em código fixo na qual o transmissor envia um código previamente definido e o receptor executa a operação quando reconhece esse valor. Em implementações desse tipo, a ausência de um elemento variável associado a cada nova transmissão permite que uma mensagem válida seja observada e posteriormente reproduzida.
 
-\begin{itemize}
-    \item Resolução nº 680/2017: define o que é radiação restrita e as faixas de frequência com limitação de potência \cite{Anatel2017}.
-    \item Ato nº 14448/2017 (atualização, Ato 915/2024): regula os requisitos técnicos dos equipamentos de radiocomunicação de radiação restrita \cite{Anatel2018}.
-\end{itemize}
+\subsection{Repetibilidade e identificação dos comandos}
+\label{repetibilidade_identificacao_comandos}
 
-Dentre as bandas de frequência mais usadas, estão as de 433 MHz, 915 MHz e de 2.4 GHz. 
-Cada uma dessas possui suas aplicações e tecnologias. 
-A banda de 915 MHz é praticamente exclusiva para o mercado norte-americano para equipamentos de controle remoto industriais, onde é usada a técnica FHSS (Frequency-Hopping Spread Spectrum). 
-Já a banda de 2.4 GHz é mais curta, tornando-se adequada para ambientes internos. 
-No entanto, ela foi padronizada globalmente e utilizada como base para a construção de tecnologias como Bluetooth, Wi-Fi, Zigbee, etc, tornando-a muito poluída e sensível a interferências \cite{NorahHuang2023}.
-Por isso, para este trabalho, será estudada uma aplicação na banda ISM de 433 MHz \cite{tele-radio2020}.
+Para a proposta deste trabalho, a repetibilidade é uma característica fundamental. Um gateway pode observar uma transmissão durante uma etapa de configuração, armazenar sua representação e associá-la a uma determinada função, por exemplo, ligar ou desligar um equipamento.
 
-\subsection{A banda de 433MHz}
-\label{banda_dos_433MHz}
+Posteriormente, uma nova transmissão recebida pode ser comparada com os padrões previamente cadastrados. Se houver correspondência, o gateway pode relacionar o sinal recebido ao dispositivo e à função configurados pelo usuário.
 
-A banda de 433MHz é bem utilizada na Europa, Oceania, América Latina e Ásia. 
-Possui um canal específico de 433.2MHz, e os seguintes são acrescentados em saltos de 25kHz para um total de 69 canais. Logo, de 433.2MHz para o próximo canal de 25kHz é 433.225MHz.
-Esta faixa é indicada para distâncias consideráveis de operação entre emissor e receptor. Em ambientes internos, mesmo quando houver sobreposição de sinal, o mecanismo de segurança interno dos dispositivos entraria em ação e bloquearia a operação, pois depende de um código único conhecido apenas entre o transmissor e o receptor \cite{tele-radio2020}.
+No fluxo inverso, a existência de um comando reproduzível possibilita que o gateway gere novamente a sequência correspondente quando uma ação for solicitada pelo ecossistema Matter. Essa propriedade permite investigar, no mesmo protótipo, tanto a integração no sentido RF–Matter quanto no sentido Matter–RF.
 
-\subsubsection{Vantagens da banda de 433MHz}
-\label{vantagens_banda_433MHz}
-A frequência de 433 MHz é uma das faixas mais populares dentro do espectro ISM, principalmente por ser bem regulamentada na Europa e na Ásia, que concentram boa parte do uso global \cite{DiMarket2025}.
-%incrementar com o link https://www.datainsightsmarket.com/reports/433mhz-wireless-module-1638138#toc (já add ao mendeley)
+A expressão “código fixo” não implica necessariamente que todas as amostras analógicas capturadas sejam numericamente idênticas. Pequenas variações temporais, ruído e tolerâncias dos componentes podem estar presentes. O caráter fixo refere-se à informação ou ao padrão lógico associado ao comando, que deve permanecer suficientemente estável para que o receptor o reconheça de forma repetitiva.
 
-O mercado internacional é inundado por uma vasta gama de dispositivos que operam nesta frequência devido à simplicidade de fabricação e ao baixíssimo custo dos componentes (transmissores e receptores) se comparado a protocolos mais complexos, como Zigbee, Z-Wave ou Wi-Fi \cite{Moeshouse2025}.
+\subsection{Limitações de segurança do código fixo}
+\label{limitacoes_seguranca_codigo_fixo}
 
-Uma das grandes vantagens da usabilidade do 433 MHz reside na física da onda de rádio: por ter uma frequência menor que o Wi-Fi (2.4 GHz) ou Zigbee, o sinal de 433 MHz possui um comprimento de onda maior, o que lhe confere uma excelente capacidade de penetração em obstáculos sólidos, como paredes de concreto e lajes. 
-Em ambientes abertos, o alcance de comunicação chega a 100 metros, e em ambientes com obstáculos, pode chegar até 45 metros.
-Além disso, a tecnologia consome pouquíssima energia, permitindo que sensores alimentados por pequenas baterias (como as de botão ou pilhas comuns) funcionem por meses ou anos sem manutenção \cite{Moeshouse2025}.
+A mesma característica que facilita a identificação e a reprodução de comandos também constitui uma limitação de segurança. Se uma transmissão válida puder ser capturada por um terceiro e reutilizada posteriormente, o sistema torna-se suscetível a ataques de repetição, ou replay attacks \cite{Ghanem2022}.
 
-\subsubsection{Desvantagens da banda de 433MHz}
-\label{desvantagens_banda_433MHz}
+Por essa razão, o objetivo deste trabalho não é aumentar a segurança criptográfica de dispositivos baseados em código fixo. O foco consiste em investigar sua interoperabilidade com plataformas modernas de automação. A utilização da solução em funções que envolvam controle de acesso ou outros requisitos elevados de segurança deve considerar essa limitação inerente à tecnologia utilizada pelo dispositivo legado.
 
-Uma das limitações mais críticas citadas nas análises comparativas de tecnologia \cite{Moeshouse2025} é a natureza unidirecional (\textit{simplex}) da maioria dos dispositivos de 433 MHz. Diferentemente de protocolos modernos como Zigbee ou Z-Wave, que formam uma malha (\textit{mesh}) e confirmam o recebimento dos pacotes, o controlador envia o comando, mas não recebe confirmação de execução. Se o sinal for perdido devido a interferências, o sistema de automação exibe um estado falso (ex: mostra uma luz como "desligada" quando ela permaneceu "ligada").
-
-A simplicidade dos protocolos é uma faca de dois gumes. Dispositivos genéricos e de baixo custo, como controles remotos e sensores simples, frequentemente utilizam \textit{Fixed Codes} (códigos fixos).
-\begin{itemize}
-    \item \textbf{Clonagem:} Sinais de código fixo podem ser facilmente capturados (\textit{sniffing}) e replicados por terceiros usando hardware barato, comprometendo a segurança de portões e alarmes \cite{Ghanem2022}.
-    \item \textbf{Falta de Criptografia:} A maioria dos sensores não implementa camadas de criptografia robustas, tornando a comunicação legível para qualquer receptor na mesma frequência\cite{Ghanem2022}.
-\end{itemize}
-
-% aprofundar mais sobre como funcionam os fixed codes e os rolling codes
-% pesquisar certinho a matéria do cara que fez como seria a cópia do código RTS da somfy
-% ver mais funcionamentos internos de cada um destes códigos
-
-\section{Aplicações}
-\label{aplicacoes}
-
-A versatilidade dos dispositivos que operam em 433 MHz é imensa, abrangendo desde aplicações domésticas simples até usos industriais leves, tais como:
-% 
-% cada um destes itens necessitam de referência?
-%
-\begin{itemize}
-    \item \textbf{Tomadas e módulos de relé:} tomadas plug-and-play, módulos de relé 12/220V, dimmers e atuadores de persiana controlados por RF 433 MHz.
-    \item \textbf{Interruptores de parede RF:} “wall switches” RF puros ou combinados RF + Wi-Fi, usados para iluminação, cortinas e ventiladores. % MOES
-    \item \textbf{Sensores de ambiente:} temperatura, umidade, chuva, vento e estação meteorológica completa na faixa de 433 MHz.
-    \item \textbf{Sensores de segurança:} abertura de porta/janela, movimento (PIR), vazamento de água, fumaça e sirenes sem fio.
-    \item \textbf{Controles remotos e chaves:} chaveiros, controles de 1 a 8 botões, usados para acionar cenas, alarmes ou módulos RF.
-\end{itemize}
-
-\subsection{Mercado Internacional}
-\label{mercado_internacional}
-
-Existem várias empresas estrangeiras de automação residencial com portfólio, utilizando rádio em torno de 433 MHz (incluindo 433,42 MHz) para persianas, cortinas e outros atuadores.
-\begin{itemize}
-    \item \textbf{Rollease Acmeda (Automate):} fabrica motores para persianas e cortinas com protocolo próprio ARC operando em 433 MHz, com hubs compatíveis com Alexa, Google e HomeKit.
-    \item \textbf{Nice / Elero:} fortes em motores para persianas e toldos, com rádios proprietários; muitos produtos operam em sub-GHz (incluindo faixas de 433 MHz em algumas linhas ou via interfaces compatíveis).
-    \item \textbf{Jarolift:} marca europeia bem difundida para motores de persiana e controles RF 433 MHz, com ampla compatibilidade listada em interfaces como AirSend.
-    \item \textbf{Nexa e KlikAanKlikUit:} ecossistemas de automação residencial em 433 MHz (interruptores, tomadas, módulos de persiana) usados com hubs multiprotocolo como Homey.
-    \item \textbf{MOES:} módulos e interruptores de cortina RF 433 MHz (muitas vezes combinados com Wi-Fi/Tuya) destinados a automação de persianas e cortinas motorizadas.
-    \item \textbf{Somfy:} reconhecida mundialmente pela motorização e automação de portas, janelas, persianas, cortinas e fachadas em edifícios residenciais e comerciais.
-\end{itemize}
+Essa distinção é importante porque a integração de um dispositivo antigo ao Matter não modifica automaticamente as propriedades de segurança de sua interface de radiofrequência. A comunicação no lado Matter pode empregar mecanismos modernos de autenticação e criptografia, enquanto o enlace legado em 433 MHz continua sujeito às características do protocolo original.
 
 
-\subsection{Mercado Brasileiro}
-\label{mercado_nacional}
+\subsection{Código rolante como abordagem alternativa}
+\label{codigo_rolante_alternativa}
 
-No mercado brasileiro, é comum encontrar produtos nos segmentos de segurança eletrônica, alarmes, sensores (fumaça, incêndio, etc.) e controles de portões. Dentre os principais:
-\begin{itemize}
-    \item Kit 4 Controle Remoto Centrais Alarme 433MHz Eletrificadora\footnote{Disponível em: \url{https://www.megsegurancaeletronica.com.br/MLB-2015235787-kit-4-controle-remoto-centrais-alarme-433mhz-eletrificadora-_JM}. Acesso em: 30/11/2025.}.
-    \item Sensor De Alarme De Fumaça Sem Fio 433MHz Para Sistemas De Alarme Residencial RF GSM Proteção Contra - PGST\footnote{Disponível em: \url{https://www.magazineluiza.com.br/sensor-de-alarme-de-fumaca-sem-fio-433mhz-para-sistemas-de-alarme-residencial-rf-gsm-protecao-contra-pgst/p/fbdbf42a19/cj/alre/}. Acesso em: 30/11/2025.}.
-    \item Módulos transmissores e receptores com modulação AM para projetos com microcontroladores\footnote{Disponível em: \url{https://www.smartprojectsbrasil.com.br/modulo-par-rf-transmissor-receptor-433mhz}. Acesso em: 30/11/2025.}.
-    \item Circuitos integrados HT12D (Decoder) e HT12E (Encoder)\footnote{Disponível em: \url{https://www.smartprojectsbrasil.com.br/circuito-integrado-ht12d-ht12e-encoder-decoder-para-rf-433mhz}. Acesso em: 30/11/2025.}.
-\end{itemize}
+Sistemas de código rolante, ou rolling code, surgem como alternativa à repetibilidade do código fixo. Nesse tipo de sistema, a informação transmitida é modificada entre acionamentos sucessivos e o receptor mantém mecanismos que permitem verificar se o código recebido pertence a uma sequência válida.
 
-Além disso, no mercado brasileiro e internacional, há centenas de produtos genéricos disponíveis em massa nas grandes plataformas, como Alibaba, AliExpress, Banggood, Amazon, Mercado Livre, entre outras.
+\cite{Ghanem2022} descreve sistemas nos quais transmissor e receptor mantêm informações de estado relacionadas à geração e à validação dos códigos. A alteração da transmissão a cada acionamento dificulta um ataque de repetição simples, pois uma mensagem anteriormente válida não deve ser aceita indefinidamente pelo receptor.
+
+Entretanto, código rolante não corresponde a um único protocolo universal. Diferentes fabricantes e famílias de dispositivos podem utilizar algoritmos, estruturas de quadro e mecanismos de sincronização distintos. Consequentemente, implementar transmissão compatível com esses sistemas pode exigir conhecimento específico do protocolo, do algoritmo utilizado e do estado mantido entre transmissor e receptor.
+
+Por esse motivo, embora o código rolante seja relevante no contexto dos sistemas RF em 433 MHz e deva ser considerado ao discutir segurança, sua implementação não integra o escopo deste trabalho. A investigação de diferentes tecnologias de código rolante e de possibilidades para sua integração em ambientes residenciais é reservada para trabalhos futuros.
 
 
-\subsection{O Protocolo Matter}
-\label{o_protocolo_matter}
+\section{Interoperabilidade na automação residencial}
+\label{interoperabilidade_automacao_residencial}
 
-\subsubsection{Arquitetura e Objetivos}
-\label{arquitetura_objetivos}
-O Matter é um protocolo de conectividade universal para casa inteligente, desenvolvido como um padrão aberto (\textit{open-source}) e livre de royalties pela \textit{Connectivity Standards Alliance} (CSA), um consórcio que reúne líderes da indústria como Apple, Google, Amazon e Samsung \cite{Belli2024, Mota2024}.
-O principal objetivo do Matter é resolver o problema histórico da fragmentação no mercado de IoT, garantindo que dispositivos de diferentes fabricantes e ecossistemas possam comunicar-se entre si de forma segura, confiável e transparente \cite{Belli2024}.
+A expansão da automação residencial ocorreu por meio de diferentes fabricantes, tecnologias de comunicação e ecossistemas de software. Como consequência, dispositivos que desempenham funções semelhantes podem empregar protocolos e interfaces incompatíveis entre si.
 
-Sua arquitetura é inteiramente baseada em IP (\textit{Internet Protocol}), especificamente na versão IPv6. Isso permite que cada dispositivo possua um endereço único na rede local, facilitando a comunicação direta entre dispositivos e a nuvem sem a necessidade de traduções proprietárias complexas \cite{Zegeye2023, Mota2024}.
-A segurança é um pilar fundamental do protocolo, que incorpora criptografia forte, certificados de autenticação de dispositivo (DAC - \textit{Device Attestation Certificate}) para garantir a procedência do hardware e mecanismos padronizados para atualizações seguras de firmware OTA (\textit{Over-The-Air}) \cite{Belli2024, Mota2024}.
+\cite{Belli2024} identificam a interoperabilidade como uma das questões centrais tratadas pelo Matter. \cite{Mota2024} também destacam que a diversidade de fabricantes, protocolos e ecossistemas constitui uma barreira à experiência integrada em casas inteligentes.
 
-\subsubsection{Camadas de Rede (Thread, Wi-Fi, Ethernet)}
-\label{camadas_rede}
-Uma das grandes inovações do Matter é sua capacidade de abstrair as tecnologias de rede subjacentes. Ele funciona como uma camada de aplicação unificada que roda sobre diferentes transportes físicos e de enlace, permitindo que desenvolvedores foquem na funcionalidade do dispositivo e não na infraestrutura de rede \cite{Belli2024}. O protocolo suporta nativamente três tecnologias principais de rede:
+Esse problema é particularmente evidente no caso dos dispositivos legados. Um controle ou sensor RF pode continuar executando corretamente sua função original, porém sua interface foi desenvolvida para comunicação com um receptor específico e não para participar diretamente de uma rede IP ou de um modelo comum de dispositivos.
 
-\begin{itemize}
-    \item \textbf{Wi-Fi:} Utilizado para dispositivos que exigem maior largura de banda (como câmeras de segurança, hubs e assistentes de voz) ou que são alimentados diretamente pela rede elétrica \cite{Mota2024}.
-    \item \textbf{Ethernet:} Empregado para conexões cabeadas que demandam alta estabilidade e velocidade, sendo comum em hubs centrais, pontes (\textit{bridges}) e roteadores \cite{Belli2024}.
-    \item \textbf{Thread:} Um protocolo de rede \textit{mesh} de baixa potência e baixa latência baseado no padrão IEEE 802.15.4. É ideal para dispositivos alimentados por bateria, como sensores de porta, fechaduras inteligentes e termostatos, devido à sua eficiência energética e robustez \cite{Zegeye2023, Belli2024}.
-\end{itemize}
-
-Para garantir que todos esses dispositivos conversem entre si, o Matter utiliza o conceito de \textit{Thread Border Router} (Roteador de Borda Thread). Este dispositivo conecta a rede Thread (IEEE 802.15.4) à rede Wi-Fi/Ethernet (IP comum), permitindo que dispositivos de baixa potência conversem localmente com dispositivos de alta potência e com a internet, sem que o aplicativo do usuário precise distinguir qual tecnologia está sendo usada \cite{Belli2024}.
-
-\subsubsection{O Conceito de Matter Bridge}
-\label{conceito_matter_bridge}
-Para integrar o vasto legado de dispositivos que não suportam nativamente o Matter — como os sensores RF 433 MHz, Zigbee ou Z-Wave abordados neste trabalho — o padrão define um tipo especial de dispositivo chamado \textbf{Matter Bridge} (Ponte Matter) \cite{Mota2024}.
-
-A função desta ponte é atuar como um tradutor intermediário: ela se conecta à rede Matter (via Wi-Fi ou Thread) de um lado e à rede não-Matter (como a frequência de 433 MHz) do outro. A \textit{Bridge} expõe os dispositivos legados, ou "nós em ponte" (\textit{bridged nodes}), como se fossem dispositivos Matter nativos virtuais dentro da estrutura do protocolo \cite{Belli2024}.
-Isso significa que, para o controlador Matter (como um Google Nest ou Apple HomePod), um sensor RF antigo conectado através da ponte aparecerá e se comportará exatamente como um sensor Matter moderno. Isso permite que o usuário o controle, visualize seu status e o inclua em automações sem perceber a diferença de protocolo subjacente, preservando o investimento em hardware existente \cite{Belli2024}.
-
-\subsection{O Problema da Interoperabilidade}
-\label{o_problema_da_interoperabilidade}
-
-A promessa da casa inteligente reside na capacidade de dispositivos operarem em harmonia para aumentar o conforto e a eficiência. No entanto, a realidade atual é marcada por barreiras técnicas e comerciais que impedem essa visão, criando ilhas de automação isoladas.
-
-\subsubsection{Fragmentação dos Ecossistemas}
-O mercado de IoT sofre de uma severa fragmentação, onde grandes fabricantes desenvolveram ecossistemas proprietários ou "jardins murados" (\textit{walled gardens}). Famílias de dispositivos como Google Home, Amazon Alexa, Apple HomeKit e Samsung SmartThings utilizam protocolos e camadas de aplicação distintas, incapazes de comunicar-se nativamente entre si \cite{Belli2024}. 
-
-Essa heterogeneidade cria um obstáculo significativo para o consumidor, que frequentemente se vê obrigado a utilizar múltiplos aplicativos móveis para controlar diferentes dispositivos em uma mesma residência \cite{Zegeye2023}. Para os fabricantes, manter padrões proprietários tem sido historicamente uma estratégia de mercado, mas isso resulta em uma experiência de usuário desconexa e limita a expansão da automação residencial \cite{Mota2024}. A falta de uma linguagem comum obriga o uso de serviços de nuvem ou \textit{middlewares} complexos apenas para acender uma luz de uma marca através do sensor de outra.
-
-\subsubsection{Limitações Técnicas de Dispositivos RF Legados}
-Além da fragmentação de mercado, existe um desafio físico na integração de dispositivos legados que operam em 433 MHz. A maioria desses equipamentos, como sensores de porta e controles remotos baseados em codificação \textit{fixed} ou \textit{rolling code}, opera em modo \textit{simplex} (unidirecional) \cite{Ouldzira2019}.
-
-Diferentemente de protocolos modernos como Zigbee ou Z-Wave, que formam redes em malha (\textit{mesh}) e confirmam o recebimento de pacotes (ACK), os dispositivos RF legados não fornecem \textit{feedback} de estado \cite{Ouldzira2019}.
-\begin{itemize}
-    \item \textbf{Ausência de Confirmação:} O controlador envia o comando RF, mas não sabe se a ação foi executada (ex: se o portão realmente se abriu).
-    \item \textbf{Dessincronização de Estado:} Se um dispositivo for acionado manualmente (ex: um interruptor RF local), o aplicativo ou hub central não recebe essa atualização, resultando em uma disparidade entre o estado real do dispositivo e o estado exibido na interface do usuário \cite{DavidAlandeOliveiraFerreira2018}.
-\end{itemize}
-
-Essa "cegueira" da rede em relação aos dispositivos de borda é um dos principais problemas que um Gateway de Integração deve mitigar, atuando não apenas como um tradutor de protocolos, mas como um gerenciador de estado lógico para o ecossistema Matter. Esta é a proposta e a motivação principal deste trabalho: minimizar esses problemas de "cegueira" e melhorar a interoperabilidade entre produtos RF de diferentes marcas com protocolos modernos; neste caso, o Matter.
+Uma possível abordagem para tratar essa incompatibilidade é utilizar um elemento intermediário que conheça as duas interfaces. No lado legado, esse elemento recebe e transmite os sinais utilizados pelo dispositivo original. No lado moderno, apresenta essas funcionalidades segundo um protocolo padronizado. É nesse contexto que se insere o gateway proposto neste trabalho.
 
 
-\subsection{Integração Matter em Microcontroladores: A Pilha ESP-Matter}
-\label{integracao_esp_matter}
+\section{Protocolo Matter}
+\label{protocolo_matter}
 
-Para viabilizar o desenvolvimento de dispositivos compatíveis com o padrão Matter em hardware acessível, a Espressif Systems desenvolveu o \textit{SDK Esp-Matter}. Esta pilha de software é construída sobre o SDK oficial do Matter de código aberto (\textit{connectedhomeip}) e integrada ao \textit{Espressif IoT Development Framework} (ESP-IDF), o ambiente de desenvolvimento padrão para os chips da família ESP32 \cite{Mota2024}.
+O Matter é um padrão de conectividade desenvolvido pela Connectivity Standards Alliance com o objetivo de aumentar a interoperabilidade entre dispositivos de automação residencial pertencentes a diferentes fabricantes e ecossistemas. O padrão estabelece uma camada de aplicação comum e um modelo padronizado para representar funcionalidades dos dispositivos \cite{Belli2024}.
 
-A arquitetura do \textit{esp-matter} abstrai grande parte da complexidade do protocolo, fornecendo APIs de alto nível para a implementação de modelos de dados (Data Models), como \textit{clusters} (conjuntos de funcionalidades, ex: ligar/desligar, controle de nível) e atributos. Isso permite que desenvolvedores criem dispositivos finais (\textit{End Nodes}) ou pontes (\textit{Bridges}) focando na lógica da aplicação, enquanto a pilha gerencia as camadas de segurança, descoberta de serviço (mDNS) e comunicação IP (Wi-Fi ou Thread) exigidas pela especificação da CSA \cite{Mota2024}.
+A utilização de uma arquitetura baseada em IP permite que o Matter opere sobre diferentes tecnologias de conectividade mantendo uma camada de aplicação comum. Essa característica diferencia o problema tratado pelo Matter da simples escolha de uma tecnologia física de comunicação: seu objetivo é estabelecer uma forma comum de descoberta, configuração e interação entre dispositivos compatíveis.
 
-O fluxo de desenvolvimento típico envolve a definição do tipo de dispositivo (neste trabalho, uma \textit{Bridge}), a configuração das credenciais de rede (Provisionamento) através de Bluetooth Low Energy (BLE) e a autenticação na malha Matter via certificados de dispositivo (DAC), garantindo que a inclusão do dispositivo na rede doméstica seja segura e padronizada \cite{Mota2024}.
+\subsection{Modelo de dados}
+\label{modelo_dados}
 
-\subsection{Benefícios da Abordagem via Gateway para Dispositivos Legados}
-\label{beneficios_gateway}
+No Matter, as funcionalidades de um dispositivo são organizadas segundo um modelo de dados estruturado. Um dispositivo é representado por pontos de extremidade, ou endpoints, aos quais são associados tipos de dispositivo e clusters.
 
-A utilização de um Gateway (ou Bridge) baseado em Matter para controlar dispositivos legados oferece vantagens técnicas e sociais significativas em comparação à substituição total dos equipamentos.
+Os clusters agrupam atributos, comandos e eventos relacionados a uma determinada funcionalidade. Um dispositivo de iluminação, por exemplo, pode apresentar funcionalidades relacionadas ao estado de ligar e desligar, enquanto outros tipos de dispositivos empregam conjuntos diferentes de clusters.
 
-\subsubsection{Resolução da Fragmentação e Interoperabilidade}
-Ao traduzir os sinais de RF proprietários (Fixed/Rolling Code) para comandos padronizados do Matter, o Gateway remove as barreiras de comunicação impostas pelos fabricantes. Um sensor de porta genérico de 433 MHz, que antes só funcionava com sua sirene específica, passa a ser visível para assistentes como Alexa, Google Home ou Apple Siri como um sensor nativo \cite{Zegeye2023}. Isso centraliza o controle da residência em uma única interface, eliminando a necessidade de múltiplos aplicativos proprietários de qualidade duvidosa.
+Esse modelo permite que controladores compatíveis com Matter interpretem dispositivos de diferentes fabricantes utilizando uma representação comum, reduzindo a necessidade de interfaces proprietárias específicas para cada equipamento \cite{Belli2024, Mota2024}.
 
-\subsubsection{Sustentabilidade e Acessibilidade (Impacto Social)}
-Este projeto visa resolver um problema latente na aplicação da tecnologia na sociedade atual: o custo e o desperdício eletrônico. A automação residencial moderna tende a exigir a substituição de aparelhos funcionais por versões "inteligentes" caras.
-\begin{itemize}
-    \item \textbf{Redução de E-lixo:} Ao dotar dispositivos antigos de inteligência e conectividade, estende-se seu ciclo de vida útil, evitando o descarte prematuro de eletrônicos funcionais (motores de portão, centrais de alarme, tomadas RF) \cite{Belli2024}.
-    \item \textbf{Democratização da Automação:} Dispositivos RF 433 MHz custam uma fração do preço de dispositivos Zigbee ou Matter nativos. O Gateway proposto permite que famílias de menor renda acessem recursos avançados de automação (como controle por voz e monitoramento remoto) utilizando sensores de baixo custo amplamente disponíveis no mercado popular, democratizando o acesso à casa inteligente.
-\end{itemize}
 
-Dessa forma, o desenvolvimento deste Gateway não é apenas um exercício de engenharia de telecomunicações, mas uma proposta de infraestrutura convergente que respeita o legado instalado, enquanto abre as portas para a inovação futura.
+\subsection{Tecnologias de rede utilizadas pelo Matter}
+\label{tecnologias_rede_matter}
+
+O Matter utiliza IPv6 como base de sua comunicação em rede e pode operar sobre tecnologias IP como Wi-Fi, Ethernet e Thread. Essas tecnologias atendem a requisitos diferentes de conectividade.
+
+O Wi-Fi é adequado a dispositivos que já dispõem de alimentação suficiente e conectividade com uma rede local sem fio. A Ethernet fornece comunicação IP por meio cabeado. O Thread, por sua vez, utiliza IEEE 802.15.4 e foi projetado para redes em malha de baixa potência, sendo adequado a dispositivos com restrições energéticas \cite{Belli2024}.
+
+O Bluetooth Low Energy também participa do ecossistema Matter, especialmente no processo de comissionamento de determinados dispositivos, mas não constitui o transporte IP principal utilizado por esses equipamentos durante sua operação normal.
+
+A coexistência dessas tecnologias é possível porque a interoperabilidade do Matter ocorre acima das camadas física e de enlace. Assim, dois dispositivos Matter podem compartilhar um mesmo modelo de aplicação mesmo utilizando formas distintas de acesso à rede.
+
+\subsection{Ponte Matter}
+\label{ponte_matter}
+
+A existência de um modelo padronizado não significa que dispositivos desenvolvidos anteriormente possam executar Matter diretamente. Equipamentos baseados em protocolos externos ao padrão necessitam de um elemento de integração.
+
+O conceito de ponte Matter, ou \textit{Matter Bridge}, permite representar dispositivos que utilizam outras tecnologias dentro de um ecossistema Matter. A ponte constitui um nó Matter conectado à rede IP e mantém, simultaneamente, uma interface com os dispositivos pertencentes ao protocolo legado.
+
+Em vez de transformar fisicamente cada dispositivo legado em um novo nó Matter independente, a ponte os representa por meio de pontos de extremidade associados aos tipos de dispositivo e clusters apropriados. Dessa forma, um controlador Matter pode interagir com as funcionalidades expostas pela ponte utilizando o modelo padronizado do protocolo, enquanto a conversão para a tecnologia legada é realizada internamente pelo gateway \cite{Belli2024,Mota2024}.
+
+Essa arquitetura apresenta correspondência direta com o problema deste trabalho. O gateway permanece conectado à rede doméstica como um dispositivo Matter e, no lado de radiofrequência, recebe e transmite os comandos utilizados pelos equipamentos de código fixo em 433 MHz.
+
+
+\section{Plataforma esp-matter}
+\label{plataforma_esp-matter}
+
+A Espressif Systems disponibiliza a plataforma esp-matter para o desenvolvimento de dispositivos Matter utilizando microcontroladores de sua família. O framework é integrado ao ESP-IDF e construído sobre a implementação aberta do Matter, fornecendo APIs, exemplos e recursos destinados ao desenvolvimento de dispositivos e pontes compatíveis com o padrão.
+
+\cite{Mota2024} demonstram experimentalmente a implementação de um dispositivo Matter utilizando uma plataforma ESP32 e as ferramentas da Espressif, evidenciando a aplicação prática desse ecossistema no desenvolvimento de dispositivos para automação residencial.
+
+A plataforma esp-matter oferece mecanismos para criação do modelo de dados, definição de pontos de extremidade e clusters, comissionamento e integração com a conectividade IP do microcontrolador. A documentação da Espressif também disponibiliza exemplos específicos de pontes destinadas à integração de tecnologias não Matter.
+
+A disponibilidade desse ecossistema de desenvolvimento constitui um dos elementos que tornam a família ESP32 adequada para a implementação da solução proposta. Entretanto, a escolha específica do microcontrolador utilizado no protótipo, assim como sua comparação com alternativas e a justificativa da seleção do transceptor CC1101, são apresentadas no capítulo de metodologia e desenvolvimento, no qual podem ser avaliadas segundo os requisitos de engenharia estabelecidos para o projeto.
+
+
 
 % \section{Quadros}\label{sec:quadros}
 

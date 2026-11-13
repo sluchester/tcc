@@ -117,36 +117,48 @@
 \setlength{\absparsep}{18pt}
 \begin{resumo}
     
-    A automação residencial tem evoluído rapidamente, exigindo interoperabilidade, segurança e usabilidade para integrar diferentes dispositivos de borda.
-    Muitos desses dispositivos, especialmente os que operam em RF na faixa de 433 MHz, utilizam tecnologias como \textit{fixed code} ou \textit{rolling code}, que são relativamente obsoletas e não se integram diretamente a ecossistemas modernos de automação, dependendo de dispositivos intermediários caros e de difícil configuração.
-    Este trabalho propõe o desenvolvimento de um gateway e de um aplicativo associado para automação residencial, com o objetivo de configurar, controlar e integrar dispositivos RF legados (fixed code ou rolling code) a plataformas modernas via Matter. 
-    O sistema permite que o usuário, por meio de um aplicativo móvel, defina o tipo de dispositivo, o modo de operação (modo escuta ou emissão) e associe o dispositivo a um endpoint Matter, eliminando a necessidade de múltiplos apps de fabricantes e facilitando a disseminação da automação.
+    A automação residencial tem evoluído com a adoção de dispositivos conectados e de protocolos voltados à 
+    interoperabilidade entre equipamentos de diferentes fabricantes. Entretanto, parte dos dispositivos já instalados 
+    em ambientes residenciais ainda utiliza comunicação por radiofrequência na faixa de 433 MHz e não possui integração nativa com ecossistemas modernos de automação. Este trabalho propõe o desenvolvimento de um gateway destinado à 
+    integração de dispositivos legados que operam em 433 MHz e utilizam código fixo com plataformas compatíveis com o
+    protocolo Matter. A solução é composta por um microcontrolador ESP32 associado ao transceptor CC1101, responsável 
+    pela recepção e transmissão dos sinais de radiofrequência, e utiliza a pilha esp-matter para a representação dos 
+    dispositivos legados no ecossistema Matter. Um aplicativo de configuração complementa a arquitetura, permitindo 
+    cadastrar dispositivos, associar comandos de radiofrequência às respectivas funcionalidades e realizar o mapeamento 
+    para pontos de extremidade Matter. O trabalho adota uma abordagem de desenvolvimento de protótipo associada à avaliação experimental, abrangendo a caracterização dos sinais utilizados, a implementação dos mecanismos de captura, 
+    identificação, armazenamento e retransmissão de comandos de código fixo, a integração com o protocolo Matter e a 
+    realização de ensaios nos sentidos RF–Matter e Matter–RF. A avaliação da solução considera métricas como taxa de sucesso 
+    e latência de operação. O estudo busca verificar a viabilidade técnica do uso de um gateway como mecanismo de 
+    interoperabilidade entre dispositivos residenciais legados de código fixo e plataformas modernas de automação, 
+    preservando equipamentos existentes e ampliando suas possibilidades de integração.
 
-    O método adotado combina Pesquisa \& Desenvolvimento (P\&D) com avaliação experimental: desenvolvimento de hardware baseado em ESP32 e transceptor RF (433 MHz), firmware para suporte a fixed/rolling code, e aplicativo de configuração; seguido por testes de integração com assistentes virtuais compatíveis com Matter.
-    Para a implementação, foi utilizada a pilha esp-matter para a integração Matter no ESP32; o rádio sub-GHz empregado foi baseado em um transceptor CC1101, configurado para modulações OOK/ASK típicas de 433 MHz.
-
-    Os resultados obtidos demonstram boa compatibilidade de dispositivos RF legados configurados via aplicativo e integração eficaz ao ecossistema Matter. 
-    Conclui-se que a solução é viável e oferece um caminho prático para modernizar dispositivos legados, contribuindo para maior acessibilidade e usabilidade em ambientes domésticos inteligentes.
-
-    \textbf{Palavras-chave}: Matter. Automação Residencial. RF. Interoperabilidade.
+    \textbf{Palavras-chave}: Matter. Automação residencial. Radiofrequência. 433 MHz. Código fixo. Interoperabilidade.
 \end{resumo}
 
 %-----------------------------------------------%
 \begin{resumo}[Abstract]
 \begin{otherlanguage*}{english}
 
-    Home automation has been rapidly evolving, demanding interoperability, security, and usability to integrate different edge devices. Many of these devices, especially those operating on RF in the 433 MHz band, use technologies such as fixed code or rolling code, which are relatively obsolete and do not integrate directly into modern automation ecosystems, relying on expensive and difficult-to-configure intermediary devices.
+    Home automation has evolved with the adoption of connected devices and protocols aimed at interoperability between equipment
+    from different manufacturers. However, a portion of the devices already installed in residential environments still utilizes 
+    radio frequency communication in the 433 MHz band and lacks native integration with modern automation ecosystems. This work 
+    proposes the development of a gateway designed to integrate legacy fixed-code devices operating at 433 MHz with platforms 
+    compatible with the Matter protocol. The solution consists of an ESP32 microcontroller paired with a CC1101 transceiver, 
+    which is responsible for the reception and transmission of radio frequency signals, and utilizes the esp-matter stack to 
+    represent legacy devices within the Matter ecosystem. A configuration application complements the architecture, allowing 
+    users to register devices, associate radio frequency commands with their respective functionalities, and map them to Matter 
+    endpoints. This work adopts a prototype development approach combined with experimental evaluation, covering the 
+    characterization of the signals used, the implementation of mechanisms for capturing, identifying, storing, and 
+    retransmitting fixed-code commands, the integration with the Matter protocol, and the execution of tests in both 
+    RF-to-Matter and Matter-to-RF directions. The evaluation of the solution considers metrics such as success rate and 
+    operational latency. The study seeks to verify the technical feasibility of using a gateway as an interoperability mechanism 
+    between legacy fixed-code residential devices and modern automation platforms, preserving existing equipment and expanding 
+    its integration possibilities.
 
-    This work proposes the development of a gateway and an associated application for home automation, with the goal of configuring, controlling, and integrating legacy RF devices (fixed code or rolling code) into modern platforms via Matter. The system allows the user, through a mobile application, to define the device type, the mode of operation (listening mode or emission mode), and associate the device with a Matter endpoint, eliminating the need for multiple manufacturer apps and facilitating the dissemination of automation.
-
-    The method adopted combines Research \& Development (R\&D) with experimental evaluation: development of hardware based on ESP32 and an RF transceiver (433 MHz), firmware for fixed/rolling code support, and a configuration application; followed by integration tests with Matter-compatible virtual assistants. For implementation, the esp-matter stack was used for Matter integration on the ESP32; the sub-GHz radio employed was based on a CC1101 transceiver, configured for typical OOK/ASK modulations at 433 MHz.
-
-    The results obtained demonstrate good compatibility of legacy RF devices configured via the application and effective integration into the Matter ecosystem. It is concluded that the solution is viable and offers a practical path to modernize legacy devices, contributing to greater accessibility and usability in smart home environments.
-    
 \vspace{\onelineskip}
 
 \noindent
-\textbf{Keywords}: Matter. Home Automation. RF. Interoperability.
+\textbf{Keywords}: Matter. Home Automation. RF. 433 MHz. Fixed Code. Interoperability.
 \end{otherlanguage*}
 \end{resumo}
 %-----------------------------------------------%
