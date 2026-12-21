@@ -2,6 +2,10 @@
 
 Este diretório é o projeto ativo da monografia **Gateway Matter 433 MHz**. O repositório Git tem a pasta `monografia_tcc/` na raiz do checkout. Após clonar `https://github.com/sluchester/tcc.git`, entre nessa pasta. O arquivo `monografia.pdf` é a prévia compilada do estado atual; `monografia.tex`, `capitulos/`, `pretextuais/`, `referencias.bib`, `ifscthesis.cls` e `imagens/` são os fontes para continuar a redação. Edite os fontes e gere novamente o PDF após qualquer mudança.
 
+## Retomar no Codex
+
+A conversa original foi exportada como texto em `Revisoes/TRANSCRICAO-CONVERSA-CODEX.md`. O arquivo preserva as mensagens visíveis, mas não reabre o mesmo thread local nem reproduz chamadas de ferramentas. No Codex do novo computador, abra um chat na pasta `monografia_tcc/` e envie: “Estou retomando o TCC Gateway Matter 433 MHz após trocar de computador. Leia `CONTINUIDADE-OUTRO-COMPUTADOR.md`, `TCC_GUARDRAILS.md` e, quando precisar do histórico de decisões, `Revisoes/TRANSCRICAO-CONVERSA-CODEX.md`. Confira o estado atual do Git e dos arquivos antes de propor mudanças. Não trate fontes recuperados como prova de execução em bancada.”
+
 ## Mapa dos materiais
 
 | Caminho | Conteúdo e uso |
