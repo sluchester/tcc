@@ -16,6 +16,8 @@ Este diretório é o projeto ativo da monografia **Gateway Matter 433 MHz**. O r
 
 Os fontes mais próximos da implementação estão em `TCC_Base_Consolidada_2026-11-25/fontes/`: `diagnosticos_spi_rf/` para SPI, recepção RF e perfil; `gateway_funcional/` para a integração RF→Matter; `alvo_led/` para o servidor OnOff; `configurador_usb/` para cadastro e exclusão; e `instrumentacao_posterior/` para a instrumentação ainda não demonstrada em bancada. Leia `TCC_Base_Consolidada_2026-11-25/LEIA_REVISAO_ATUAL.md` antes de atribuir resultados a esses arquivos. O pacote registra uma coleta e não comprova que os mesmos binários estejam gravados nas placas.
 
+O pacote também preserva `documentacao_base/fontes_referencia/research/captura_rf_bancada.log`, com as linhas documentais `SAVED` e `REGS` usadas para reconstruir o perfil. O arquivo `logs_selecionados/teste1-bancada.log` está vazio no pacote recebido; sua presença conserva a estrutura original, mas não acrescenta observações experimentais.
+
 ## Estado científico que deve ser preservado
 
 O recorte demonstrado é **controle RF de código fixo → ESP32/CC1101 → gateway cliente Matter OnOff → alvo ESP32 com LED**. O controle foi comercializado como EV1527. A SmartRC-CC1101 configurou e inspecionou o rádio no diagnóstico Arduino; a rc-switch interpretou pulsos nesse diagnóstico. O gateway ESP-IDF usa código próprio na etapa integrada. A transmissão Matter→RF, uma Bridge Matter formal e suporte a rolling code são trabalhos futuros. Não atribua à configuração nominal de 433,92 MHz uma medição da portadora. Os registros preservados não demonstram a execução dos comandos locais de transmissão `txa`/`txb`.
