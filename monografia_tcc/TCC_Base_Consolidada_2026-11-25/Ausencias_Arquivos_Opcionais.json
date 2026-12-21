@@ -1,0 +1,47 @@
+[
+  {
+    "caminho": "/home/luan.barros/esp/esp-matter/examples/rf_matter_switch/sdkconfig.old",
+    "existe": false,
+    "observacao": "opcional nas instruções; ausência não preenchida por geração"
+  },
+  {
+    "caminho": "/home/luan.barros/esp/esp-matter/examples/rf_matter_switch/main/Kconfig.projbuild",
+    "existe": true,
+    "observacao": "opcional nas instruções; ausência não preenchida por geração"
+  },
+  {
+    "caminho": "/home/luan.barros/esp/esp-matter/examples/rf_matter_switch/build/size.json",
+    "existe": false,
+    "observacao": "opcional nas instruções; ausência não preenchida por geração"
+  },
+  {
+    "caminho": "/home/luan.barros/esp/esp-matter/examples/rf_target_led/sdkconfig.old",
+    "existe": false,
+    "observacao": "opcional nas instruções; ausência não preenchida por geração"
+  },
+  {
+    "caminho": "/home/luan.barros/esp/esp-matter/examples/rf_target_led/main/Kconfig.projbuild",
+    "existe": false,
+    "observacao": "opcional nas instruções; ausência não preenchida por geração"
+  },
+  {
+    "caminho": "/home/luan.barros/esp/esp-matter/examples/rf_target_led/build/size.json",
+    "existe": false,
+    "observacao": "opcional nas instruções; ausência não preenchida por geração"
+  },
+  {
+    "caminho": "/home/luan.barros/esp/esp-matter/examples/light_switch/sdkconfig.old",
+    "existe": false,
+    "observacao": "opcional nas instruções; ausência não preenchida por geração"
+  },
+  {
+    "caminho": "/home/luan.barros/esp/esp-matter/examples/light_switch/main/Kconfig.projbuild",
+    "existe": true,
+    "observacao": "opcional nas instruções; ausência não preenchida por geração"
+  },
+  {
+    "caminho": "/home/luan.barros/esp/esp-matter/examples/light_switch/build/size.json",
+    "existe": false,
+    "observacao": "opcional nas instruções; ausência não preenchida por geração"
+  }
+]

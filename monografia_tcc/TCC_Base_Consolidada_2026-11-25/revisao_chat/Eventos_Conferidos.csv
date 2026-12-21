@@ -1,0 +1,19 @@
+fonte,arquivo,linha,horario_host,registro
+N1,logs_selecionados/rf_matter_switch/build/idf_py_stdout_output_31405,1432,,matter esp rf clear
+N1,logs_selecionados/rf_matter_switch/build/idf_py_stdout_output_31405,1632,,"LEARN_SAVED,a,14363809"
+N1,logs_selecionados/rf_matter_switch/build/idf_py_stdout_output_31405,1643,,"LEARN_SAVED,b,14363810"
+N2,logs_selecionados/gateway-sessao-teste1.txt,135,2026-11-18T20:28:28.593-03:00,[COMPUTADOR → ESP32] matter esp rf status
+N2,logs_selecionados/gateway-sessao-teste1.txt,325,2026-11-18T20:33:21.205-03:00,[COMPUTADOR → ESP32] matter esp rf status
+N2,logs_selecionados/gateway-sessao-teste1.txt,404,2026-11-18T20:33:41.637-03:00,[COMPUTADOR → ESP32] matter esp rf learn a
+N2,logs_selecionados/gateway-sessao-teste1.txt,411,2026-11-18T20:34:24.013-03:00,[COMPUTADOR → ESP32] matter esp rf learn b
+N2,logs_selecionados/gateway-sessao-teste1.txt,417,2026-11-18T20:34:26.215-03:00,"LEARN_SAVED,b,14363810"
+N2,logs_selecionados/gateway-sessao-teste1.txt,418,2026-11-18T20:34:26.319-03:00,[COMPUTADOR → ESP32] matter esp rf status
+N2,logs_selecionados/gateway-sessao-teste1.txt,422,2026-11-18T20:34:26.427-03:00,"STATUS,a=14363809,b=14363810,frames=7,dispatches=0,lost_edges=0"
+N2,logs_selecionados/gateway-sessao-teste1.txt,424,2026-11-18T20:34:50.903-03:00,[COMPUTADOR → ESP32] matter esp rf status
+N2,logs_selecionados/gateway-sessao-teste1.txt,428,2026-11-18T20:34:51.011-03:00,"STATUS,a=14363809,b=14363810,frames=7,dispatches=0,lost_edges=0"
+N2,logs_selecionados/gateway-sessao-teste1.txt,430,2026-11-18T20:34:53.663-03:00,[COMPUTADOR → ESP32] matter esp rf action on
+N2,logs_selecionados/gateway-sessao-teste1.txt,442,2026-11-18T20:34:55.773-03:00,[COMPUTADOR → ESP32] matter esp rf action off
+N3,logs_selecionados/rf_target_led/build/idf_py_stdout_output_51045,403,,"ACTUATE,t_us=341911025,on=1"
+N3,logs_selecionados/rf_target_led/build/idf_py_stdout_output_51045,429,,"ACTUATE,t_us=358257609,on=0"
+N3,logs_selecionados/rf_target_led/build/idf_py_stdout_output_51045,459,,"ACTUATE,t_us=401441513,on=1"
+N3,logs_selecionados/rf_target_led/build/idf_py_stdout_output_51045,485,,"ACTUATE,t_us=412878111,on=0"

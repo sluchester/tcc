@@ -1,0 +1,21 @@
+{
+  "data_documental": "2026-11-25",
+  "metodo": "rehash dos originais selecionados, comparação de cópias/linhas, status Git antes/depois e manifesto do pacote de entrada",
+  "arquivos_originais_copiados_verificados": 225,
+  "arquivos_com_redacao": 15,
+  "originais_selecionados_inalterados": true,
+  "pacote_entrada_48_hashes_inalterado": true,
+  "estados_git_iguais": true,
+  "compilacao_gravacao_porta_serial_nesta_coleta": false,
+  "testes_de_firmware_ou_GUI_executados": false,
+  "erros": [],
+  "zip": "ZIP gerado após esta conferência; abertura, CRC, lista e hashes registrados em verificacao externa ao lado do ZIP",
+  "limite": "As verificações cobrem os originais selecionados e estado Git consultado; não equivalem a snapshot integral de SDKs nem garantia automática de ausência de todo segredo.",
+  "binarios_omitidos_rehash_verificados": 14,
+  "marcos_csv_verificados": 52,
+  "comparacoes_verificadas": {
+    "pares": 50,
+    "iguais": 42,
+    "diferentes": 8
+  }
+}

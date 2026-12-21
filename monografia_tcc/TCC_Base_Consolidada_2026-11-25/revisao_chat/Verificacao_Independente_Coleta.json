@@ -1,0 +1,39 @@
+{
+  "data_revisao": "2026-11-25",
+  "zip_sha256": "81460142b28d9880d1b1643ea6e6eebd9f3c4f03c1d56af3583ea90a48b91fdc",
+  "entradas_manifesto_verificadas": 268,
+  "arquivos_inventariados_verificados_pelo_hash_da_copia": 225,
+  "redacoes_declaradas": 15,
+  "erros": [],
+  "L4_requests": 46,
+  "L4_requests_correlatos_em_N1": 46,
+  "N1_ocorrencias_request": 107,
+  "conferencia_metadados_ELF": [
+    {
+      "projeto": "light_switch",
+      "hashes_metadados_iguais_e_prefixo_compativel": true,
+      "ELF_recebido_para_rehash": false,
+      "hash_ELF_reportado": "a4304e382e446e57770e43b4a3cb980f81edfa6c0192a4a169030d1f1532ba9c"
+    },
+    {
+      "projeto": "rf_target_led",
+      "hashes_metadados_iguais_e_prefixo_compativel": true,
+      "ELF_recebido_para_rehash": false,
+      "hash_ELF_reportado": "cded949ea153d944ce22f5f32c0c478f67ae748d4d7771770053c68bf5fcb6e2"
+    },
+    {
+      "projeto": "rf_matter_switch",
+      "hashes_metadados_iguais_e_prefixo_compativel": true,
+      "ELF_recebido_para_rehash": false,
+      "hash_ELF_reportado": "2ea24693d95d0a29d635d6e15b052dcf1bd02249399a29bc09cedd1f818d46ab"
+    }
+  ],
+  "SPI_local_hz": 100000,
+  "SPI_gateway_hz": 1000000,
+  "ACTUATEs_conferidos": 4,
+  "limites": [
+    "originais no computador do autor não foram acessados nesta revisão",
+    "ELF/bin não acompanham o ZIP e não foram recalculados aqui",
+    "nenhum compilador, firmware, serial ou script recebido foi executado"
+  ]
+}

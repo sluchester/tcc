@@ -1,0 +1,21 @@
+id,afirmacao,fonte,linhas_ou_localizacao,categoria,destino_no_TCC,limite
+R01,Diagnóstico SPI local usa 100 kHz,fontes/diagnosticos_spi_rf/01_spi/src/main.cpp,14;29,Inspeção de código,4.1 Montagem/SPI,Não certifica sozinho o clock do firmware da captura
+R02,Resumo visível SPI de 1000 tentativas sem falhas,logs_selecionados/figura1-confirmacao-comunicacao-spi-cc1101.png,visual,Registro visual de execução,4.1;5 Resultados isolados,Somente dez readbacks individuais; ano/fuso ausentes
+R03,Adaptador integrado usa SPI 1 MHz,fontes/gateway_funcional/main/rf_adapter.cpp,67,Inspeção de código,4.2 Integração RF,Não extrapolar teste resumido a 100 kHz
+R04,Inicialização RF após início Matter,fontes/gateway_funcional/main/app_main.cpp,201–203,Inspeção de código,4.5 Integração,"Revisão recuperada, sem snapshot integral histórico"
+R05,Construção explícita CommandPathParams corrigida,fontes/gateway_funcional/main/rf_adapter.cpp,102,Inspeção de código,4.5 Correções de integração,Overlay e .bak ainda contêm versão anterior
+R06,Fila ISR e tarefa dedicada,fontes/gateway_funcional/main/rf_adapter.cpp,86–96;167–177,Inspeção de código,4.2 Recepção,lost_edges não mede perda de quadros no ar
+R07,Parser 24 bits e filtro com rearme por silêncio,fontes/gateway_funcional/main/ev1527.hpp,5–46,Inspeção de código,4.2 Decoder,Sem detecção automática de protocolos ou bit de soltura
+R08,Persistência A/B por commit antes de LEARN_SAVED,fontes/gateway_funcional/main/rf_adapter.cpp,127–129;162–163,Inspeção de código,4.3 Cadastro,A/B iguais a defaults não fecham ensaio completo de persistência
+R09,Recadastro de A e B registrado,logs_selecionados/rf_matter_switch/build/idf_py_stdout_output_31405,1632;1643,Registro de execução,4.3;5 Cadastro,Faltam status zeros antes/depois de reset
+R10,Quatro registros ACTUATE On Off On Off,logs_selecionados/rf_target_led/build/idf_py_stdout_output_51045,403;429;459;485,Registro de execução,4 Alvo;5 Verificações isoladas,Não medição elétrica/óptica
+R11,Atuações novas originadas no commissioner,logs_selecionados/rf_target_led/build/idf_py_stdout_output_51045,398;426;454;482,Registro de protocolo,4.4 Matter,Não quatro pressões RF do gateway
+R12,Sessão datada do configurador com aprendizagem de B,logs_selecionados/gateway-sessao-teste1.txt,411–422,Registro host compatível com logger,4 Configurador,A truncado e tela/fluxos completos não documentados
+R13,Solicitações On Off pelo configurador com resposta,logs_selecionados/gateway-sessao-teste1.txt,430–453,Registro de interação,4 Configurador;5 Funcional,Timestamps host não medem latência física
+R14,46 requests L4 sobrepostos em N1,Correlacao_L4_Log_Local.csv,46 registros; reconferidos,Correlação documental,Apêndice de evidências,Não somar como novas tentativas
+R15,Hashes completos ELF compatíveis com prefixos dos logs,referencias_sdk/Artefatos_Build.json,3 aplicações,Metadados de coleta local cotejados,Apêndice de versões,ELF/BIN não recebidos nesta revisão para rehash
+R16,Driver e binding reaproveitam caminho SDK,fontes/gateway_funcional/main/app_driver.cpp,239–274;346,Inspeção de código/origem reportada,4.4;4.5,Atribuir origem upstream; não autoria integral do TCC
+R17,Preparador do alvo preserva manifesto,fontes/diagnosticos_spi_rf/tools/prepare_target.py,12–15,Inspeção de código,4 Ambiente/alvo,Não prova ser a única causa da resolução do build
+R18,V4 não integrada na revisão recuperada,fontes/gateway_funcional/main/;fontes/instrumentacao_posterior/,arquivos e hooks ausentes/presentes,Inspeção do pacote,4.6 Limites,Não afirma nunca aplicada; sem execução física confirmada
+R19,150 sucessos funcionais por distância informados pelo autor,Cronologia_Tecnica_Desenvolvimento_TCC_2026-11-25_V3.md,E39 e seção 6,Relato agregado do autor,5.2 Resultados,Sem registros individuais; não taxa de perda RF
+R20,52 marcos recuperáveis,Cronologia_Interacoes_Recuperadas.csv,E00–E51,Reconstrução documental,Apêndice cronológico,Não íntegra de todas as mensagens desde 30/10

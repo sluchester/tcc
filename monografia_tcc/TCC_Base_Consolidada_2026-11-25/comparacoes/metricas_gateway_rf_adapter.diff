@@ -1,0 +1,58 @@
+--- /home/luan.barros/Downloads/Metricas_Gateway_RF_Matter_v1/metricas_gateway/firmware/rf_adapter.cpp
++++ /home/luan.barros/esp/esp-matter/examples/rf_matter_switch/main/rf_adapter.cpp
+@@ -1,6 +1,5 @@
+ // Overlay experimental ESP-IDF, sem dependencias Arduino.
+ #include "rf_adapter.h"
+-#include "rf_metrics.h"
+ #include "rf_profile.h"
+ #include "ev1527.hpp"
+ #include <cstring>
+@@ -100,7 +99,7 @@
+   using namespace chip::app::Clusters;
+   client::request_handle_t req;
+   req.type=client::INVOKE_CMD;
+-  req.command_path=chip::app::CommandPathParams(0,0,0,0,{});
++  req.command_path = chip::app::CommandPathParams(0, 0, 0, 0, {});
+   req.command_path.mClusterId=OnOff::Id;
+   req.command_path.mCommandId=on?OnOff::Commands::On::Id:OnOff::Commands::Off::Id;
+   lock::ScopedChipStackLock guard(portMAX_DELAY);
+@@ -109,7 +108,6 @@
+   // Resultado de enfileiramento NAO e confirmacao fisica do destino.
+ }
+ static esp_err_t console_handler(int argc,char **argv){
+-  if(rf_metrics_active() && !(argc==1 && !strcmp(argv[0],"status"))) return ESP_ERR_INVALID_STATE;
+   Control c={0};
+   if(argc==2 && !strcmp(argv[0],"learn")){
+     if(!strcmp(argv[1],"a")) { c.op='a'; }
+@@ -132,8 +130,6 @@
+   Ev1527 decoder(RF_PULSE_US);PressGate gate;
+   char learn=0;int64_t deadline=0;uint32_t previous_seq=0,frames=0,actions=0;
+   while(true){
+-    rf_metrics_poll();
+-    if(learn && rf_metrics_active()){learn=0;gate.reset();ESP_LOGW(TAG,"Aprendizado encerrado para iniciar ensaio");}
+     Control c;
+     while(xQueueReceive(controls,&c,0)==pdTRUE){
+       if(c.op=='a'||c.op=='b'){learn=c.op;deadline=esp_timer_get_time()+30000000;gate.reset();ESP_LOGI(TAG,"LEARN,%c,timeout=30s",learn);}
+@@ -157,7 +153,6 @@
+     // Desconhecidos nao contaminam a supressao dos botoes cadastrados.
+     if(!learn && value!=a && value!=b)continue;
+     if(!gate.frame(value,edge.at))continue;
+-    const int64_t recognized_us=esp_timer_get_time();
+     ESP_LOGI(TAG,"PRESS,t_us=%" PRId64 ",code=%" PRIu32,edge.at,value);
+     if(learn){
+       if(!value || (learn=='a'&&value==b) || (learn=='b'&&value==a)){
+@@ -166,12 +161,11 @@
+       if(learn=='a')a=value;else b=value;
+       ESP_ERROR_CHECK(nvs_set_u32(nv,learn=='a'?"a":"b",value));ESP_ERROR_CHECK(nvs_commit(nv));
+       ESP_LOGI(TAG,"LEARN_SAVED,%c,%" PRIu32,learn,value);learn=0;
+-    }else{++actions;if(!rf_metrics_action(value==a,value,recognized_us))matter_action(value==a);}
++    }else{++actions;matter_action(value==a);}
+   }
+ }
+ esp_err_t rf_adapter_start(){
+-  esp_err_t e=rf_metrics_init();if(e!=ESP_OK)return e;
+-  e=radio_init();if(e!=ESP_OK)return e;
++  esp_err_t e=radio_init();if(e!=ESP_OK)return e;
+   edges=xQueueCreate(512,sizeof(Edge));controls=xQueueCreate(8,sizeof(Control));
+   if(!edges||!controls)return ESP_ERR_NO_MEM;
+   gpio_config_t io={};io.pin_bit_mask=1ULL<<RX;io.mode=GPIO_MODE_INPUT;io.intr_type=GPIO_INTR_ANYEDGE;

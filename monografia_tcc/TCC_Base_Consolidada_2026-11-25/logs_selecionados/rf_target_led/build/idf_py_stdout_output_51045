@@ -1,0 +1,517 @@
+Command: /home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python /home/luan.barros/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/luan.barros/esp/esp-matter/examples/rf_target_led/build/light_switch.elf /home/luan.barros/esp/esp-matter/examples/rf_target_led/build/bootloader/bootloader.elf -m '/home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python' '/home/luan.barros/esp-idf/tools/idf.py' '-p' '/dev/ttyUSB0'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15820
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.2-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov 17 2026 17:16:25[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.0[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (36) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 nvs              WiFi data        01 02 0000d000 00006000[0m
+[0;32mI (63) boot:  1 phy_init         RF data          01 01 00013000 00001000[0m
+[0;32mI (69) boot:  2 factory          factory app      00 00 00020000 003e0000[0m
+[0;32mI (76) boot: End of partition table[0m
+[0;32mI (79) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=36b5ch (224092) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=00056b84 vaddr=3ffbdb60 size=06018h ( 24600) load[0m
+[0;32mI (176) esp_image: segment 2: paddr=0005cba4 vaddr=40080000 size=03474h ( 13428) load[0m
+[0;32mI (182) esp_image: segment 3: paddr=00060020 vaddr=400d0020 size=112d5ch (1125724) map[0m
+[0;32mI (583) esp_image: segment 4: paddr=00172d84 vaddr=40083474 size=18ecch (102092) load[0m
+[0;32mI (626) esp_image: segment 5: paddr=0018bc58 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (640) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (640) boot: Disabling RNG early entropy source...[0m
+[0;32mI (651) cpu_start: Multicore app[0m
+[0;32mI (659) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (659) cpu_start: Pro cpu start user code[0m
+[0;32mI (659) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (661) app_init: Application information:[0m
+[0;32mI (665) app_init: Project name:     light_switch[0m
+[0;32mI (669) app_init: App version:      1.0[0m
+[0;32mI (673) app_init: Compile time:     Nov 17 2026 17:15:35[0m
+[0;32mI (678) app_init: ELF file SHA256:  cded949ea...[0m
+[0;32mI (682) app_init: ESP-IDF:          v6.0.2-dirty[0m
+[0;32mI (687) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (690) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (694) efuse_init: Chip rev:         v3.0[0m
+[0;32mI (698) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (705) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM[0m
+[0;32mI (710) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM[0m
+[0;32mI (715) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM[0m
+[0;32mI (720) heap_init: At 3FFD51F8 len 0000AE08 (43 KiB): DRAM[0m
+[0;32mI (725) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (730) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (736) heap_init: At 4009C340 len 00003CC0 (15 KiB): IRAM[0m
+[0;32mI (743) spi_flash: detected chip: generic[0m
+[0;32mI (745) spi_flash: flash io: dio[0m
+[0;32mI (753) coexist: coex firmware version: 6f3d08c[0m
+[0;32mI (754) main_task: Started on CPU0[0m
+[0;32mI (754) main_task: Calling app_main()[0m
+[0;32mI (764) target: ENDPOINT=1[0m
+[0;32mI (784) wifi:wifi driver task: 3ffdb5ac, prio:23, stack:6656, core=0[0m
+[0;32mI (784) wifi:wifi firmware version: 00ad238[0m
+[0;32mI (784) wifi:wifi certification version: v7.0[0m
+[0;32mI (784) wifi:config NVS flash: enabled[0m
+[0;32mI (784) wifi:config nano formatting: disabled[0m
+[0;32mI (794) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (794) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (804) wifi:Init management short buffer num: 32[0m
+[0;32mI (804) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (814) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (814) wifi:Init static rx buffer num: 10[0m
+[0;32mI (814) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (824) wifi_init: rx ba win: 6[0m
+[0;32mI (824) wifi_init: accept mbox: 6[0m
+[0;32mI (824) wifi_init: tcpip mbox: 32[0m
+[0;32mI (834) wifi_init: udp mbox: 6[0m
+[0;32mI (834) wifi_init: tcp mbox: 6[0m
+[0;32mI (834) wifi_init: tcp tx win: 5760[0m
+[0;32mI (844) wifi_init: tcp rx win: 5760[0m
+[0;32mI (844) wifi_init: tcp mss: 1440[0m
+[0;32mI (844) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (844) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (854) chip[DL]: NVS set: chip-counters/reboot-count = 1 (0x1)[0m
+[0;32mI (864) chip[DL]: NVS set: chip-config/unique-id = "647B376C7CCA2EB8"[0m
+[0;32mI (864) BTDM_INIT: BT controller compile version [e02a38e][0m
+[0;32mI (874) BTDM_INIT: Using main XTAL as clock source[0m
+[0;32mI (874) BTDM_INIT: Bluetooth MAC: 94:b5:55:f8:9c:3a[0m
+[0;32mI (884) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;33mW (884) phy_init: failed to load RF calibration data (0x1102), falling back to full calibration[0m
+[0;32mI (954) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(2)[0m
+[0;32mI (1244) CHIP[DL]: BLE host-controller synced[0m
+[1;31mE (1754) chip[DL]: Long dispatch time: 884 ms, for event type 2[0m
+[0;32mI (1754) chip[DL]: Starting ESP WiFi layer[0m
+[0;32mI (1754) wifi:mode : sta (94:b5:55:f8:9c:38)[0m
+[0;32mI (1754) wifi:enable tsf[0m
+[0;33mW (1754) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (1764) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 43[0m
+[0;32mI (1764) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (1764) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 2[0m
+[0;33mW (1774) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (1784) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (1794) chip[SVR]: Initializing session resumption storage...[0m
+[0;32mI (1794) chip[SVR]: Initializing subscription resumption storage...[0m
+[0;32mI (1804) chip[SVR]: Server initializing...[0m
+[0;32mI (1804) chip[TS]: Last Known Good Time: [unknown][0m
+[0;32mI (1814) chip[TS]: Setting Last Known Good Time to firmware build time 2023-10-14T01:16:48[0m
+[0;32mI (1824) chip[DMG]: AccessControl: initializing[0m
+[0;32mI (1824) chip[DMG]: Examples::AccessControlDelegate::Init[0m
+[0;32mI (1824) chip[DMG]: AccessControl: setting[0m
+[0;32mI (1834) chip[DMG]: DefaultAclStorage: initializing[0m
+[0;32mI (1834) chip[DMG]: DefaultAclStorage: 0 entries loaded[0m
+[0;32mI (1844) chip[SVR]: WARNING: mTestEventTriggerDelegate is null[0m
+[0;32mI (1854) chip[ZCL]: Boot reason: 1[0m
+[0;32mI (1854) chip[ZCL]: Endpoint 1 On/off already set to new value[0m
+[0;32mI (1854) chip[SVR]: SCENE_DEBUG: RegisterSceneHandler ep=1 handler=0x3ffca560 listEmpty=0[0m
+[0;32mI (1864) chip[DMG]: AccessControlCluster: initializing[0m
+[0;32mI (1874) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (1874) chip[DIS]: Updating services using commissioning mode 1[0m
+[0;32mI (1884) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: 825D71E9AA38EF5F.[0m
+[0;32mI (1894) chip[DIS]: mDNS service published: _matterc._udp[0m
+[0;32mI (1894) chip[IN]: CASE Server enabling CASE session setups[0m
+[0;32mI (1904) chip[SVR]: Joining Multicast groups[0m
+[0;32mI (1904) chip[SVR]: Server Listening...[0m
+[0;32mI (1904) data_model: Cannot find minimum unused endpoint_id, try to find in the previous namespace[0m
+[0;32mI (1904) chip[DL]: I (1914) data_model: Failed to open node namespace[0m
+WIFI_EVENT_STA_START
+[0;33mW (1924) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (1934) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (1944) chip[DL]: Configuring CHIPoBLE advertising (interval 25 ms, connectable)[0m
+[0;32mI (1944) NimBLE: GAP procedure initiated: advertise; [0m
+[0;32mI (1944) NimBLE: disc_mode=2[0m
+[0;32mI (1954) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=40 adv_itvl_max=40[0m
+[0;32mI (1964) NimBLE: [0m
+
+[0;32mI (1964) chip[DL]: CHIPoBLE advertising started[0m
+[5n> I (2914) main_task: Returned from app_main()
+[0nI (31874) chip[DL]: bleAdv Timeout : Start slow advertisement
+[0;32mI (31874) chip[DL]: Configuring CHIPoBLE advertising (interval 500 ms, connectable)[0m
+[0;32mI (31874) chip[DL]: Device already advertising, stop active advertisement and restart[0m
+[0;32mI (31894) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (31894) NimBLE: GAP procedure initiated: advertise; [0m
+[0;32mI (31894) NimBLE: disc_mode=2[0m
+[0;32mI (31894) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=800 adv_itvl_max=800[0m
+[0;32mI (31904) NimBLE: [0m
+
+matter esp wifi connect [ARGUMENTOS_SENSIVEIS_REDACTADOS]
+
+Error: -1
+> matter esp wifi connect [ARGUMENTOS_SENSIVEIS_REDACTADOS]
+
+[1;31mE (149974) wifi_init: Failed to init, WiFi is initialized by esp_wifi_init[0m
+[0;32mI (149984) wifi:flush txq[0m
+[0;32mI (149984) wifi:stop sw txq[0m
+[0;32mI (149984) wifi:lmac stop hw txq[0m
+[0;33mW (149984) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (149984) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 3[0m
+[0;32mI (150064) wifi:mode : sta (94:b5:55:f8:9c:38)[0m
+[0;32mI (150074) wifi:enable tsf[0m
+Done
+> I (150074) chip[DL]: WIFI_EVENT_STA_STOP
+[0;32mI (150074) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 2[0m
+[0;33mW (150074) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (150084) chip[DL]: Attempting to connect WiFi station interface[0m
+[1;31mE (150094) wifi:sta is connecting, return error[0m
+[1;31mE (150094) chip[DL]: esp_wifi_connect() failed: ESP_ERR_WIFI_CONN[0m
+[0;32mI (150104) chip[DL]: WIFI_EVENT_STA_START[0m
+[0;33mW (150104) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (150114) chip[DL]: Attempting to connect WiFi station interface[0m
+[1;31mE (150114) wifi:sta is connecting, return error[0m
+[1;31mE (150124) chip[DL]: esp_wifi_connect() failed: ESP_ERR_WIFI_CONN[0m
+[0;32mI (150614) wifi:new:<2,1>, old:<1,0>, ap:<255,255>, sta:<2,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (150614) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (150624) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 43[0m
+[0;32mI (150624) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (150634) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (150674) wifi:connected with SMART_LOCKER_TESTE, aid = 2, channel 2, 40U, bssid = [CAMPO_SENSIVEL_REDACTADO]
+[0;32mI (150674) wifi:security: WPA2-PSK, phy: bgn, rssi: -60, cipher(pairwise:0x3, group:0x3), pmf:0[0m
+[0;32mI (150704) wifi:pm start, type: 1[0m
+
+[0;32mI (150704) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (150714) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 4[0m
+[0;32mI (150714) chip[DL]: WIFI_EVENT_STA_CONNECTED[0m
+[0;32mI (150714) chip[DL]: I (150724) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 9[0m
+WiFi station state change: NotConnected -> Connected
+[0;32mI (150724) chip[DL]: WiFi station interface connected[0m
+[0;32mI (150744) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (150744) chip[DL]: Updating advertising data[0m
+[0;32mI (150744) chip[DL]: Configuring CHIPoBLE advertising (interval 500 ms, connectable)[0m
+[0;32mI (150764) wifi:I (150764) chip[DL]: AP's beacon interval = 102400 us, DTIM period = 1Device already advertising, stop active advertisement and restart[0m
+
+[0;32mI (150764) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (150784) NimBLE: GAP procedure initiated: advertise; [0m
+[0;32mI (150784) NimBLE: disc_mode=2[0m
+[0;32mI (150784) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=800 adv_itvl_max=800[0m
+[0;32mI (150794) NimBLE: [0m
+
+[0;32mI (151764) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3[0m
+[0;32mI (151764) chip[DL]: IP_EVENT_GOT_IP6[0m
+[0;32mI (151764) chip[DL]: IPv6 addr available. Ready on WIFI_STA_DEF interface: fe80:0000:0000:0000:96b5:55ff:fef8:9c38[0m
+[0;32mI (151784) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (151794) chip[DIS]: Updating services using commissioning mode 1[0m
+[0;32mI (151794) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: 825D71E9AA38EF5F.[0m
+[0;32mI (151804) chip[DIS]: mDNS service published: _matterc._udp[0m
+[0;32mI (151804) chip[SVR]: Server initialization complete[0m
+[0;32mI (151824) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (151824) chip[DIS]: Updating services using commissioning mode 1[0m
+[0;32mI (151834) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: 825D71E9AA38EF5F.[0m
+[0;32mI (151844) chip[DIS]: mDNS service published: _matterc._udp[0m
+[0;32mI (151854) chip[IM]: No subscriptions to resume[0m
+[0;32mI (153244) esp_netif_handlers: sta ip: 192.168.0.102, mask: 255.255.255.0, gw: 192.168.0.1[0m
+[0;32mI (153244) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 0[0m
+[0;32mI (153254) chip[DL]: IP_EVENT_STA_GOT_IP[0m
+[0;32mI (153254) chip[DL]: IPv4 address changed on WiFi station interface: 192.168.0.102/255.255.255.0 gateway 192.168.0.1[0m
+[0;32mI (153254) chip[DL]: IPv4 Internet connectivity ESTABLISHED[0m
+[0;32mI (153274) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (153284) chip[DIS]: Updating services using commissioning mode 1[0m
+[0;32mI (153294) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: 825D71E9AA38EF5F.[0m
+[0;32mI (153304) chip[DIS]: mDNS service published: _matterc._udp[0m
+[0;32mI (263474) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (271654) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (288124) wifi:<ba-add>idx:0 (ifx:0, c4:e9:84:54:12:4e), tid:0, ssn:0, winSize:64[0m
+[0;32mI (288134) chip[EM]: >>> [E:21117r S:0 M:29501601] (U) Msg RX from 0:CFB3BD28C226557D [0000] to 0000000000000000 --- Type 0000:20 (SecureChannel:PBKDFParamRequest) (B:98)[0m
+[0;32mI (288154) chip[EM]: <<< [E:21117r S:0 M:45304726 (Ack:29501601)] (U) Msg TX from 0000000000000000 to 0:CFB3BD28C226557D [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (288174) chip[EM]: <<< [E:21117r S:0 M:45304727 (Ack:29501601)] (U) Msg TX from 0000000000000000 to 0:CFB3BD28C226557D [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:21 (SecureChannel:PBKDFParamResponse) (B:158)[0m
+[0;32mI (288194) chip[EM]: ??1 [E:21117r S:0 M:45304727] (U) Msg Retransmission to 0:0000000000000000 scheduled for 367ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (288204) chip[SVR]: Commissioning session establishment step started[0m
+[0;32mI (288244) chip[EM]: >>> [E:21117r S:0 M:29501602 (Ack:45304727)] (U) Msg RX from 0:CFB3BD28C226557D [0000] to 0000000000000000 --- Type 0000:22 (SecureChannel:PASE_Pake1) (B:96)[0m
+[0;32mI (288264) chip[EM]: <<< [E:21117r S:0 M:45304728 (Ack:29501602)] (U) Msg TX from 0000000000000000 to 0:CFB3BD28C226557D [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (288424) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (290004) chip[EM]: <<< [E:21117r S:0 M:45304729 (Ack:29501602)] (U) Msg TX from 0000000000000000 to 0:CFB3BD28C226557D [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:23 (SecureChannel:PASE_Pake2) (B:131)[0m
+[0;32mI (290024) chip[EM]: ??1 [E:21117r S:0 M:45304729] (U) Msg Retransmission to 0:0000000000000000 scheduled for 389ms from now [State:Active II:500 AI:300 AT:4000][0m
+[1;31mE (290034) chip[DL]: Long dispatch time: 1795 ms, for event type 3[0m
+[0;32mI (290074) chip[EM]: >>> [E:21117r S:0 M:29501603 (Ack:45304729)] (U) Msg RX from 0:CFB3BD28C226557D [0000] to 0000000000000000 --- Type 0000:24 (SecureChannel:PASE_Pake3) (B:63)[0m
+[0;32mI (290084) chip[EM]: <<< [E:21117r S:0 M:45304730 (Ack:29501603)] (U) Msg TX from 0000000000000000 to 0:CFB3BD28C226557D [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (290104) chip[EM]: <<< [E:21117r S:0 M:45304731 (Ack:29501603)] (U) Msg TX from 0000000000000000 to 0:CFB3BD28C226557D [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)[0m
+[0;32mI (290124) chip[EM]: ??1 [E:21117r S:0 M:45304731] (U) Msg Retransmission to 0:0000000000000000 scheduled for 370ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (290144) chip[SC]: SecureSession[0x3ffc6a20, LSID:48152]: State change 'kEstablishing' --> 'kActive'[0m
+[0;32mI (290144) chip[SVR]: Commissioning completed session establishment step[0m
+[0;32mI (290164) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (290174) chip[DIS]: Updating services using commissioning mode 0[0m
+[0;32mI (290184) chip[SVR]: Device completed Rendezvous process[0m
+[0;32mI (290194) chip[EM]: >>> [E:21118r S:48152 M:111422008] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:136)[0m
+[0;32mI (290214) chip[EM]: >>> [E:21117r S:0 M:29501604 (Ack:45304731)] (U) Msg RX from 0:CFB3BD28C226557D [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (290224) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (290234) chip[DL]: CHIPoBLE advertising stopped[0m
+[1;31mE (290234) chip[DMG]: Fail to retrieve data, roll back and encode status on clusterId: 0x0000_0030, attributeId: 0x0000_000Cerr = 586[0m
+[0;32mI (290244) chip[DL]: NVS set: chip-config/reg-location = 0 (0x0)[0m
+[0;32mI (290254) chip[EM]: <<< [E:21118r S:48152 M:9926674 (Ack:111422008)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0001:05 (IM:ReportData) (B:257)[0m
+[0;32mI (290274) chip[EM]: ??1 [E:21118r S:48152 M:9926674] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 375ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (290294) chip[EM]: >>> [E:21119r S:48152 M:111422009] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:80)[0m
+[0;32mI (290314) chip[EM]: >>> [E:21118r S:48152 M:111422010 (Ack:9926674)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[1;31mE (290334) chip[DMG]: Fail to retrieve data, roll back and encode status on clusterId: 0x0000_003E, attributeId: 0x0000_0006err = 586[0m
+[0;32mI (290344) chip[EM]: <<< [E:21119r S:48152 M:9926675 (Ack:111422009)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0001:05 (IM:ReportData) (B:147)[0m
+[0;32mI (290354) chip[EM]: ??1 [E:21119r S:48152 M:9926675] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 363ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (290384) chip[EM]: >>> [E:21120r S:48152 M:111422011] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:65)[0m
+[0;32mI (290404) chip[FS]: GeneralCommissioning: Received ArmFailSafe (60s)[0m
+[0;32mI (290404) chip[EM]: <<< [E:21120r S:48152 M:9926676 (Ack:111422011)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0001:09 (IM:InvokeCommandResponse) (B:70)[0m
+[0;32mI (290424) chip[EM]: ??1 [E:21120r S:48152 M:9926676] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 331ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (290444) chip[EM]: >>> [E:21119r S:48152 M:111422012 (Ack:9926675)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (290464) chip[EM]: >>> [E:21121r S:48152 M:111422013] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:70)[0m
+[0;32mI (290484) chip[DL]: NVS set: chip-config/reg-location = 0 (0x0)[0m
+[0;32mI (290494) chip[DL]: NVS set: chip-config/country-code = "XX"[0m
+[0;32mI (290494) chip[EM]: <<< [E:21121r S:48152 M:9926677 (Ack:111422013)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0001:09 (IM:InvokeCommandResponse) (B:70)[0m
+[0;32mI (290514) chip[EM]: ??1 [E:21121r S:48152 M:9926677] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 411ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (290534) chip[EM]: >>> [E:21120r S:48152 M:111422014 (Ack:9926676)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (290554) chip[EM]: >>> [E:21122r S:48152 M:111422015] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:62)[0m
+[0;32mI (290564) chip[ZCL]: OpCreds: Certificate Chain request received for PAI[0m
+[0;32mI (290574) chip[EM]: <<< [E:21122r S:48152 M:9926678 (Ack:111422015)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0001:09 (IM:InvokeCommandResponse) (B:531)[0m
+[0;32mI (290594) chip[EM]: ??1 [E:21122r S:48152 M:9926678] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 354ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (290614) chip[EM]: >>> [E:21121r S:48152 M:111422016 (Ack:9926677)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (290634) chip[EM]: >>> [E:21123r S:48152 M:111422017] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:62)[0m
+[0;32mI (290644) chip[ZCL]: OpCreds: Certificate Chain request received for DAC[0m
+[0;32mI (290654) chip[EM]: <<< [E:21123r S:48152 M:9926679 (Ack:111422017)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0001:09 (IM:InvokeCommandResponse) (B:561)[0m
+[0;32mI (290674) chip[EM]: ??1 [E:21123r S:48152 M:9926679] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 339ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (290694) chip[EM]: >>> [E:21122r S:48152 M:111422018 (Ack:9926678)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (290704) chip[EM]: >>> [E:21124r S:48152 M:111422019] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:94)[0m
+[0;32mI (290724) chip[ZCL]: OpCreds: Received an AttestationRequest command[0m
+[0;32mI (291094) chip[ZCL]: OpCreds: AttestationRequest successful.[0m
+[0;32mI (291104) chip[EM]: <<< [E:21124r S:48152 M:9926680 (Ack:111422019)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0001:09 (IM:InvokeCommandResponse) (B:718)[0m
+[0;32mI (291114) chip[EM]: ??1 [E:21124r S:48152 M:9926680] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 366ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (291134) chip[EM]: >>> [E:21123r S:48152 M:111422020 (Ack:9926679)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (291154) chip[EM]: >>> [E:21124r S:48152 M:111422019] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:94)[0m
+[0;32mI (291174) chip[EM]: <<< [E:21124r S:48152 M:9926681 (Ack:111422019)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (291194) chip[EM]: >>> [E:21125r S:48152 M:111422021] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:94)[0m
+[0;32mI (291204) chip[ZCL]: OpCreds: Received a CSRRequest command[0m
+[0;32mI (291914) chip[ZCL]: OpCreds: AllocatePendingOperationalKey succeeded[0m
+[0;32mI (292274) chip[ZCL]: OpCreds: CSRRequest successful.[0m
+[0;32mI (292284) chip[EM]: <<< [E:21125r S:48152 M:9926682 (Ack:111422021)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0001:09 (IM:InvokeCommandResponse) (B:396)[0m
+[0;32mI (292304) chip[EM]: ??1 [E:21125r S:48152 M:9926682] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 388ms from now [State:Active II:500 AI:300 AT:4000][0m
+[1;31mE (292314) chip[DL]: Long dispatch time: 1131 ms, for event type 3[0m
+[0;32mI (292324) chip[EM]: >>> [E:21124r S:48152 M:111422022 (Ack:9926680)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (292344) chip[EM]: >>> [E:21125r S:48152 M:111422021] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:94)[0m
+[0;32mI (292354) chip[EM]: <<< [E:21125r S:48152 M:9926683 (Ack:111422021)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (292374) chip[EM]: >>> [E:21125r S:48152 M:111422021] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:94)[0m
+[0;32mI (292394) chip[EM]: <<< [E:21125r S:48152 M:9926684 (Ack:111422021)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (292414) chip[EM]: >>> [E:21126r S:48152 M:111422023] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:293)[0m
+[0;32mI (292434) chip[ZCL]: OpCreds: Received an AddTrustedRootCertificate command[0m
+[0;32mI (293154) chip[ZCL]: OpCreds: AddTrustedRootCertificate successful.[0m
+[0;32mI (293164) chip[EM]: <<< [E:21126r S:48152 M:9926685 (Ack:111422023)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)[0m
+[0;32mI (293184) chip[EM]: ??1 [E:21126r S:48152 M:9926685] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 353ms from now [State:Active II:500 AI:300 AT:4000][0m
+[1;31mE (293194) chip[DL]: Long dispatch time: 786 ms, for event type 3[0m
+[0;32mI (293204) chip[EM]: >>> [E:21125r S:48152 M:111422024 (Ack:9926682)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (293224) chip[EM]: >>> [E:21126r S:48152 M:111422023] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:293)[0m
+[0;32mI (293234) chip[EM]: <<< [E:21126r S:48152 M:9926686 (Ack:111422023)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (293254) chip[EM]: >>> [E:21126r S:48152 M:111422023] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:293)[0m
+[0;32mI (293274) chip[EM]: <<< [E:21126r S:48152 M:9926687 (Ack:111422023)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (293294) chip[EM]: >>> [E:21127r S:48152 M:111422025] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:567)[0m
+[0;32mI (293314) chip[ZCL]: OpCreds: Received an AddNOC command[0m
+[0;32mI (293314) chip[FP]: Validating NOC chain[0m
+[0;32mI (294764) chip[FP]: NOC chain validation successful[0m
+[0;32mI (294764) chip[FP]: Added new fabric at index: 0x1[0m
+[0;32mI (294764) chip[FP]: Assigned compressed fabric ID: 0x799A1E91DCD7C33A, node ID: 0x0000000000005164[0m
+[0;32mI (294784) chip[TS]: Last Known Good Time: 2023-10-14T01:16:48[0m
+[0;32mI (294784) chip[TS]: New proposed Last Known Good Time: 2021-01-01T00:00:00[0m
+[0;32mI (294794) chip[TS]: Retaining current Last Known Good Time[0m
+[0;32mI (294814) chip[ZCL]: OpCreds: ACL entry created for Fabric index 0x1 CASE Admin Subject 0x000000000001B669[0m
+[0;32mI (294814) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000005164[0m
+[0;32mI (294824) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000005164.[0m
+[0;32mI (294834) chip[DIS]: mDNS service published: _matter._tcp[0m
+[0;32mI (294844) chip[ZCL]: OpCreds: successfully created fabric index 0x1 via AddNOC[0m
+[0;32mI (294844) chip[EM]: <<< [E:21127r S:48152 M:9926688 (Ack:111422025)] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0001:09 (IM:InvokeCommandResponse) (B:70)[0m
+[0;32mI (294864) chip[EM]: ??1 [E:21127r S:48152 M:9926688] (S) Msg Retransmission to 1:FFFFFFFB00000000 scheduled for 331ms from now [State:Active II:500 AI:300 AT:4000][0m
+[1;31mE (294874) chip[DL]: Long dispatch time: 1585 ms, for event type 3[0m
+[0;32mI (294894) chip[EM]: >>> [E:21126r S:48152 M:111422026 (Ack:9926685)] (S) Msg RX from 1:FFFFFFFB00000000 [C33A] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (294914) chip[EM]: >>> [E:21127r S:48152 M:111422025] (S) Msg RX from 1:FFFFFFFB00000000 [C33A] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:567)[0m
+[0;32mI (294924) chip[EM]: <<< [E:21127r S:48152 M:9926689 (Ack:111422025)] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (294954) chip[EM]: >>> [E:21127r S:48152 M:111422025] (S) Msg RX from 1:FFFFFFFB00000000 [C33A] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:567)[0m
+[0;32mI (294964) chip[EM]: <<< [E:21127r S:48152 M:9926690 (Ack:111422025)] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (294994) chip[EM]: >>> [E:21127r S:48152 M:111422025] (S) Msg RX from 1:FFFFFFFB00000000 [C33A] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:567)[0m
+[0;32mI (295004) chip[EM]: <<< [E:21127r S:48152 M:9926691 (Ack:111422025)] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (295034) chip[EM]: >>> [E:21127r S:48152 M:111422027 (Ack:9926688)] (S) Msg RX from 1:FFFFFFFB00000000 [C33A] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (295064) chip[EM]: >>> [E:21128r S:0 M:29501605] (U) Msg RX from 0:CE0A62B21079FCD0 [0000] to 0000000000000000 --- Type 0000:30 (SecureChannel:CASE_Sigma1) (B:203)[0m
+[0;32mI (295084) chip[IN]: CASE Server received Sigma1 message . Starting handshake. EC 0x3ffc8648[0m
+[0;32mI (295084) chip[EM]: <<< [E:21128r S:0 M:45304732 (Ack:29501605)] (U) Msg TX from 0000000000000000 to 0:CE0A62B21079FCD0 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (295104) chip[SC]: Received Sigma1 msg[0m
+[0;32mI (295114) chip[SC]: CASE matched destination ID: fabricIndex 1, NodeID 0x0000000000005164[0m
+[0;32mI (296164) chip[EM]: <<< [E:21128r S:0 M:45304733 (Ack:29501605)] (U) Msg TX from 0000000000000000 to 0:CE0A62B21079FCD0 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:31 (SecureChannel:CASE_Sigma2) (B:752)[0m
+[0;32mI (296184) chip[EM]: ??1 [E:21128r S:0 M:45304733] (U) Msg Retransmission to 0:0000000000000000 scheduled for 402ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (296194) chip[SC]: Sent Sigma2 msg[0m
+[1;31mE (296194) chip[DL]: Long dispatch time: 1131 ms, for event type 3[0m
+[0;32mI (296204) chip[EM]: >>> [E:21128r S:0 M:29501606 (Ack:45304733)] (U) Msg RX from 0:CE0A62B21079FCD0 [0000] to 0000000000000000 --- Type 0000:32 (SecureChannel:CASE_Sigma3) (B:598)[0m
+[0;32mI (296224) chip[EM]: <<< [E:21128r S:0 M:45304734 (Ack:29501606)] (U) Msg TX from 0000000000000000 to 0:CE0A62B21079FCD0 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (296234) chip[SC]: Received Sigma3 msg[0m
+[1;31mE (296244) chip[SC]: The device does not support GetClock_RealTimeMS() API: 6c.  Falling back to Last Known Good UTC Time[0m
+[1;31mE (298404) chip[DL]: Long dispatch time: 2158 ms, for event type 2[0m
+[0;32mI (298424) chip[EM]: <<< [E:21128r S:0 M:45304735 (Ack:29501606)] (U) Msg TX from 0000000000000000 to 0:CE0A62B21079FCD0 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)[0m
+[0;32mI (298434) chip[EM]: ??1 [E:21128r S:0 M:45304735] (U) Msg Retransmission to 0:0000000000000000 scheduled for 332ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (298454) chip[SC]: SecureSession[0x3ffc6b00, LSID:48153]: State change 'kEstablishing' --> 'kActive'[0m
+[0;32mI (298454) chip[IN]: CASE Session established to peer: <000000000001B669, 1>[0m
+[0;32mI (298474) chip[EM]: >>> [E:21129r S:48153 M:145568607] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000005164 --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)[0m
+[0;32mI (298494) chip[FS]: GeneralCommissioning: Received CommissioningComplete[0m
+[0;32mI (298504) chip[FP]: Metadata for Fabric 0x1 persisted to storage.[0m
+[0;32mI (298574) chip[TS]: Committing Last Known Good Time to storage: 2023-10-14T01:16:48[0m
+[0;32mI (298584) chip[ZCL]: OpCreds: Fabric index 0x1 was committed to storage. Compressed Fabric Id 0x799A1E91DCD7C33A, FabricId 0000000000000001, NodeId 0000000000005164, VendorId 0xFFF1[0m
+[0;32mI (298614) chip[FS]: GeneralCommissioning: Successfully committed pending fabric data[0m
+[0;32mI (298614) chip[FS]: Fail-safe cleanly disarmed[0m
+[0;32mI (298614) chip[EM]: <<< [E:21129r S:48153 M:55878366 (Ack:145568607)] (S) Msg TX from 0000000000005164 to 1:000000000001B669 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:48286] --- Type 0001:09 (IM:InvokeCommandResponse) (B:70)[0m
+[0;32mI (298634) chip[EM]: ??1 [E:21129r S:48153 M:55878366] (S) Msg Retransmission to 1:000000000001B669 scheduled for 330ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (298654) chip[EM]: >>> [E:21128r S:0 M:29501607 (Ack:45304735)] (U) Msg RX from 0:CE0A62B21079FCD0 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (298664) chip[SVR]: Commissioning completed successfully[0m
+[0;32mI (298674) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (298684) chip[DIS]: Updating services using commissioning mode 0[0m
+[0;32mI (298694) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000005164[0m
+[0;32mI (298694) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000005164.[0m
+[0;32mI (298714) chip[DIS]: mDNS service published: _matter._tcp[0m
+[0;32mI (298714) chip[SC]: SecureSession[0x3ffc6a20, LSID:48152]: State change 'kActive' --> 'kPendingEviction'[0m
+[0;32mI (298714) esp_matter_core: Commissioning Complete[0m
+[0;32mI (298734) chip[EM]: >>> [E:21129r S:48153 M:145568608 (Ack:55878366)] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000005164 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (298744) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (298764) chip[DL]: BLE deinit successful and memory reclaimed[0m
+[0;32mI (320544) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (339264) chip[EM]: >>> [E:21254r S:0 M:75760509] (U) Msg RX from 0:FAA9647CD331B134 [0000] to 0000000000000000 --- Type 0000:30 (SecureChannel:CASE_Sigma1) (B:203)[0m
+[0;32mI (339284) chip[IN]: CASE Server received Sigma1 message . Starting handshake. EC 0x3ffc8648[0m
+[0;32mI (339284) chip[EM]: <<< [E:21254r S:0 M:45304736 (Ack:75760509)] (U) Msg TX from 0000000000000000 to 0:FAA9647CD331B134 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:41749] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (339304) chip[SC]: Received Sigma1 msg[0m
+[0;32mI (339314) chip[SC]: CASE matched destination ID: fabricIndex 1, NodeID 0x0000000000005164[0m
+[0;32mI (340344) chip[EM]: <<< [E:21254r S:0 M:45304737 (Ack:75760509)] (U) Msg TX from 0000000000000000 to 0:FAA9647CD331B134 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:41749] --- Type 0000:31 (SecureChannel:CASE_Sigma2) (B:752)[0m
+[0;32mI (340364) chip[EM]: ??1 [E:21254r S:0 M:45304737] (U) Msg Retransmission to 0:0000000000000000 scheduled for 349ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (340374) chip[SC]: Sent Sigma2 msg[0m
+[1;31mE (340374) chip[DL]: Long dispatch time: 1113 ms, for event type 3[0m
+[0;32mI (340384) chip[EM]: >>> [E:21254r S:0 M:75760510 (Ack:45304737)] (U) Msg RX from 0:FAA9647CD331B134 [0000] to 0000000000000000 --- Type 0000:32 (SecureChannel:CASE_Sigma3) (B:598)[0m
+[0;32mI (340404) chip[EM]: <<< [E:21254r S:0 M:45304738 (Ack:75760510)] (U) Msg TX from 0000000000000000 to 0:FAA9647CD331B134 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:41749] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (340424) chip[SC]: Received Sigma3 msg[0m
+[1;31mE (340434) chip[SC]: The device does not support GetClock_RealTimeMS() API: 6c.  Falling back to Last Known Good UTC Time[0m
+[1;31mE (342544) chip[DL]: Long dispatch time: 2106 ms, for event type 2[0m
+[0;32mI (342554) chip[EM]: <<< [E:21254r S:0 M:45304739 (Ack:75760510)] (U) Msg TX from 0000000000000000 to 0:FAA9647CD331B134 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:41749] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)[0m
+[0;32mI (342574) chip[EM]: ??1 [E:21254r S:0 M:45304739] (U) Msg Retransmission to 0:0000000000000000 scheduled for 339ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (342594) chip[SC]: SecureSession[0x3ffc6be0, LSID:48154]: State change 'kEstablishing' --> 'kActive'[0m
+[0;32mI (342594) chip[IN]: CASE Session established to peer: <000000000001B669, 1>[0m
+[0;32mI (342614) chip[EM]: >>> [E:21255r S:48154 M:133005834] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000005164 --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)[0m
+[0;32mI (342634) data_model: Received command 0x00000001 for endpoint 0x0001's cluster 0x00000006[0m
+[0;32mI (342634) chip[ZCL]: Toggle ep1 on/off from state 0 to 1[0m
+[0;32mI (342634) chip[ZCL]: On Command - OffWaitTime :  0[0m
+[0;32mI (342644) chip[ZCL]: On/Toggle Command - Stop Timer[0m
+[0;32mI (342644) target: ACTUATE,t_us=341911025,on=1[0m
+[0;32mI (342654) chip[EM]: <<< [E:21255r S:48154 M:233621532 (Ack:133005834)] (S) Msg TX from 0000000000005164 to 1:000000000001B669 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:41749] --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)[0m
+[0;32mI (342674) chip[EM]: ??1 [E:21255r S:48154 M:233621532] (S) Msg Retransmission to 1:000000000001B669 scheduled for 387ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (342684) chip[EM]: >>> [E:21254r S:0 M:75760511 (Ack:45304739)] (U) Msg RX from 0:FAA9647CD331B134 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (342704) chip[EM]: >>> [E:21255r S:48154 M:133005835 (Ack:233621532)] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000005164 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (355624) chip[EM]: >>> [E:27855r S:0 M:209083120] (U) Msg RX from 0:9A26E10D1C3F6A27 [0000] to 0000000000000000 --- Type 0000:30 (SecureChannel:CASE_Sigma1) (B:203)[0m
+[0;32mI (355644) chip[IN]: CASE Server received Sigma1 message . Starting handshake. EC 0x3ffc8648[0m
+[0;32mI (355644) chip[EM]: <<< [E:27855r S:0 M:45304740 (Ack:209083120)] (U) Msg TX from 0000000000000000 to 0:9A26E10D1C3F6A27 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:55648] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (355664) chip[SC]: Received Sigma1 msg[0m
+[0;32mI (355674) chip[SC]: CASE matched destination ID: fabricIndex 1, NodeID 0x0000000000005164[0m
+[0;32mI (356704) chip[EM]: <<< [E:27855r S:0 M:45304741 (Ack:209083120)] (U) Msg TX from 0000000000000000 to 0:9A26E10D1C3F6A27 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:55648] --- Type 0000:31 (SecureChannel:CASE_Sigma2) (B:752)[0m
+[0;32mI (356724) chip[EM]: ??1 [E:27855r S:0 M:45304741] (U) Msg Retransmission to 0:0000000000000000 scheduled for 342ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (356734) chip[SC]: Sent Sigma2 msg[0m
+[1;31mE (356734) chip[DL]: Long dispatch time: 1112 ms, for event type 3[0m
+[0;32mI (356744) chip[EM]: >>> [E:27855r S:0 M:209083121 (Ack:45304741)] (U) Msg RX from 0:9A26E10D1C3F6A27 [0000] to 0000000000000000 --- Type 0000:32 (SecureChannel:CASE_Sigma3) (B:598)[0m
+[0;32mI (356754) chip[EM]: <<< [E:27855r S:0 M:45304742 (Ack:209083121)] (U) Msg TX from 0000000000000000 to 0:9A26E10D1C3F6A27 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:55648] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (356774) chip[SC]: Received Sigma3 msg[0m
+[1;31mE (356784) chip[SC]: The device does not support GetClock_RealTimeMS() API: 6c.  Falling back to Last Known Good UTC Time[0m
+[1;31mE (358904) chip[DL]: Long dispatch time: 2111 ms, for event type 2[0m
+[0;32mI (358914) chip[EM]: <<< [E:27855r S:0 M:45304743 (Ack:209083121)] (U) Msg TX from 0000000000000000 to 0:9A26E10D1C3F6A27 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:55648] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)[0m
+[0;32mI (358934) chip[EM]: ??1 [E:27855r S:0 M:45304743] (U) Msg Retransmission to 0:0000000000000000 scheduled for 331ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (358954) chip[SC]: SecureSession[0x3ffc6a20, LSID:48155]: State change 'kEstablishing' --> 'kActive'[0m
+[0;32mI (358954) chip[IN]: CASE Session established to peer: <000000000001B669, 1>[0m
+[0;32mI (358974) chip[EM]: >>> [E:27856r S:48155 M:71916204] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000005164 --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)[0m
+[0;32mI (358994) data_model: Received command 0x00000000 for endpoint 0x0001's cluster 0x00000006[0m
+[0;32mI (358994) chip[ZCL]: Toggle ep1 on/off from state 1 to 0[0m
+[0;32mI (358994) target: ACTUATE,t_us=358257609,on=0[0m
+[0;32mI (359014) chip[ZCL]: Off completed. reset OnTime to  0[0m
+[0;32mI (359014) chip[EM]: <<< [E:27856r S:48155 M:203418857 (Ack:71916204)] (S) Msg TX from 0000000000005164 to 1:000000000001B669 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:55648] --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)[0m
+[0;32mI (359034) chip[EM]: ??1 [E:27856r S:48155 M:203418857] (S) Msg Retransmission to 1:000000000001B669 scheduled for 403ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (359054) chip[EM]: >>> [E:27855r S:0 M:209083122 (Ack:45304743)] (U) Msg RX from 0:9A26E10D1C3F6A27 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (359064) chip[EM]: >>> [E:27856r S:48155 M:71916205 (Ack:203418857)] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000005164 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (384054) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (398794) chip[EM]: >>> [E:9171r S:0 M:53020527] (U) Msg RX from 0:BEC5E7BBCF8658A5 [0000] to 0000000000000000 --- Type 0000:30 (SecureChannel:CASE_Sigma1) (B:203)[0m
+[0;32mI (398804) chip[IN]: CASE Server received Sigma1 message . Starting handshake. EC 0x3ffc8648[0m
+[0;32mI (398804) chip[EM]: <<< [E:9171r S:0 M:45304744 (Ack:53020527)] (U) Msg TX from 0000000000000000 to 0:BEC5E7BBCF8658A5 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:34896] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (398824) chip[SC]: Received Sigma1 msg[0m
+[0;32mI (398834) chip[SC]: CASE matched destination ID: fabricIndex 1, NodeID 0x0000000000005164[0m
+[0;32mI (399864) chip[EM]: <<< [E:9171r S:0 M:45304745 (Ack:53020527)] (U) Msg TX from 0000000000000000 to 0:BEC5E7BBCF8658A5 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:34896] --- Type 0000:31 (SecureChannel:CASE_Sigma2) (B:752)[0m
+[0;32mI (399884) chip[EM]: ??1 [E:9171r S:0 M:45304745] (U) Msg Retransmission to 0:0000000000000000 scheduled for 338ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (399904) chip[SC]: Sent Sigma2 msg[0m
+[1;31mE (399904) chip[DL]: Long dispatch time: 1112 ms, for event type 3[0m
+[0;32mI (399904) chip[EM]: >>> [E:9171r S:0 M:53020528 (Ack:45304745)] (U) Msg RX from 0:BEC5E7BBCF8658A5 [0000] to 0000000000000000 --- Type 0000:32 (SecureChannel:CASE_Sigma3) (B:598)[0m
+[0;32mI (399924) chip[EM]: <<< [E:9171r S:0 M:45304746 (Ack:53020528)] (U) Msg TX from 0000000000000000 to 0:BEC5E7BBCF8658A5 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:34896] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (399934) chip[SC]: Received Sigma3 msg[0m
+[1;31mE (399954) chip[SC]: The device does not support GetClock_RealTimeMS() API: 6c.  Falling back to Last Known Good UTC Time[0m
+[1;31mE (402064) chip[DL]: Long dispatch time: 2108 ms, for event type 2[0m
+[0;32mI (402084) chip[EM]: <<< [E:9171r S:0 M:45304747 (Ack:53020528)] (U) Msg TX from 0000000000000000 to 0:BEC5E7BBCF8658A5 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:34896] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)[0m
+[0;32mI (402104) chip[EM]: ??1 [E:9171r S:0 M:45304747] (U) Msg Retransmission to 0:0000000000000000 scheduled for 339ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (402124) chip[SC]: SecureSession[0x3ffc6cc0, LSID:48156]: State change 'kEstablishing' --> 'kActive'[0m
+[0;32mI (402124) chip[IN]: CASE Session established to peer: <000000000001B669, 1>[0m
+[0;32mI (402144) chip[EM]: >>> [E:9172r S:48156 M:250193872] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000005164 --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)[0m
+[0;32mI (402164) data_model: Received command 0x00000001 for endpoint 0x0001's cluster 0x00000006[0m
+[0;32mI (402164) chip[ZCL]: Toggle ep1 on/off from state 0 to 1[0m
+[0;32mI (402164) chip[ZCL]: On Command - OffWaitTime :  0[0m
+[0;32mI (402174) chip[ZCL]: On/Toggle Command - Stop Timer[0m
+[0;32mI (402174) target: ACTUATE,t_us=401441513,on=1[0m
+[0;32mI (402194) chip[EM]: <<< [E:9172r S:48156 M:222216638 (Ack:250193872)] (S) Msg TX from 0000000000005164 to 1:000000000001B669 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:34896] --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)[0m
+[0;32mI (402214) chip[EM]: ??1 [E:9172r S:48156 M:222216638] (S) Msg Retransmission to 1:000000000001B669 scheduled for 392ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (402234) chip[EM]: >>> [E:9171r S:0 M:53020529 (Ack:45304747)] (U) Msg RX from 0:BEC5E7BBCF8658A5 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (402244) chip[EM]: >>> [E:9172r S:48156 M:250193873 (Ack:222216638)] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000005164 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (410244) chip[EM]: >>> [E:63359r S:0 M:22649019] (U) Msg RX from 0:9E152ACDC351BA8F [0000] to 0000000000000000 --- Type 0000:30 (SecureChannel:CASE_Sigma1) (B:203)[0m
+[0;32mI (410264) chip[IN]: CASE Server received Sigma1 message . Starting handshake. EC 0x3ffc8648[0m
+[0;32mI (410264) chip[EM]: <<< [E:63359r S:0 M:45304748 (Ack:22649019)] (U) Msg TX from 0000000000000000 to 0:9E152ACDC351BA8F [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:36680] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (410284) chip[SC]: Received Sigma1 msg[0m
+[0;32mI (410284) chip[SC]: CASE matched destination ID: fabricIndex 1, NodeID 0x0000000000005164[0m
+[0;32mI (411324) chip[EM]: <<< [E:63359r S:0 M:45304749 (Ack:22649019)] (U) Msg TX from 0000000000000000 to 0:9E152ACDC351BA8F [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:36680] --- Type 0000:31 (SecureChannel:CASE_Sigma2) (B:752)[0m
+[0;32mI (411334) chip[EM]: ??1 [E:63359r S:0 M:45304749] (U) Msg Retransmission to 0:0000000000000000 scheduled for 359ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (411354) chip[SC]: Sent Sigma2 msg[0m
+[1;31mE (411354) chip[DL]: Long dispatch time: 1111 ms, for event type 3[0m
+[0;32mI (411354) chip[EM]: >>> [E:63359r S:0 M:22649020 (Ack:45304749)] (U) Msg RX from 0:9E152ACDC351BA8F [0000] to 0000000000000000 --- Type 0000:32 (SecureChannel:CASE_Sigma3) (B:598)[0m
+[0;32mI (411374) chip[EM]: <<< [E:63359r S:0 M:45304750 (Ack:22649020)] (U) Msg TX from 0000000000000000 to 0:9E152ACDC351BA8F [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:36680] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (411404) chip[SC]: Received Sigma3 msg[0m
+[1;31mE (411414) chip[SC]: The device does not support GetClock_RealTimeMS() API: 6c.  Falling back to Last Known Good UTC Time[0m
+[1;31mE (413524) chip[DL]: Long dispatch time: 2106 ms, for event type 2[0m
+[0;32mI (413534) chip[EM]: <<< [E:63359r S:0 M:45304751 (Ack:22649020)] (U) Msg TX from 0000000000000000 to 0:9E152ACDC351BA8F [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:36680] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)[0m
+[0;32mI (413554) chip[EM]: ??1 [E:63359r S:0 M:45304751] (U) Msg Retransmission to 0:0000000000000000 scheduled for 358ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (413574) chip[SC]: SecureSession[0x3ffc6da0, LSID:48157]: State change 'kEstablishing' --> 'kActive'[0m
+[0;32mI (413574) chip[IN]: CASE Session established to peer: <000000000001B669, 1>[0m
+[0;32mI (413594) chip[EM]: >>> [E:63360r S:48157 M:139039630] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000005164 --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)[0m
+[0;32mI (413614) data_model: Received command 0x00000000 for endpoint 0x0001's cluster 0x00000006[0m
+[0;32mI (413614) chip[ZCL]: Toggle ep1 on/off from state 1 to 0[0m
+[0;32mI (413614) target: ACTUATE,t_us=412878111,on=0[0m
+[0;32mI (413634) chip[ZCL]: Off completed. reset OnTime to  0[0m
+[0;32mI (413634) chip[EM]: <<< [E:63360r S:48157 M:84505231 (Ack:139039630)] (S) Msg TX from 0000000000005164 to 1:000000000001B669 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:36680] --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)[0m
+[0;32mI (413654) chip[EM]: ??1 [E:63360r S:48157 M:84505231] (S) Msg Retransmission to 1:000000000001B669 scheduled for 375ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (413674) chip[EM]: >>> [E:63359r S:0 M:22649021 (Ack:45304751)] (U) Msg RX from 0:9E152ACDC351BA8F [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (413694) chip[EM]: >>> [E:63360r S:48157 M:139039631 (Ack:84505231)] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000005164 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (510674) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (776184) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (1331864) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (2760574) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (2764254) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (2771304) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (2785214) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (2813244) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (2868264) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (2982304) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (3206394) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (3641084) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (4134254) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (4138454) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (4147144) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (4164324) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (4196954) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (4263534) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[A[B    I (4394864) ROUTE_HOOK: Ignore invalid ICMP packet
+
+
+> 
+
+> 
+
+> 
+
+> exit
+
+Error: -1
+> 

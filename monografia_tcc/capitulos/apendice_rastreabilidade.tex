@@ -1,0 +1,25 @@
+\chapter{Rastreabilidade da implementação e das evidências}
+
+Este apêndice identifica os registros que sustentam as afirmações centrais. Os caminhos completos, a correspondência por afirmação e os limites de cada registro constam da matriz de evidências entregue junto desta revisão; os originais estão na base consolidada, preservada fora desta cópia de trabalho.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Identificadores dos registros examinados}\label{tab:ids-evidencias}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.1cm} X X}
+\hline
+ID & Registro & Uso neste texto \\
+\hline
+R1 & Log do diagnóstico RF separado & Códigos A/B, 24 bits, protocolo 1, tempo-base e registradores \\
+N1 & Monitor histórico do gateway & Identidade do rádio, cadastro e interações Matter \\
+N2 & Sessão registrada pelo configurador & Uso parcial em 18/11/2026 \\
+N3 & Monitor histórico do alvo & Quatro chamadas da rotina de atuação após comandos do commissioner \\
+N4 & Captura de tela do diagnóstico SPI & Resumo visual do diagnóstico SPI \\
+L3/L4 & Registros anteriores e correlação L4--N1 & Interações Matter isoladas e integradas, sem dupla contagem \\
+\hline
+\end{tabularx}
+\fonteproprioautor
+\end{table}
+
+Os metadados de build associam os ELF históricos aos projetos de teste Matter isolado, alvo e gateway integrado. Seus hashes SHA-256 começam, respectivamente, por a4304e38, cded949e e 2ea24693. O descritor de todos ainda declara o nome herdado \textit{light\_switch}; por isso, o nome não identifica sozinho a aplicação. Os hashes completos constam do arquivo de metadados e da matriz entregue. A associação não certifica que todos os bytes dos fontes recuperados sejam iguais aos compilados historicamente nem identifica o firmware hoje gravado nas placas.
+
+O diagnóstico SPI e RF, o adaptador, o parser, o perfil e o configurador correspondem ao desenvolvimento deste projeto. O driver Matter e o mecanismo de binding derivam do exemplo \textit{light\_switch} e do SDK; a aplicação do alvo deriva do exemplo \textit{on\_off\_light}. Essa distinção de procedência também vale para a interpretação dos resultados: uma capacidade presente no SDK não é automaticamente uma função implementada ou validada pelo protótipo.

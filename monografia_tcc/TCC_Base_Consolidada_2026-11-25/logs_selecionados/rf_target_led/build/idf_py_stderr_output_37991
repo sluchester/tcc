@@ -1,0 +1,33 @@
+Command: cmake -G Ninja -B /home/luan.barros/esp/esp-matter/examples/rf_target_led/build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=/home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python -DESP_PLATFORM=1 -DIDF_TARGET=esp32 -DCCACHE_ENABLE=False /home/luan.barros/esp/esp-matter/examples/rf_target_led
+CMake Deprecation Warning at CMakeLists.txt:3 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+
+
+CMake Deprecation Warning at /home/luan.barros/esp/esp-matter/examples/common/cmake_common/components_include.cmake:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.10 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value.  Or, use the <min>...<max> syntax
+  to tell CMake that the project requires at least <min> but has been updated
+  to work with policies introduced by <max> or earlier.
+Call Stack (most recent call first):
+  CMakeLists.txt:17 (include)
+
+
+IDF_VERSION: 6.0.2; idf version number: 6.0.2
+Sequence of SDKCONFIG files: sdkconfig.defaults
+CMake Error at /home/luan.barros/esp-idf/tools/cmake/build.cmake:380 (message):
+  Failed to resolve component 'button' required by component 'app_reset':
+  unknown name.
+Call Stack (most recent call first):
+  /home/luan.barros/esp-idf/tools/cmake/build.cmake:423 (__build_resolve_and_add_req)
+  /home/luan.barros/esp-idf/tools/cmake/build.cmake:753 (__build_expand_requirements)
+  /home/luan.barros/esp-idf/tools/cmake/project.cmake:773 (idf_build_process)
+  CMakeLists.txt:25 (project)
+
+

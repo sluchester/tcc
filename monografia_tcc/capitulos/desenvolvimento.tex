@@ -1,0 +1,193 @@
+\chapter{Desenvolvimento do protótipo}\label{cap:desenvolvimento}
+
+\section{Montagem e verificação isolada}
+
+O gateway foi montado com uma placa baseada em ESP32-WROOM-32 e um módulo CC1101. A placa de ensaio foi alimentada por USB e conectada a um computador com console serial. A Figura~\ref{fig:montagem-gateway} mostra o protótipo em duas perspectivas.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.46\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.47\textheight,keepaspectratio]{imagens/prototipo-topview.jpeg}
+\par\smallskip\small (a) Vista superior
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.47\textheight,keepaspectratio]{imagens/prototipo-bottomview.jpeg}
+\par\smallskip\small (b) Vista inferior
+\end{minipage}
+\caption{Montagem do gateway com ESP32 e módulo CC1101}\label{fig:montagem-gateway}
+\par\smallskip\footnotesize Fonte: imagens fornecidas pelo autor.
+\end{figure}
+
+A Figura~\ref{fig:montagem-gateway} apresenta as vistas superior e inferior da montagem do gateway. As fotografias documentam a disposição da placa, do módulo de rádio, da antena e das interligações visíveis. A Tabela~\ref{tab:ligacoes-cc1101-esp32} registra a correspondência das continuidades elétricas corretas usadas no protótipo.
+
+\begin{table}[H]
+\centering
+\caption{Ligações entre o módulo CC1101 e o ESP32 do gateway}\label{tab:ligacoes-cc1101-esp32}
+\begin{tabular}{ll}
+\hline
+CC1101 & Primeira ESP32 \\
+\hline
+VCC & 3V3 \\
+GND & GND \\
+SCLK & GPIO18 \\
+SO/MISO & GPIO19 \\
+SI/MOSI & GPIO23 \\
+CSN & GPIO27 \\
+GDO2 & GPIO25 \\
+\hline
+\end{tabular}
+\fonteproprioautor
+\end{table}
+
+// DESENVOLVER MAIS UM PARÁGRAFO AQUI SOBRE A TABELA ACIMA OU ALGO QUE CONECTE COM A PRÓXIMA SEÇÃO
+
+// VERIFICAR SE ESSE PARÁGRAFO AQUI ESTÁ OK COM O CONTEÚDO ACIMA E ABAIXO
+
+O enlace SPI permite configurar e consultar o rádio; a saída GDO2 entrega ao ESP32 as transições do sinal demodulado. A verificação separada de SPI e recepção antecedeu a integração com Matter. A etapa Arduino de recepção empregou a SmartRC-CC1101 para preparar o transceptor e a rc-switch para interpretar os pulsos, conforme a Subseção~\ref{subsec:bibliotecas-diagnostico-rf}; o adaptador final de recepção foi escrito para ESP-IDF sem depender da execução dessas bibliotecas \cite{RCSwitch264,SmartRC257,TexasCC1101}.
+
+\subsection{Diagnóstico da comunicação SPI}
+
+Antes de interpretar pulsos RF, foi executado um programa Arduino independente das bibliotecas do CC1101. Ele usa os GPIOs da Tabela~\ref{tab:ligacoes-cc1101-esp32}, reinicializa o rádio e lê seus registradores de identificação. O Código~\ref{cod:spi-transacao} mostra a operação elementar que sustenta esse teste.
+
+\lstinputlisting[language=C++,float=false,firstline=13,lastline=20,firstnumber=13,caption={Transação SPI do diagnóstico isolado},label={cod:spi-transacao}]{codigos/revisao_recuperada/diagnostico_spi.cpp}
+\fontecodigo{código de diagnóstico da comunicação SPI, linhas 13--20.}
+
+Na linha 13, \texttt{address} identifica o registrador, \texttt{value} contém o byte a escrever ou receber o byte lido, \texttt{read} escolhe a operação e \texttt{status} distingue a leitura de um registrador de status. A linha 14 inicia a transação SPI em modo 0, com o bit mais significativo primeiro e frequência de 100~kHz. Essa frequência é a velocidade do sinal SCLK do SPI, usado na troca de dados entre o ESP32 e o CC1101. Logo abaixo, \texttt{selectChip} coloca CSn em nível baixo e aguarda o CC1101 indicar que está pronto; se isso não ocorrer em até 10~ms, a função encerra a transação e retorna \texttt{false}. Então, o ESP32 envia o endereço sem alteração para escrita, com o bit \texttt{0x80} para leitura comum ou com \texttt{0xC0} para leitura de um registrador de status \cite{TexasCC1101}. Como o SPI transmite e recebe simultaneamente, a linha 17 envia \texttt{value} na escrita ou um byte zero na leitura, apenas para gerar os pulsos de relógio; neste último caso, \texttt{result} recebe o byte devolvido pelo rádio. Em seguida, o ESP32 coloca o sinal CSn em nível lógico alto, encerrando o acesso à interface SPI do CC1101, e finaliza a transação SPI no microcontrolador. A linha 19 copia \texttt{result} para \texttt{value} somente na leitura e, caso seja retornado um \texttt{true}, indica que o rádio ficou pronto e a transferência foi concluída. No entanto, isso não confirma que o valor recebido está correto. Essa confirmação ocorre no ensaio seguinte, que escreve um valor, relê o mesmo registrador e compara os dois bytes.
+
+O Código~\ref{cod:spi-repeticoes} mostra o núcleo do ensaio de 1000 repetições. Em cada uma, a ESP32 escreve um byte no registrador 0x09 do CC1101, lê esse registrador e compara o valor recebido com o que enviou.
+
+\Needspace{0.27\textheight}
+\lstinputlisting[language=C++,float=false,firstline=39,lastline=44,firstnumber=39,caption={Comparação de escrita e leitura no diagnóstico SPI},label={cod:spi-repeticoes}]{codigos/revisao_recuperada/diagnostico_spi.cpp}
+\fontecodigo{código de diagnóstico da comunicação SPI, linhas 39--44.}
+
+A linha 40 define \texttt{expected}, o byte que se pretende gravar e encontrar na leitura seguinte. Nas repetições pares, ele vale \texttt{0x5A} (\texttt{01011010} em binário); nas ímpares, \texttt{0xA5} (\texttt{10100101}). Como os padrões são complementares, cada um dos oito bits alterna entre zero e um, o que ajuda a detectar falhas de escrita ou leituras que não acompanham a mudança. Com isso, \texttt{readback} é inicializada como a variável que receberá o byte lido. A função \texttt{transferReg(0x09, expected, false)} seleciona o registrador \texttt{ADDR} do CC1101, recebe de \texttt{expected} o valor a gravar e usa \texttt{false} para indicar escrita \cite{TexasCC1101}. E \texttt{transferReg(0x09, readback, true)} acessa o mesmo registrador com \texttt{true} para indicar leitura. Então, a função preenche \texttt{readback} com o valor devolvido pelo rádio. A validação final só considera correta a tentativa se ambas as transações terminarem e \texttt{readback} for igual a \texttt{expected}. Ao terminar, o programa restaura o valor original do registrador e imprime a contagem de falhas. As capturas obtidas mostram dez comparações individuais e o resumo \texttt{attempts=1000,failures=0}; sendo que o resultado é discutido no Capítulo~\ref{cap:resultados}.
+
+Esse ensaio verifica a escrita e a leitura de um registrador por SPI a 100~kHz. O adaptador ESP-IDF integrado configura SPI2 em modo 0 a 1~MHz; portanto, as mil comparações bem-sucedidas no diagnóstico não equivalem a mil operações testadas nessa velocidade posterior. A verificação inicial sustentou o acesso digital básico ao CC1101 antes da etapa de recepção RF.
+
+\subsection{Captura RF e geração do perfil}
+
+Depois da verificação SPI, um segundo programa Arduino configurou o CC1101 para recepção ASK/OOK e expôs em GDO2 o sinal digital demodulado. A biblioteca SmartRC-CC1101 2.5.7 configura o transceptor; a rc-switch 2.6.4 interpreta as durações dos pulsos \cite{SmartRC257,RCSwitch264}. O Código~\ref{cod:captura-rf} apresenta a passagem da recepção ao registro do controle. Na linha 76, o programa verifica se existe uma mensagem disponível. As linhas 77 a 80 recolhem, respectivamente, o valor, a quantidade de bits, o identificador de protocolo da biblioteca e o tempo-base. A linha 81 libera o buffer da rc-switch para a próxima mensagem; a 82 registra a amostra com contador e instante. Assim, os parâmetros são observados no exemplar de bancada antes de serem fixados no firmware nativo.
+
+\lstinputlisting[language=C++,float=false,firstline=75,lastline=83,firstnumber=75,caption={Leitura do controle no diagnóstico RF},label={cod:captura-rf}]{codigos/revisao_recuperada/diagnostico_rf.cpp}
+\fontecodigo{diagnóstico RF recuperado, linhas 75--83.}
+
+O comando local \texttt{a} ou \texttt{b} guardava a última recepção em RAM e emitia uma linha \texttt{SAVED}; o comando \texttt{dump} exportava os 47 registradores. O gerador de perfil em Python lê esses registros, exige os dois botões, 24 bits e protocolo 1, rejeita códigos iguais ou tempos incompatíveis e produz \texttt{rf\_profile.h}. O Código~\ref{cod:perfil-rf} mostra as constantes efetivamente usadas na revisão ESP-IDF. A linha 4 define a unidade temporal de 333~$\mu$s; a 5 fornece os valores iniciais A/B; a 6 contém a configuração dos 47 registradores que será enviada ao rádio. Esses valores vieram da captura do controle ensaiado, não de detecção automática de famílias. O cálculo de frequência do gerador pressupõe cristal de 26~MHz e não substitui uma medição da portadora.
+
+\lstinputlisting[language=C++,float=false,firstline=4,lastline=6,firstnumber=4,caption={Parâmetros do perfil migrado para ESP-IDF},label={cod:perfil-rf}]{codigos/revisao_recuperada/rf_profile.h}
+\fontecodigo{perfil recuperado do gateway, linhas 4--6.}
+
+O diagnóstico Arduino também contém comandos \texttt{txa}/\texttt{txb} para testes separados de transmissão. Eles não foram incorporados ao gateway RF→Matter e não constituem um fluxo Matter→RF.
+
+\section{Recepção, decodificação e filtro de repetições}
+
+\subsection{Inicialização do rádio no firmware nativo}
+
+O diagnóstico Arduino serviu para definir o perfil, mas o gateway funcional usa o driver SPI do ESP-IDF. No Código~\ref{cod:radio-init}, a linha 64 associa MOSI, MISO e SCLK aos GPIOs da Tabela~\ref{tab:ligacoes-cc1101-esp32}; a 65 desativa os sinais adicionais não usados. A linha 66 inicializa o barramento SPI2 sem DMA e retorna imediatamente se houver erro. A linha 67 fixa 1~MHz, modo 0 e controle manual do pino CS; a 68 registra o CC1101 como dispositivo desse barramento. O CS manual permite esperar o sinal de disponibilidade do rádio, observado em MISO, com limite de 10~ms antes de cada transação.
+
+\lstinputlisting[language=C++,float=false,firstline=64,lastline=68,firstnumber=64,caption={Configuração SPI do gateway funcional},label={cod:radio-init}]{codigos/revisao_recuperada/rf_adapter.cpp}
+\fontecodigo{adaptador RF recuperado, linhas 64--68.}
+
+Após o reset, o adaptador consulta PARTNUM e VERSION, rejeita uma identidade incoerente, escreve os 47 registradores do perfil, emite os comandos de calibração SCAL e entrada em recepção SRX e confere MARCSTATE. O Código~\ref{cod:radio-rx} mostra essa última sequência: a linha 76 percorre os registradores e interrompe a inicialização se alguma escrita falhar; a 77 solicita a calibração; a 78 aguarda sua conclusão; a 79 solicita o modo RX; a 80 aguarda a transição; as linhas 81 e 82 leem e verificam o estado; a 83 o registra; a 84 só retorna sucesso quando o estado mascarado é 13, correspondente ao RX nessa configuração. Os logs recuperados mostram PARTNUM 0x00, VERSION 0x14 e MARCSTATE 13 na bancada.
+
+\lstinputlisting[language=C++,float=false,firstline=76,lastline=84,firstnumber=76,caption={Aplicação do perfil e entrada em recepção},label={cod:radio-rx}]{codigos/revisao_recuperada/rf_adapter.cpp}
+\fontecodigo{adaptador RF recuperado, linhas 76--84.}
+
+\subsection{Das bordas de GDO2 aos quadros de 24 bits}
+
+Com o rádio em RX, \texttt{rf\_adapter\_start} cria uma fila para 512 transições e outra para oito comandos de console. A função configura o GPIO25 para interrupção nas duas bordas e inicia uma tarefa dedicada de decodificação. O Código~\ref{cod:captura-bordas} mostra o que ocorre na interrupção: a linha 87 lê o relógio em microssegundos; a 88 lê o nível atual; a 89 calcula o intervalo desde a borda anterior; a 90 guarda instante, duração, ordem e nível do intervalo encerrado. A linha 91 prepara a sinalização de despertar; as linhas 92 a 94 tentam inserir a amostra na fila e, se ela estiver cheia, incrementam \texttt{lost}; a linha 95 acorda a tarefa consumidora quando necessário. A interrupção evita executar o parser ou o cliente Matter no contexto de tempo crítico.
+
+\Needspace{0.45\textheight}
+\lstinputlisting[language=C++,float=false,firstline=86,lastline=96,firstnumber=86,caption={Captura de transições na interrupção de GDO2},label={cod:captura-bordas}]{codigos/revisao_recuperada/rf_adapter.cpp}
+\fontecodigo{adaptador RF recuperado, linhas 86--96.}
+
+Na tarefa, uma lacuna no número de sequência reinicia decodificador e filtro; uma borda que permaneceu mais de 500~ms na fila também é descartada. Assim, intervalos incompletos ou atrasados não são combinados com um quadro novo. O contador \texttt{lost\_edges} indica somente falhas de inserção na fila, não mede perdas no enlace aéreo.
+
+O Código~\ref{cod:parser-rf} resume a interpretação dos pulsos. A linha 10 guarda a duração da fase alta; a 11 rejeita uma fase baixa sem alta anterior; a 12 recupera o par alto/baixo. Nas linhas 13 a 17, um par próximo de $1T/31T$ marca o sincronismo e só entrega uma palavra se já havia 24 bits completos. A linha 18 exige sincronismo antes dos dados. As linhas 19 e 20 classificam os símbolos $1T/3T$ como zero e $3T/1T$ como um; a 21 reinicia em caso de excesso ou duração inválida; a 22 desloca os bits recebidos para formar o valor de 24 bits. A função \texttt{near} admite 40\% nos símbolos e 25\% no intervalo longo, com $T=333~\mu$s do perfil. Essas margens são opções do firmware para o controle ensaiado, não uma caracterização estatística de outros controles.
+
+\Needspace{0.52\textheight}
+\lstinputlisting[language=C++,float=false,firstline=9,lastline=22,firstnumber=9,caption={Reconstrução dos símbolos e do quadro RF},label={cod:parser-rf}]{codigos/revisao_recuperada/ev1527.hpp}
+\fontecodigo{parser recuperado, linhas 9--22.}
+
+Um único quadro válido ainda não é interpretado como uma pressão. No Código~\ref{cod:filtro-pressao}, a linha 35 verifica se o código coincide com o anterior e chegou em menos de 300~ms; a 36 inicia uma nova série quando muda o código ou termina o intervalo de continuidade; a 37 conta até dois quadros iguais; a 38 atualiza o instante. A linha 39 emite uma única pressão quando há dois quadros e nenhuma emissão anterior nessa série; a 40 rejeita as repetições seguintes. Uma nova ação com o mesmo código exige silêncio de pelo menos 300~ms. Isso filtra quadros repetidos de uma pressão e é distinto da semântica Matter de On/Off.
+
+\Needspace{0.28\textheight}
+\lstinputlisting[language=C++,float=false,firstline=34,lastline=40,firstnumber=34,caption={Filtro de quadros repetidos por pressão},label={cod:filtro-pressao}]{codigos/revisao_recuperada/ev1527.hpp}
+\fontecodigo{filtro recuperado, linhas 34--40.}
+
+O cadastro troca apenas os valores A/B aceitos após esse processo. Ele não altera automaticamente o tempo-base, a polaridade, a sintonia ou a gramática do parser; portanto, o gateway não é um decodificador genérico de controles de 433~MHz.
+
+\section{Cadastro local e armazenamento persistente}
+
+O cadastro mantém dois valores de 24 bits, A para On e B para Off. No Código~\ref{cod:nvs-inicio}, a linha 125 inicializa as variáveis com os valores capturados no diagnóstico; as linhas 126 e 127 abrem a NVS no namespace \texttt{rf\_map}; a linha 129 tenta carregar as chaves \texttt{a} e \texttt{b}. Se uma chave não existir, permanece o valor inicial daquela variável. A linha 130 cria o parser com o tempo-base do perfil e o filtro de pressão. Nas linhas 133 e 134, a tarefa consulta comandos locais sem parar de receber bordas. A linha 135 abre por 30~s a aprendizagem de A ou B. A linha 136 implementa \texttt{clear}: interrompe a aprendizagem, zera os dois valores, grava ambas as chaves e confirma a transação na NVS \cite{EspressifNVS}. Gravar zeros desabilita os botões; não remove as chaves nem sanitiza a flash.
+
+\Needspace{0.55\textheight}
+\lstinputlisting[language=C++,float=false,firstline=124,lastline=136,firstnumber=124,caption={Inicialização do cadastro e comandos de aprendizagem e exclusão},label={cod:nvs-inicio}]{codigos/revisao_recuperada/rf_adapter.cpp}
+\fontecodigo{adaptador RF recuperado, linhas 124--136.}
+
+Depois que o parser e o filtro aceitam uma pressão, o trecho do Código~\ref{cod:nvs-gravacao} trata o valor. A linha 157 distingue aprendizagem de operação normal; as linhas 158 a 160 recusam zero ou um valor já associado ao outro botão. A linha 161 atualiza A ou B em memória; a 162 grava a chave correspondente e exige \texttt{nvs\_commit}. A linha 163 só então emite \texttt{LEARN\_SAVED} e fecha a janela. Sem aprendizagem ativa, a linha 164 incrementa o contador de ações e escolhe On quando o valor é A, Off quando é B. Antes desse bloco, o programa descarta códigos desconhecidos fora do cadastro. O registro \texttt{LEARN\_SAVED} significa que o commit retornou sucesso, mas a persistência após reinício deve ser verificada como ensaio separado.
+
+\Needspace{0.38\textheight}
+\lstinputlisting[language=C++,float=false,firstline=157,lastline=164,firstnumber=157,caption={Validação e gravação de um código aprendido},label={cod:nvs-gravacao}]{codigos/revisao_recuperada/rf_adapter.cpp}
+\fontecodigo{adaptador RF recuperado, linhas 157--164.}
+
+O console recebe \texttt{learn a|b}, \texttt{status}, \texttt{clear} e \texttt{action on|off}; sua função de tratamento traduz a opção em um caractere de operação e o insere na fila \texttt{controls}. A mesma tarefa que processa as bordas consome essa fila, de modo que a gravação NVS e o despacho Matter não ocorrem dentro da interrupção. \texttt{status} informa A/B, quadros válidos, ações despachadas e \texttt{lost\_edges}. Esses contadores descrevem eventos do software, não tentativas físicas pareadas do ensaio por distância.
+
+\subsection{Configurador USB}
+
+Um programa adicional em Python usa Tkinter para a interface e pySerial para trocar os mesmos comandos textuais pela USB \cite{PythonTkinter,PySerial35}. A leitura e escrita serial são feitas em thread separada, que envia eventos à interface, evitando bloquear a janela. O Código~\ref{cod:gui-confirmacao} mostra a confirmação do cadastro: na linha 94, o protocolo só reage ao evento \texttt{saved} do botão solicitado; a 95 guarda código e posição esperados; a 96 muda para o estado de verificação; a 97 fixa prazo de oito segundos; a 98 informa que a gravação foi relatada; a 99 solicita \texttt{status}. A leitura posterior compara o valor retornado com o esperado antes de apresentar sucesso. A exclusão também depende de leitura com A e B iguais a zero. Dessa forma, uma resposta genérica do console ou a simples emissão de um comando não é tratada como prova de gravação.
+
+\lstinputlisting[language=Python,float=false,firstline=94,lastline=99,firstnumber=94,caption={Verificação posterior ao cadastro no configurador USB},label={cod:gui-confirmacao}]{codigos/revisao_recuperada/protocolo_configurador.py}
+\fontecodigo{protocolo do configurador recuperado, linhas 94--99.}
+
+A sessão N2 preservada documenta aprendizagem de B, leitura dos códigos e solicitações On/Off com o gateway. Ela sustenta uso parcial do configurador com o dispositivo; a confirmação de A nessa sessão está truncada e não foram documentados todos os percursos visuais da interface.
+
+\section{Configuração Matter da bancada}
+
+O alvo com LED e o gateway foram conectados ao Wi-Fi e comissionados \textit{on-network} pelo \textit{chip-tool}. Nos registros da bancada, o gateway recebeu Node ID \texttt{0x7283} e o alvo \texttt{0x5164}; ambos utilizaram endpoint 1 e o cluster OnOff \texttt{0x0006}. Esses identificadores pertencem ao ensaio. A lista de controle de acesso (ACL) do alvo autorizou o gateway, e o binding no gateway indicou nó, endpoint e cluster de destino \cite{MatterAccessControl,EspressifLightSwitch,EspressifMatterFAQ}. O comissionamento instala os nós na mesma fabric; a ACL permite que o gateway envie comandos ao alvo; o binding fornece o destino ao cliente. São preparações administrativas distintas do cadastro dos códigos RF. Depois delas, o \textit{chip-tool} não participa de cada pressão.
+
+O gateway é baseado no exemplo oficial \textit{light\_switch}. Ele cria um endpoint \textit{on\_off\_light\_switch} e guarda o identificador atribuído em execução, que foi 1 nos logs. O Código~\ref{cod:inicio-matter-rf} mostra a ordem essencial: a linha 201 inicia a pilha Matter com seu callback de eventos; a 202 interrompe a inicialização em caso de falha; a 203 inicia o adaptador RF somente depois. Assim, uma pressão não é processada antes de o cliente Matter estar disponível. Os testes de On/Off pelo console verificaram a comunicação Matter sem depender da recepção RF.
+
+\lstinputlisting[language=C++,float=false,firstline=200,lastline=203,firstnumber=200,caption={Ordem de início da pilha Matter e do adaptador RF},label={cod:inicio-matter-rf}]{codigos/revisao_recuperada/app_main_gateway.cpp}
+\fontecodigo{aplicação do gateway recuperada, linhas 200--203.}
+
+No alvo, a aplicação derivada do exemplo \textit{on\_off\_light} cria um endpoint servidor OnOff e configura GPIO21 como saída. O Código~\ref{cod:alvo-gpio} mostra a atuação: a linha 14 restringe o callback a atualizações do atributo OnOff no endpoint correto; a 15 aplica o valor booleano ao pino; a 16 registra a passagem pela rotina com instante e valor; as linhas 17 e 18 encerram o callback. Após iniciar Matter, a aplicação lê o atributo atual e reaplica seu valor ao pino, de modo que o estado de software seja refletido na saída durante a inicialização. O registro \texttt{ACTUATE} comprova a execução dessa rotina, mas não é uma medida elétrica ou óptica independente do LED.
+
+\lstinputlisting[language=C++,float=false,firstline=12,lastline=19,firstnumber=12,caption={Callback OnOff do alvo de ensaio},label={cod:alvo-gpio}]{codigos/revisao_recuperada/app_main_alvo.cpp}
+\fontecodigo{aplicação do alvo recuperada, linhas 12--19.}
+
+Na trajetória até a revisão funcional, o preparador do alvo passou a preservar o manifesto de componentes ao recriar a pasta principal; os registros históricos mostram uma falha de dependência anterior e posterior construção e gravação. No gateway, a construção explícita de \texttt{CommandPathParams} substituiu uma forma incompatível com a API disponível. O backup do adaptador contém a forma anterior; o fonte principal recuperado contém a correção. Esses passos explicam a versão funcional sem atribuir modificações ao SDK que não constam do material.
+
+\section{Integração do fluxo RF→Matter}
+
+O fluxo inicia na pressão do controle. O CC1101 demodula o sinal, a interrupção mede as bordas, a tarefa recompõe quadros de 24 bits e o filtro reconhece uma pressão. Fora da aprendizagem, códigos diferentes dos dois valores cadastrados são descartados. Um valor igual a A chama \texttt{matter\_action(true)}; B chama \texttt{matter\_action(false)}. A Figura~\ref{fig:fluxo-rf-matter} resume essa sequência até a observação do LED.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.23cm, every node/.style={font=\small}, etapa/.style={draw, rounded corners, align=center, text width=8.3cm, minimum height=0.5cm, inner sep=2pt}, decisao/.style={draw, diamond, aspect=3.5, align=center, inner sep=1pt}, fluxo/.style={-{Latex[length=2mm]}, thick}]
+\node[etapa] (a) {Pressão do controle → recepção no CC1101};
+\node[etapa, below=of a] (b) {Decodificar e aplicar filtro de repetições};
+\node[decisao, below=of b] (c) {Código A ou B cadastrado?};
+\node[etapa, below=of c] (d) {A/B cadastrado: solicitar On ou Off ao alvo};
+\node[etapa, below=of d] (e) {Registrar resposta da interação Matter};
+\node[etapa, below=of e] (f) {Observar o estado do LED};
+\node[etapa, right=1.1cm of c, text width=2cm] (x) {Outro código:\\descartar};
+\draw[fluxo] (a)--(b); \draw[fluxo] (b)--(c); \draw[fluxo] (c)--(d); \draw[fluxo] (d)--(e); \draw[fluxo] (e)--(f); \draw[fluxo] (c)--(x);
+\end{tikzpicture}
+\caption{Fluxo implementado da entrada RF à observação no alvo}\label{fig:fluxo-rf-matter}
+\fonteproprioautor
+\end{figure}
+
+O Código~\ref{cod:envio-matter} mostra a tradução da decisão local em um pedido Matter. A linha 100 cria a estrutura do pedido; a 101 indica uma invocação de comando; a 102 constrói explicitamente o caminho exigido pela API dessa revisão. As linhas 103 e 104 escolhem o cluster OnOff e o comando On ou Off. A linha 105 protege o acesso à pilha Matter com seu bloqueio próprio; a 106 entrega o pedido ao cliente usando o endpoint do switch; a 107 registra o resultado local. O cliente do SDK resolve o destino pelo binding. No driver herdado do exemplo, comandos OnOff recebem carga vazia \texttt{\{\}} e são enviados por \texttt{client::interaction::invoke::send\_request}, que dispõe de callbacks de sucesso e falha.
+
+\lstinputlisting[language=C++,float=false,firstline=100,lastline=107,firstnumber=100,caption={Construção do comando OnOff no gateway},label={cod:envio-matter}]{codigos/revisao_recuperada/rf_adapter.cpp}
+\fontecodigo{adaptador RF recuperado, linhas 100--107.}
+
+O retorno de \texttt{cluster\_update} e o registro \texttt{DISPATCH} indicam apenas o encaminhamento local do pedido. O callback e o status de aplicação Matter indicam uma etapa posterior da interação com o servidor. O registro \texttt{ACTUATE} demonstra a passagem pela rotina do alvo, enquanto o estado visível do LED constitui outra observação, relatada pelo autor. Não há um identificador único que associe automaticamente todos esses eventos a cada uma das 150 tentativas agregadas. O gateway também não lê o estado anterior do LED para decidir se deve suprimir comandos. Pressões repetidas de A ou B podem gerar novas solicitações sem nova transição visual, porque On e Off definem estados em vez de alterná-los como Toggle \cite{MatterOnOff2022}.
+
+O driver de envio e o mecanismo de binding provêm do exemplo e do SDK; o adaptador RF, o parser, o perfil, o filtro e o cadastro compõem a integração autoral. As cópias documentais dos fontes usados nos Códigos deste capítulo estão em \texttt{codigos/revisao\_recuperada}; os projetos completos e seus registros históricos permanecem na base consolidada. Esses excertos descrevem a revisão funcional recuperada, sem certificar todos os bytes da compilação histórica nem o firmware hoje gravado nas placas.
+
+\section{Limites da implementação}
+
+O protótipo não cria endpoints \textit{bridged} para controles RF e não oferece o fluxo Matter→RF integrado. O transceptor possui capacidade de transmissão, mas isso não constitui evidência de que a função inversa foi implementada. A entrada RF de código fixo continua suscetível à reprodução de comandos; comissionamento e ACL protegem outra parte da comunicação e não removem essa limitação. O ensaio com LED não estabelece adequação a controle de acesso ou outras aplicações críticas \cite{Ghanem2022}.

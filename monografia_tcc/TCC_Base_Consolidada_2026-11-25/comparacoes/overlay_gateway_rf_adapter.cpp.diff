@@ -1,0 +1,11 @@
+--- /home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/03_matter_overlay/rf_adapter.cpp
++++ /home/luan.barros/esp/esp-matter/examples/rf_matter_switch/main/rf_adapter.cpp
+@@ -99,7 +99,7 @@
+   using namespace chip::app::Clusters;
+   client::request_handle_t req;
+   req.type=client::INVOKE_CMD;
+-  req.command_path={};
++  req.command_path = chip::app::CommandPathParams(0, 0, 0, 0, {});
+   req.command_path.mClusterId=OnOff::Id;
+   req.command_path.mCommandId=on?OnOff::Commands::On::Id:OnOff::Commands::Off::Id;
+   lock::ScopedChipStackLock guard(portMAX_DELAY);

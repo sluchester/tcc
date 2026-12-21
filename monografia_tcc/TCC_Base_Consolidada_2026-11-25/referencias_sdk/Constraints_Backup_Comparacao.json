@@ -1,0 +1,5 @@
+{
+  "backup_igual_HEAD": true,
+  "sha256_backup": "574e8d3e8d338e50b3da696e1fbb335a8d3613681dc7d8d743f19cfd6ffb7c14",
+  "observacao": "compara\u00e7\u00e3o textual com git show HEAD"
+}

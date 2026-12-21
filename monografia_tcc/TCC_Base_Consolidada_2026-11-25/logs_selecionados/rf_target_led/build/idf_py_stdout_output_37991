@@ -1,0 +1,41 @@
+Command: cmake -G Ninja -B /home/luan.barros/esp/esp-matter/examples/rf_target_led/build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=/home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python -DESP_PLATFORM=1 -DIDF_TARGET=esp32 -DCCACHE_ENABLE=False /home/luan.barros/esp/esp-matter/examples/rf_target_led
+-- Found Git: /usr/bin/git (found version "2.52.0")
+-- Component directory /home/luan.barros/esp-idf/components/mqtt does not contain a CMakeLists.txt file. No component will be added
+-- Component directory /home/luan.barros/esp/esp-matter/examples/common/blemesh_platform does not contain a CMakeLists.txt file. No component will be added
+-- Component directory /home/luan.barros/esp/esp-matter/examples/common/cmake_common does not contain a CMakeLists.txt file. No component will be added
+-- Component directory /home/luan.barros/esp/esp-matter/examples/common/external_platform does not contain a CMakeLists.txt file. No component will be added
+-- Component directory /home/luan.barros/esp/esp-matter/examples/common/manufacturing_data_provider does not contain a CMakeLists.txt file. No component will be added
+-- Component directory /home/luan.barros/esp/esp-matter/examples/common/relinker does not contain a CMakeLists.txt file. No component will be added
+-- Component directory /home/luan.barros/esp/esp-matter/examples/common/utils does not contain a CMakeLists.txt file. No component will be added
+-- Minimal build - OFF
+-- The C compiler identification is GNU 15.2.0
+-- The CXX compiler identification is GNU 15.2.0
+-- The ASM compiler identification is GNU
+-- Found assembler: /home/luan.barros/.espressif/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin/xtensa-esp32-elf-gcc
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /home/luan.barros/.espressif/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin/xtensa-esp32-elf-gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /home/luan.barros/.espressif/tools/xtensa-esp-elf/esp-15.2.0_20251204/xtensa-esp-elf/bin/xtensa-esp32-elf-g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Building ESP-IDF components for target esp32
+NOTE: Dependencies lock doesn't exist, solving dependencies.
+NOTE: Skipping optional dependency: espressif/esp_wifi_remote
+NOTE: Skipping optional dependency: espressif/esp_hosted
+........NOTE: Updating lock file at /home/luan.barros/esp/esp-matter/examples/rf_target_led/dependencies.lock
+NOTE: Processing 6 dependencies:
+NOTE: [1/6] espressif/cjson (1.7.19~2)
+NOTE: [2/6] espressif/esp_delta_ota (1.1.4)
+NOTE: [3/6] espressif/esp_encrypted_img (2.7.0)
+NOTE: [4/6] espressif/esp_secure_cert_mgr (2.9.3)
+NOTE: [5/6] espressif/mdns (1.15.1)
+NOTE: [6/6] idf (6.0.2)
+-- Found Python3: /home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python3.13 (found version "3.13.9") found components: Interpreter
+-- ESP-TEE is currently supported only on the esp32c6;esp32h2;esp32c5;esp32c61 SoCs
+NOTE: Skipping optional dependency: espressif/esp_wifi_remote
+NOTE: Skipping optional dependency: espressif/esp_hosted
+-- Configuring incomplete, errors occurred!

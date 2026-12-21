@@ -1,0 +1,14 @@
+{
+  "caminho_original": "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip/out/host/.ninja_log",
+  "sha256_original": "2b319c396ff61e48403d8faae37325931da2224f6bf59530f2eaff008b97ed45",
+  "entradas": [
+    {
+      "linha": 1656,
+      "registro": "1317869\t1318419\t1794353036867058383\tchip-cert\t36d9e35bd70dfcf3"
+    },
+    {
+      "linha": 1658,
+      "registro": "1381150\t1424339\t1794353100148068499\tchip-tool\t18e9ac94d8352754"
+    }
+  ]
+}

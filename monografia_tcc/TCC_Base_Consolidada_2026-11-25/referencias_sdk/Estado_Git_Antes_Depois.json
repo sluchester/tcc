@@ -1,0 +1,47 @@
+[
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp-idf",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=normal"
+    ],
+    "antes": " M export.sh\n",
+    "depois": " M export.sh\n",
+    "iguais": true,
+    "codigo_saida": 0
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=normal"
+    ],
+    "antes": " M connectedhomeip/connectedhomeip\n?? examples/rf_matter_switch/\n?? examples/rf_target_led/\n",
+    "depois": " M connectedhomeip/connectedhomeip\n?? examples/rf_matter_switch/\n?? examples/rf_target_led/\n",
+    "iguais": true,
+    "codigo_saida": 0
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=normal"
+    ],
+    "antes": " M examples/common/m5stack-tft/repo\n M scripts/setup/constraints.txt\n M third_party/amazon-kinesis-video-streams-webrtc-sdk-c/repo\n M third_party/nlassert/repo\n M third_party/nlio/repo\n?? scripts/setup/constraints.txt.bak\n",
+    "depois": " M examples/common/m5stack-tft/repo\n M scripts/setup/constraints.txt\n M third_party/amazon-kinesis-video-streams-webrtc-sdk-c/repo\n M third_party/nlassert/repo\n M third_party/nlio/repo\n?? scripts/setup/constraints.txt.bak\n",
+    "iguais": true,
+    "codigo_saida": 0
+  }
+]

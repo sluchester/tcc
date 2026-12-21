@@ -1,245 +1,126 @@
-\chapter{Metodologia e Desenvolvimento}
-\label{cap:metodologia_e_desenvolvimento}
+\chapter{Metodologia}\label{cap:metodologia}
 
-Este capítulo apresenta a metodologia empregada no desenvolvimento do gateway, os critérios utilizados para seleção dos componentes, a arquitetura da solução, as etapas de implementação e os procedimentos adotados para sua avaliação experimental. Diferentemente do capítulo anterior, dedicado aos fundamentos que sustentam a proposta, esta etapa descreve as decisões de engenharia adotadas para transformar os requisitos do sistema em um protótipo funcional.
+O desenvolvimento foi organizado em etapas incrementais para permitir a verificação isolada dos subsistemas. A comunicação SPI e a recepção RF foram examinadas antes da integração com o cliente Matter. No domínio Matter, o alvo com LED foi comissionado e comandado independentemente da entrada RF. Em seguida, foram configurados binding e permissões de acesso, testados os comandos locais do gateway e integrado o reconhecimento do controle. A Figura~\ref{fig:fluxo-metodologia} sintetiza essa sequência.
 
-O desenvolvimento foi conduzido de forma incremental. Inicialmente, foram estabelecidos os requisitos funcionais do gateway e selecionados os componentes responsáveis pelo processamento e pela interface de radiofrequência. Em seguida, foram desenvolvidos e avaliados separadamente os mecanismos de recepção e transmissão em 433 MHz, o tratamento dos sinais baseados em código fixo, a comunicação com o aplicativo de configuração e a representação dos dispositivos por meio do protocolo Matter. Por fim, os subsistemas foram integrados e submetidos a ensaios funcionais e de desempenho.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.22cm, every node/.style={font=\small}, etapa/.style={draw, rounded corners, align=center, text width=10.5cm, minimum height=0.52cm, inner sep=3pt}, fluxo/.style={-{Latex[length=2mm]}, thick}]
+\node[etapa] (a) {Definir requisitos e montar ESP32 e CC1101};
+\node[etapa, below=of a] (b) {Verificar SPI, recepção RF e códigos do controle};
+\node[etapa, below=of b] (c) {Implementar decodificação e cadastro persistente};
+\node[etapa, below=of c] (d) {Comissionar alvo; configurar ACL e binding};
+\node[etapa, below=of d] (e) {Testar Matter isoladamente e integrar RF→Matter};
+\node[etapa, below=of e] (f) {Verificar LED e registrar ensaios por distância};
+\draw[fluxo] (a)--(b); \draw[fluxo] (b)--(c); \draw[fluxo] (c)--(d); \draw[fluxo] (d)--(e); \draw[fluxo] (e)--(f);
+\end{tikzpicture}
+\caption{Etapas do desenvolvimento e da verificação funcional}\label{fig:fluxo-metodologia}
+\fonteproprioautor
+\end{figure}
 
-A avaliação experimental busca verificar se a arquitetura desenvolvida permite realizar a integração nos dois sentidos de comunicação considerados neste trabalho. No sentido RF–Matter, um comando de código fixo previamente cadastrado deve ser recebido pelo gateway e convertido em uma ação ou atualização correspondente no ecossistema Matter. No sentido Matter–RF, uma solicitação proveniente do ecossistema Matter deve ser convertida pelo gateway na transmissão do comando de radiofrequência previamente associado àquela função.
+A avaliação distingue o reconhecimento de uma pressão válida pelo gateway, o resultado da interação Matter e o estado físico observado no LED do alvo. Uma resposta de software não é tratada como medida do instante de atuação física. Também foram considerados cadastro, exclusão e recuperação dos valores após reinicialização, conforme os registros disponíveis. Esses procedimentos não medem perda de quadros RF nem latência física ponta a ponta.
 
-A implementação e os ensaios restringem-se a dispositivos baseados em código fixo. Conforme discutido na Fundamentação Teórica, essa delimitação permite avaliar a captura, o reconhecimento e a retransmissão de comandos reproduzíveis sem incorporar ao protótipo mecanismos específicos de geração e sincronização empregados por sistemas de código rolante.
+As conclusões foram elaboradas a partir dos registros de console e capturas, comprovando os eventos de execução para cada uma das etapas realizadas, e da observação visual do LED e as contagens por distância. Os registros históricos não receberam um identificador comum que permita parear automaticamente pressão RF, interação Matter e estado do LED. Os arquivos de evidência citados no texto são identificados a partir das constatações tiradas dos logs de execução no terminal. Por serem arquivos muito extensos, cortes que comprovem as experimentações serão recortados e mostrados a seguir.
+
+Nos ensaios realizados, o controle ficou a 1, 3 e 10 metros do gateway. Em cada distância foram realizadas 50 tentativas. Uma tentativa foi classificada como sucesso funcional quando o estado observado do LED correspondeu à função solicitada. A taxa observada por distância é a razão entre sucessos e tentativas nessa condição. Pressões sucessivas do mesmo botão foram examinadas separadamente como verificação qualitativa da manutenção do estado comandado. É importante ressaltar, também, que todos os ensaios foram realizados dentro de um mesmo ambiente interno, sem obstáculos entre eles.
 
 \section{Requisitos e critérios de projeto}
-\label{sec:requisitos_e_critérios_de_projeto}
 
-A seleção dos componentes do gateway foi realizada a partir das necessidades impostas pela arquitetura proposta. O objetivo da escolha não foi determinar uma plataforma universalmente superior às demais disponíveis, mas identificar componentes capazes de atender aos requisitos técnicos do protótipo com suporte documental e ferramentas de desenvolvimento adequadas.
+Os componentes foram escolhidos para receber o controle na região de 433 MHz, interpretar os dados demodulados, manter dois códigos cadastrados e solicitar ações a um alvo Matter. A Tabela~\ref{tab:requisitos-hardware} associa essas necessidades aos componentes e às fontes técnicas. As fichas técnicas descrevem o CC1101 e o ESP32-WROOM-32 \cite{TexasCC1101,EspressifWroom32}; a nota técnica DN022, da Texas Instruments, orienta o ajuste dos registradores do CC1101 para a recepção de sinais ASK/OOK \cite{TexasDN022}. Os códigos cadastrados para os botões A e B são armazenados na memória flash do ESP32 por meio da biblioteca NVS do ESP-IDF \cite{EspressifNVS}. Para a implementação do cliente Matter foi usado como base o exemplo \textit{light\_switch} da Espressif\cite{EspressifLightSwitch}. O cadastro, o alvo de ensaio e a validação funcional integram a implementação deste trabalho.
 
-A Tabela X sintetiza os principais requisitos considerados e relaciona cada um deles às características necessárias ao hardware. Sua inclusão permite explicitar os critérios que orientaram a escolha dos componentes, evitando que ESP32 e CC1101 sejam apresentados apenas como decisões arbitrárias de projeto.
+\begin{table}[htbp]
+\centering\small
+\caption{Requisitos usados na seleção dos componentes}\label{tab:requisitos-hardware}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} X X}
+\hline
+Requisito & Aplicação no protótipo & Suporte \\
+\hline
+ASK/OOK e saída digital & Observar o sinal demodulado & CC1101 e nota DN022 \\
+Temporização & Capturar transições para decodificação & GPIO e firmware autoral \\
+Persistência & Manter A/B após reinicialização & NVS do ESP-IDF \\
+Cadastro local & Alterar os códigos sem recompilar & Console; configurador USB adicional \\
+SPI & Configurar e consultar o rádio & ESP32 e CC1101 \\
+Recepção em 433 MHz & Receber o controle selecionado & CC1101 \\
+Rede IP e Matter & Solicitar Ligar/Desligar do alvo & ESP32 e esp-matter \\
+Alvo observável & Verificar a ação solicitada & Segundo ESP32 com LED \\
+\hline
+\end{tabularx}
+\fonteproprioautor
+\end{table}
 
+\section{Componentes, controle e ferramentas de diagnóstico}
 
-% Tabela X – Requisitos utilizados na seleção do hardware
-% Fonte: Elaborado pelo autor (2026).
+\subsection{Placa com ESP32-WROOM-32}
 
-Esses critérios conduziram à utilização de uma plataforma da família ESP32 para processamento e conectividade e do transceptor CC1101 para a interface em 433 MHz. As subseções seguintes apresentam separadamente as razões para cada escolha.
-
-
-\section{Seleção e justificativa do hardware}
-\label{sec:seleção_e_justificativa_do_hardware}
-
-
-\subsection{Microcontrolador ESP32}
-O microcontrolador utilizado no protótipo pertence à família ESP32 da Espressif Systems. A escolha foi motivada inicialmente pela necessidade de reunir, em uma única plataforma, capacidade de processamento, conectividade de rede e periféricos suficientes para comunicação com o subsistema de radiofrequência.
-
-O módulo ESP32-WROOM-32 utilizado no desenvolvimento incorpora conectividade Wi-Fi IEEE 802.11 b/g/n e Bluetooth, processador Xtensa de dois núcleos, interfaces SPI e diversos GPIOs programáveis (ESPRESSIF SYSTEMS, 2026). A presença de Wi-Fi é particularmente importante para a solução proposta, uma vez que o gateway deve participar da rede IP doméstica para disponibilizar as funcionalidades dos dispositivos legados ao ecossistema Matter. A interface SPI, por sua vez, permite controlar os registradores e estados de operação do transceptor CC1101.
-
-Além das características de hardware, um dos critérios de maior relevância para a escolha da plataforma foi o suporte fornecido pela Espressif ao desenvolvimento de produtos compatíveis com Matter. A empresa disponibiliza o framework esp-matter, construído sobre a implementação aberta do protocolo Matter e integrado ao ESP-IDF. A documentação oficial apresenta suporte a dispositivos Matter por Wi-Fi em plataformas ESP32, além de exemplos, ferramentas e implementações de referência para diferentes tipos de dispositivos e pontes.
-
-Essa característica reduz a necessidade de desenvolver de forma independente as camadas de conectividade e o modelo de dados do protocolo. Mota, Serôdio e Valente (2024) demonstram a utilização das soluções da Espressif na implementação e integração de um dispositivo Matter a um ecossistema residencial, reforçando a aplicabilidade da plataforma para trabalhos experimentais de interoperabilidade.
-
-A disponibilidade de documentação, kits de desenvolvimento e exemplos relacionados ao Matter também foi considerada na escolha. Dessa maneira, a utilização do ESP32 não decorre somente de suas características computacionais, mas da combinação entre conectividade Wi-Fi, periféricos adequados à interface com o CC1101 e um ecossistema de desenvolvimento diretamente relacionado ao protocolo empregado neste trabalho.
-
-Outras plataformas de microcontroladores poderiam atender individualmente aos requisitos de processamento ou de comunicação do gateway. Entretanto, a utilização de uma plataforma que já reúne conectividade IP e suporte oficial ao ecossistema Matter reduz o número de componentes adicionais e a complexidade de integração necessária para a construção do protótipo.
-
-O Bluetooth disponível na plataforma constitui ainda um recurso adicional para procedimentos de configuração e provisionamento. Entretanto, sua presença não é tratada neste trabalho como justificativa isolada para a seleção do microcontrolador, uma vez que o requisito fundamental para a operação normal do gateway é sua participação na rede IP e sua compatibilidade com a implementação Matter adotada.
-
+O gateway utiliza uma placa de desenvolvimento com módulo ESP32-WROOM-32. O módulo disponibiliza processamento, Wi-Fi, Bluetooth, SPI e GPIOs empregados respectivamente na lógica do gateway, na comunicação Matter, na configuração do CC1101 e na captura das transições digitais \cite{EspressifWroom32}. A ficha técnica descreve o módulo e todas as suas características elétricas, mecânicas e de desempenho \cite{EspressifWroom32}.
 
 \subsection{Transceptor CC1101}
-A interface entre o gateway e os dispositivos legados exige tanto a recepção quanto a transmissão de sinais em aproximadamente 433 MHz. Por essa razão, foi priorizada a utilização de um transceptor configurável, em vez de uma arquitetura formada exclusivamente por um receptor ou por módulos independentes de recepção e transmissão.
 
-O CC1101, desenvolvido pela Texas Instruments, é um transceptor de baixa potência destinado a aplicações abaixo de 1 GHz. O circuito pode ser configurado para operar nas faixas de 300 a 348 MHz, 387 a 464 MHz e 779 a 928 MHz, abrangendo, portanto, a região utilizada pelos dispositivos de 433 MHz considerados neste trabalho (TEXAS INSTRUMENTS, 2026).
+O CC1101 foi selecionado por permitir recepção na região de 433 MHz, configuração ASK/OOK e acesso digital ao sinal demodulado no modo serial assíncrono \cite{TexasCC1101,TexasDN022}. Embora o componente também possa transmitir, o fluxo integrado deste trabalho utiliza somente a recepção. A configuração é realizada por SPI; a interpretação temporal do sinal e a decisão de comando pertencem ao firmware do ESP32.
 
-Além da cobertura em frequência, o componente suporta diferentes técnicas de modulação, incluindo ASK e OOK. Essa característica é compatível com os sinais utilizados pelos equipamentos de código fixo considerados na proposta e permite empregar um único dispositivo de RF nos modos de recepção e transmissão.
+O arranjo dos terminais do módulo CC1101 usado é apresentado na Figura~\ref{fig:pinagem-modulo-cc1101}, pois alguns módulos comerciais podem apresentar disposição distinta dos terminais usados na implementação deste  trabalho. A pinagem do módulo é compatível com a placa de desenvolvimento ESP32-WROOM-32, permitindo conexão direta e sem adaptadores. A alimentação é de 3,3~V; o módulo não deve ser alimentado com 5~V. As devidas correspondências entre os pinos do módulo e os GPIOs do ESP32 serão apresentadas no próximo capítulo na Tabela~\ref{tab:ligacoes-cc1101-esp32}.
 
-O CC1101 possui sintetizador de frequência e modem configuráveis, possibilitando ajustar parâmetros como frequência central, taxa de dados e largura de banda do receptor. A comunicação entre o transceptor e o ESP32 é realizada por meio da interface SPI, utilizada para configurar seus registradores, consultar estados e controlar a transição entre os diferentes modos de operação.
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{imagens/cc1101-pinout.png}
+\caption{Identificação dos terminais do módulo CC1101 utilizado no protótipo}\label{fig:pinagem-modulo-cc1101}
+\par\smallskip\footnotesize Fonte: imagem disponibilizada pelo autor; origem da ilustração não informada.
+\end{figure}
 
-Outro fator relevante para esta aplicação é a existência de pinos digitais de propósito geral, denominados GDO, que podem disponibilizar diferentes sinais internos do transceptor. Particularmente, o CC1101 oferece um modo de operação serial assíncrono no qual o tratamento convencional de pacotes pode ser desabilitado e o fluxo de dados demodulado é disponibilizado diretamente em um dos pinos GDO. No sentido de transmissão, o pino GDO0 pode ser utilizado como entrada para o fluxo de dados que será modulado pelo transceptor (TEXAS INSTRUMENTS, 2026).
+\subsection{Bibliotecas empregadas no diagnóstico RF}\label{subsec:bibliotecas-diagnostico-rf}
 
-Essa possibilidade é relevante para o tratamento de dispositivos legados porque o gateway não depende necessariamente de que o quadro recebido seja compatível com o mecanismo interno de empacotamento do CC1101. O microcontrolador pode observar a sequência temporal do sinal demodulado e realizar em software a captura das durações dos pulsos e intervalos que constituem o comando de código fixo.
+A biblioteca SmartRC-CC1101-Driver-Lib fornece uma interface de programação para o transceptor CC1101 e organiza o acesso a seus registradores pela comunicação SPI. Por meio dessa interface, uma aplicação Arduino pode inicializar o circuito, associar os pinos usados na ligação com o microcontrolador e solicitar ajustes como frequência nominal, modulação, largura de banda de recepção, taxa de dados e modo de operação. As chamadas de configuração traduzem essas escolhas do programa em parâmetros do rádio, enquanto as funções de consulta permitem inspecionar o estado do componente \cite{SmartRC257,TexasCC1101}. No percurso de recepção adotado, o CC1101 demodula o sinal de radiofrequência e disponibiliza na saída GDO2 uma sequência de níveis digitais para análise posterior. A SmartRC prepara esse percurso e permite ler ou escrever registradores, mas a atribuição de um código ao botão pressionado depende de outra etapa de processamento. Essa separação orientou o emprego da biblioteca durante o diagnóstico.
 
-O componente também disponibiliza recursos como indicação da intensidade do sinal recebido (RSSI), indicação da qualidade do enlace e mecanismos internos de controle do receptor. Esses recursos são úteis tanto durante a configuração do sistema quanto na realização dos ensaios, embora as leituras de RSSI não sejam tratadas neste trabalho como substitutas de uma medição calibrada de potência realizada com instrumentação apropriada.
+No programa Arduino de diagnóstico RF, a SmartRC foi empregada após uma verificação de SPI realizada por código independente, permitindo separar a continuidade do barramento da configuração de recepção do CC1101. Nesse programa, \texttt{setSpiPin} associa os pinos SPI e \texttt{Init} inicializa o rádio. A função \texttt{getCC1101} consulta a resposta do componente. Em seguida, \texttt{setModulation(2)} seleciona ASK/OOK, e outras chamadas definem a sintonia nominal, a largura de banda e a taxa de dados do modem. Escritas adicionais em registradores configuram a saída GDO2 para fornecer o sinal digital demodulado, e \texttt{SetRx} coloca o rádio em recepção. O comando local \texttt{dump} usa \texttt{SpiReadReg} para exportar 47 registradores, posteriormente incorporados ao perfil da implementação ESP-IDF. O mesmo programa prevê \texttt{SetTx} nos comandos \texttt{txa} e \texttt{txb}, embora os registros preservados não confirmem sua execução. Desse modo, a SmartRC serviu ao preparo e à inspeção do transceptor na bancada, entregando à etapa seguinte os pulsos que precisavam ser interpretados.
 
-Durante a concepção do protótipo também poderiam ser utilizados módulos simples de recepção e transmissão OOK em 433 MHz. Essa abordagem apresenta como vantagem principal a simplicidade e o baixo custo. Entretanto, a solução adotada necessita receber e transmitir, ajustar parâmetros do receptor durante os ensaios e disponibilizar ao microcontrolador o sinal demodulado para análise temporal. A utilização de um único transceptor configurável atende simultaneamente a esses requisitos e reduz a necessidade de manter módulos separados para as duas direções de comunicação.
+A biblioteca rc-switch realiza a interpretação temporal de sinais digitais associados a controles de radiofrequência de baixo custo. Em recepção, ela observa as mudanças de nível de uma entrada digital, mede a duração dos pulsos e compara essas durações com formatos definidos em sua tabela interna; quando encontra um enquadramento compatível, informa o valor recebido, o comprimento da mensagem, o identificador do formato e o tempo-base estimado \cite{RCSwitch264}. Esses resultados descrevem como o sinal foi reconhecido pelo software e não determinam, isoladamente, qual circuito integrado está instalado no transmissor. A biblioteca também oferece rotinas para gerar uma sequência de pulsos a partir de um código e de parâmetros de temporização, desde que exista um caminho físico de transmissão configurado. Na etapa de recepção deste trabalho, sua atuação complementou o driver do CC1101: a SmartRC ajustava o rádio, enquanto a rc-switch interpretava o sinal demodulado apresentado ao ESP32. Essa divisão permitiu caracterizar o exemplar de controle antes da implementação nativa.
 
-Assim, a escolha do CC1101 foi fundamentada na combinação dos seguintes fatores: compatibilidade com a região de 433 MHz, suporte às modulações ASK/OOK, operação como receptor e transmissor, configurabilidade dos parâmetros de RF, comunicação SPI com o ESP32 e disponibilidade de um modo de transferência adequado à análise temporal dos sinais legados. 
+{\emergencystretch=1em Na rotina de diagnóstico, o objeto \texttt{RCSwitch} é associado ao GPIO25, que recebe as transições da saída GDO2 do CC1101, e a tolerância de reconhecimento é ajustada para 40\%. Quando \texttt{available} indica uma mensagem, o valor vem de \texttt{getReceivedValue}. O comprimento é obtido por \texttt{getReceivedBitlength}. A função \texttt{getReceivedProtocol} informa o formato. A função \texttt{getReceivedDelay} informa o tempo-base, e \texttt{resetAvailable} libera a próxima captura. Os comandos \texttt{a} e \texttt{b} copiam a última mensagem recebida para posições temporárias em RAM, cujos valores e tempos, junto com o despejo dos registradores do rádio, alimentam a geração de \texttt{rf\_profile.h}. Há ainda chamadas a \texttt{setProtocol}, \texttt{setPulseLength} e \texttt{send} para os comandos locais \texttt{txa} e \texttt{txb}; essa capacidade está implementada no diagnóstico, sem registro preservado que comprove sua execução. Na etapa integrada, o gateway usa um decodificador próprio em ESP-IDF, restrito ao formato observado, e encaminha os códigos reconhecidos ao cliente Matter sem executar nenhuma dessas duas bibliotecas. Esse limite prepara a análise do controle selecionado.\par}
 
-\section{Dispositivos e instrumentos utilizados}
+\subsection{Escolha do controle da família EV1527}
 
-Além dos componentes que constituem o gateway, foram utilizados dispositivos de radiofrequência e instrumentos de medição para caracterizar os sinais empregados nos ensaios e avaliar o funcionamento da solução proposta. A seleção desses equipamentos teve como objetivo permitir a observação das características espectrais e temporais das transmissões, bem como fornecer um dispositivo de referência para os testes de recepção, identificação e retransmissão de comandos de código fixo.
+A frequência de 433~MHz, por si, não define a codificação de um controle: transmissores na mesma faixa podem diferir na representação dos símbolos, na temporização, na sincronização e na organização de endereço e comando. Para delimitar um primeiro ensaio reproduzível, foram consideradas as famílias EV1527 e PT2262. A ficha do EV1527 descreve um identificador de 20 bits e até quatro entradas de dados, enquanto a do PT2262 descreve posições de endereço trivalentes e até seis entradas de dados \cite{SilvanEV1527,PrincetonPT2262}. Trata-se de formatos distintos; a expressão \textit{learning code} associada ao EV1527 indica que o receptor pode aprender um identificador estável, não que o transmissor implemente código rolante.
 
-A Tabela X apresenta os principais equipamentos utilizados e a função desempenhada por cada um durante o desenvolvimento e a validação experimental. A apresentação conjunta desses elementos permite distinguir os componentes que fazem parte do gateway daqueles utilizados apenas como instrumentos ou dispositivos de teste.
+A escolha da família EV1527 combinou adequação ao experimento e disponibilidade documental. Um controle de dois botões permite associar duas mensagens diferentes a On e Off sem introduzir outras funções na avaliação. Na amostra de documentação brasileira consultada, o manual do sensor de porta e janela SPJRF da NovaDigital declara 433~MHz/EV1527, e o manual do receptor TRX-200 da TEM declara compatibilidade com EV1527 entre os formatos aceitos \cite{NovaDigitalSPJRF,TEMTRX200}. Esses exemplos mostram que a família aparece em mais de uma categoria de produto, além do controle remoto. O catálogo da Vida de Silício também apresenta um conjunto SC2262/2272 como alternativa, mas informa que sua versão pode variar entre 315 e 433,92~MHz \cite{VidaSilicio2262}. Essa amostra de catálogos e manuais também orientou a seleção do dispositivo; não levando em conta a participação de mercado, volume de vendas ou abrangência nacional comparativa entre as famílias.
 
-% Tabela X – Requisitos utilizados na seleção do hardware
-% Fonte: Elaborado pelo autor (2026).
+Foi utilizado um controle de dois botões comercializado como EV1527. No diagnóstico, a rc-switch registrou códigos diferentes para A e B, ambos com 24 bits e tempo-base estimado de 333~$\mu$s, e classificou os sinais como protocolo 1. Na versão 2.6.4 da biblioteca, esse número designa um formato de pulsos: o sincronismo tem duração alta de $1T$ e baixa de $31T$; o bit zero usa $1T/3T$ e o bit um usa $3T/1T$, em que $T$ é o tempo-base. A classificação resulta da comparação entre as durações recebidas e os formatos previstos pela rc-switch \cite{RCSwitch264}.
 
-\subsection{Dispositivo RF de código fixo utilizado nos ensaios}
+Os códigos A e B, o tempo-base e os 47 registradores de configuração do CC1101 obtidos no diagnóstico foram reunidos no arquivo \texttt{rf\_profile.h}. Na implementação posterior do gateway com ESP-IDF, o decodificador próprio \texttt{ev1527.hpp} usa esse tempo-base para reconhecer somente mensagens de 24 bits com o formato de pulsos descrito acima. O CC1101 foi configurado para receber em aproximadamente 433,92~MHz; essa configuração não equivale a uma medição da frequência efetivamente transmitida pelo controle.
 
-Para os ensaios funcionais do gateway será utilizado um dispositivo comercial que opere na região de 433 MHz e empregue código fixo. O equipamento deverá permitir a repetição controlada de comandos equivalentes, possibilitando avaliar as funções de captura, identificação, armazenamento e retransmissão implementadas pelo gateway.
+\subsection{Alvo de ensaio}
 
-A seleção definitiva do dispositivo será baseada nos seguintes critérios:
-\begin{itemize}
-    \item operação na região de 433 MHz;
-    \item utilização de modulação compatível com a interface RF desenvolvida, preferencialmente ASK ou OOK;
-    \item utilização comprovada de código fixo;
-    \item existência de pelo menos um comando reproduzível para os ensaios de recepção e transmissão;
-    \item  disponibilidade de um receptor ou atuador compatível que permita verificar fisicamente a execução do comando transmitido;
-    \item disponibilidade de documentação técnica ou possibilidade de caracterização experimental suficiente para descrever seu funcionamento no trabalho.
-\end{itemize}
+O alvo funcional é um segundo ESP32 com LED. Os nós foram conectados à mesma rede local e comissionados na fabric usada no ensaio. A observação do LED fornece um critério físico para a ação solicitada, distinto dos registros de recepção RF e da resposta Matter.
 
-Durante as etapas preliminares de desenvolvimento foi utilizado um controle remoto PPA Zap Pop 2, empregado inicialmente para verificar a recepção e caracterizar sinais na região de 433 MHz. Entretanto, como o escopo definitivo deste trabalho foi restringido a dispositivos baseados em código fixo, a permanência desse controle nos ensaios finais depende da confirmação de que o exemplar utilizado pode operar nesse modo. Caso essa condição não seja atendida, será adotado outro conjunto transmissor-receptor de código fixo para a validação experimental.
+O mapeamento lógico recuperado do firmware liga o CC1101 ao gateway por SCLK/GPIO18, SO/GPIO19, SI/GPIO23 e CSN/GPIO27. GDO2 chega ao GPIO25 para recepção; GDO0/GPIO26 permanece como entrada na revisão integrada. A alimentação prevista é 3,3~V e GND. No alvo, o programa aciona GPIO21, passando por um resistor de 330~$\Omega$ até o LED.
 
-Essa distinção é necessária para manter coerência entre o objeto experimental e o escopo estabelecido para o trabalho. Equipamentos utilizados apenas durante etapas preliminares de desenvolvimento não são, necessariamente, os mesmos empregados na validação final da arquitetura.
+\section{Arquitetura adotada}\label{sec:arquitetura}
 
-\subsection{Analisador de espectro Rohde Schwarz FSH4}
+A arquitetura contém um controle transmissor, o CC1101 receptor, o ESP32 gateway e um ESP32 alvo com LED. O firmware reconhece A ou B e envia a solicitação On ou Off ao alvo. A Figura~\ref{fig:arquitetura-gateway} distingue o percurso de acionamento dos caminhos de configuração. A seta RF tem apenas o sentido do controle para o gateway; não há emissão RF no fluxo integrado.
 
-A caracterização dos sinais de radiofrequência foi realizada com um analisador de espectro Rohde  Schwarz FSH4. O equipamento permite observar sinais dentro da faixa de operação considerada neste trabalho e foi utilizado para determinar parâmetros como frequência central observada, nível de sinal no ponto de medição e características gerais da emissão dos transmissores avaliados.
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1cm, every node/.style={font=\footnotesize}, bloco/.style={draw, rounded corners, align=center, text width=2.35cm, minimum height=1.1cm, inner sep=2pt}, fluxo/.style={-{Latex[length=2mm]}, thick}]
+\node[bloco] (rf) {Controle RF\\botões A/B};
+\node[bloco, right=of rf] (cc) {CC1101\\recepção};
+\node[bloco, right=of cc] (esp) {ESP32 gateway\\cliente OnOff};
+\node[bloco, right=of esp] (alvo) {ESP32 alvo\\servidor e LED};
+\node[bloco, below=0.8cm of esp] (usb) {Console/USB\\cadastro};
+\node[bloco, below=0.8cm of alvo] (chip) {\textit{chip-tool}\\comissionamento};
+\draw[fluxo] (rf)--node[above] {RF} (cc);
+\draw[fluxo] (cc.north east) to[bend left=18] node[above] {GDO2} (esp.north west);
+\draw[fluxo] (esp.south west) to[bend left=18] node[below] {SPI} (cc.south east);
+\draw[fluxo] (esp)--(alvo);
+\draw[-{Latex[length=2mm]}, dashed] (usb)--(esp);
+\draw[-{Latex[length=2mm]}, dashed] (chip)--(alvo);
+\end{tikzpicture}
+\caption{Arquitetura operacional e caminhos de configuração}\label{fig:arquitetura-gateway}
+\fonteproprioautor
+\end{figure}
 
-A utilização de um analisador de espectro independente do gateway é importante porque permite verificar diretamente o comportamento do sinal de radiofrequência antes de atribuir eventuais desvios ou falhas ao CC1101 ou ao processamento realizado pelo ESP32.
+No desenho, GDO2 fornece transições para captura, enquanto a interface SPI configura o transceptor; a seta do gateway para o alvo representa a solicitação Matter pela rede IP. O console USB permite cadastrar códigos. O \textit{chip-tool} prepara os nós e suas permissões, sem participar de cada pressão durante a operação normal.
 
-Nos ensaios preliminares realizados com o transmissor PPA, foi observada uma componente de transmissão próxima de 433,968 MHz. O valor foi comparado à frequência nominal associada ao equipamento, permitindo verificar a posição espectral real da transmissão utilizada durante os testes.
+\section{Critérios de validação}
 
-O nível observado no analisador deve ser interpretado como a potência presente no ponto de medição e nas condições específicas do ensaio. Portanto, esse valor não corresponde diretamente à potência de saída do transmissor sem que sejam considerados fatores como distância, antenas utilizadas, perdas em cabos, acoplamento e configuração do instrumento.
+O fluxo funcional é considerado bem-sucedido quando a função solicitada por uma tentativa corresponde ao estado observado no LED. O resultado de cada interação Matter e o registro da pressão reconhecida são evidências complementares. Um código desconhecido deve deixar de produzir solicitação On/Off na operação normal. A repetição do mesmo botão não precisa causar uma nova transição visível quando o LED já se encontra no estado solicitado; por isso, a observação A/A ou B/B é relatada qualitativamente, sem inferir perda ou supressão de mensagens.
 
-Para garantir a reprodutibilidade dos ensaios, os parâmetros utilizados no analisador, como largura de banda de resolução, largura de banda de vídeo, span, nível de referência, detector, atenuação, utilização de pré-amplificação e distância entre transmissor e sistema de medição, devem ser registrados juntamente com os resultados experimentais.
-
-A Figura X apresentará uma captura do analisador durante a transmissão de um dos dispositivos avaliados. Sua inclusão tem como finalidade demonstrar experimentalmente a posição espectral do sinal utilizado nos ensaios e relacionar a frequência efetivamente observada à configuração empregada no CC1101.
-
-% Figura X – Espectro do sinal de radiofrequência utilizado nos ensaios
-
-% [inserir captura do Rohde & Schwarz FSH4]
-% Fonte: Acervo do autor (2026).
-
-\subsection{Demais dispositivos utilizados nos ensaios}
-
-escrever mais tarde
-
-\section{Arquitetura da solução proposta}
-
-A arquitetura proposta tem como finalidade estabelecer uma interface entre dispositivos residenciais legados que utilizam radiofrequência em 433 MHz e código fixo e um ecossistema de automação compatível com o protocolo Matter. Para isso, o gateway concentra as funções de recepção e transmissão dos sinais de radiofrequência, identificação dos comandos previamente cadastrados, associação desses comandos às funcionalidades definidas pelo usuário e representação dos dispositivos legados segundo o modelo de dados do Matter.
-
-A solução foi concebida de modo que o conhecimento específico necessário para operar o dispositivo legado permaneça concentrado no gateway. O equipamento original não precisa ser modificado e continua utilizando sua interface de radiofrequência. Da mesma forma, o controlador Matter não necessita conhecer a estrutura do sinal em 433 MHz, pois interage somente com a representação padronizada disponibilizada pela ponte.
-
-A arquitetura pode ser dividida em quatro domínios funcionais: interface com os dispositivos RF legados; processamento e mapeamento realizado pelo gateway; configuração realizada pelo aplicativo; e integração com o ecossistema Matter. A Figura X apresenta essa organização e evidencia os dois sentidos de comunicação avaliados no trabalho.
-
-A inclusão da Figura X tem como objetivo demonstrar a separação de responsabilidades entre os subsistemas e mostrar como um comando originado no domínio RF é convertido para o domínio Matter e, no sentido inverso, como uma solicitação Matter resulta na emissão de um comando de radiofrequência.
-
-% Figura X – Arquitetura funcional da solução proposta
-
-% [Inserir diagrama contendo, da esquerda para a direita: dispositivos RF de código fixo ↔ CC1101 ↔ ESP32/gateway ↔ Wi-Fi/rede IP ↔ controlador Matter. O aplicativo de configuração deve aparecer conectado ao gateway como uma interface de configuração, e não inserido no caminho obrigatório entre RF e Matter. No interior do gateway, representar os módulos de interface RF, cadastro/mapeamento, gerenciamento de estado e Matter Bridge.]
-
-\subsection{Domínio de radiofrequência}
-
-O primeiro domínio da arquitetura corresponde aos dispositivos legados que operam na região de 433 MHz. No escopo deste trabalho são considerados exclusivamente equipamentos que utilizam comandos baseados em código fixo e modulações compatíveis com a interface RF desenvolvida, particularmente ASK e OOK.
-
-A comunicação entre esses equipamentos e o gateway é realizada por meio do transceptor CC1101, controlado pelo ESP32. No modo de recepção, o CC1101 é responsável pela recepção e demodulação do sinal de radiofrequência, disponibilizando ao microcontrolador a informação necessária para que o comando transmitido possa ser caracterizado. No modo de transmissão, o processo ocorre no sentido inverso, permitindo que uma representação previamente armazenada de um comando seja convertida novamente em uma transmissão compatível com o dispositivo legado.
-
-A arquitetura não realiza classificação automática entre código fixo e código rolante. Essa decisão decorre diretamente da delimitação do escopo definida para o trabalho: todos os dispositivos cadastrados para a operação do gateway são considerados dispositivos de código fixo previamente selecionados e configurados pelo usuário.
-
-Da mesma forma, o gateway não precisa necessariamente identificar semanticamente o protocolo empregado internamente por cada fabricante. Para a integração proposta, é necessário que um comando apresente características suficientemente estáveis e reproduzíveis para que possa ser cadastrado, reconhecido em transmissões posteriores e, quando aplicável, retransmitido. A forma utilizada pelo firmware para representar temporalmente ou logicamente esses comandos é detalhada na seção dedicada ao desenvolvimento do software embarcado.
-
-Essa abordagem reduz o acoplamento entre o gateway e famílias específicas de codificadores, pois a associação entre o sinal recebido e seu significado funcional é realizada durante a configuração do dispositivo.
-
-\subsection{Cadastro e mapeamento dos dispositivos}
-
-Entre a interface de radiofrequência e o modelo de dados Matter existe uma camada de associação mantida pelo gateway. Essa camada é responsável por relacionar os sinais previamente cadastrados às informações necessárias para representar cada equipamento no sistema de automação.
-
-O cadastro é realizado com auxílio do aplicativo de configuração. Durante esse procedimento, o usuário informa qual equipamento está sendo integrado e define o significado das ações que serão associadas aos sinais capturados. Dessa forma, a classificação funcional do dispositivo não é inferida automaticamente pelo firmware.
-
-Por exemplo, ao cadastrar um atuador com comandos independentes para ligar e desligar, o usuário pode associar uma transmissão de código fixo à função de ligar e uma segunda transmissão à função de desligar. Essas informações passam a constituir o perfil lógico daquele dispositivo no gateway.
-
-De forma conceitual, cada associação contém pelo menos quatro elementos:
-\begin{itemize}
-    \item identificação interna do dispositivo cadastrado;
-    \item representação do comando de radiofrequência;
-    \item função lógica associada ao comando;
-    \item referência à representação correspondente no modelo de dados Matter.
-\end{itemize}
-
-Assim, um sinal RF não é tratado diretamente como um comando Matter. Primeiro ele é relacionado a uma função definida durante o cadastro e somente então essa função é traduzida para a representação correspondente no ecossistema Matter.
-
-O mesmo mapeamento é empregado no sentido inverso. Quando um comando é recebido pelo gateway por meio do Matter, a função solicitada é utilizada para localizar o comando de radiofrequência correspondente, que pode então ser transmitido pelo CC1101.
-
-As associações cadastradas devem ser mantidas em armazenamento persistente para que não seja necessário repetir o procedimento de aprendizagem após cada reinicialização do gateway. A organização dessa estrutura de dados e o mecanismo de armazenamento empregado são apresentados posteriormente na descrição do firmware.
-
-\subsection{Representação dos dispositivos por meio da Matter Bridge}
-
-No domínio Matter, o ESP32 executa a função de ponte entre a rede IP e os dispositivos de radiofrequência. A arquitetura segue o conceito de Matter Bridge, desenvolvido para permitir que equipamentos que não implementam Matter nativamente sejam representados dentro de um ecossistema compatível com o protocolo (\cite{Mota2024}, \cite{Belli2024}).
-
-É importante distinguir a ponte dos dispositivos por ela representados. O gateway constitui o nó Matter efetivamente conectado e comissionado na rede. Os dispositivos legados de 433 MHz não se tornam nós Matter independentes e não executam a pilha do protocolo. Em vez disso, suas funcionalidades são representadas no modelo de dados mantido pela própria ponte.
-
-Cada equipamento cadastrado é associado a um ou mais pontos de extremidade (endpoints) apropriados à sua função. Esses pontos de extremidade contêm os tipos de dispositivo e os agrupamentos de funcionalidades (clusters) necessários para representar as operações que o equipamento disponibiliza.
-
-Por exemplo, um atuador com funções de ligar e desligar pode ser representado por um tipo de dispositivo compatível com essa funcionalidade e pelo respectivo cluster de controle. Outros equipamentos exigem tipos de dispositivos e clusters diferentes, de acordo com o modelo definido pelo Matter.
-
-A pilha esp-matter é responsável pela implementação do modelo de dados e pela comunicação Matter no ESP32. A documentação da plataforma prevê a criação de pontos de extremidade e disponibiliza suporte para aplicações de ponte, incluindo a associação de dispositivos não Matter a pontos de extremidade pertencentes a um agregador.
-
-Essa estrutura também possibilita que novos equipamentos cadastrados pelo usuário sejam incorporados à representação mantida pela ponte. O mecanismo utilizado para criação, persistência e remoção desses pontos de extremidade é abordado na seção dedicada à integração Matter.
-
-\subsection{Fluxo RF–Matter}
-
-No sentido RF–Matter, a comunicação é iniciada por uma transmissão realizada pelo dispositivo legado. O fluxo pode ser descrito pelas seguintes etapas:
-
-\begin{itemize}
-    \item o usuário aciona um transmissor RF previamente cadastrado;
-    \item o sinal em 433 MHz é recebido e demodulado pelo CC1101;
-    \item o ESP32 obtém a representação do comando recebido;
-    \item o firmware compara essa representação com os comandos armazenados;
-    \item quando uma correspondência válida é encontrada, a camada de mapeamento identifica o dispositivo e a função associados;
-    \item a função é relacionada ao ponto de extremidade e à funcionalidade Matter correspondentes;
-    \item o gateway atualiza a representação mantida pela ponte ou gera o evento apropriado;
-    \item a alteração torna-se disponível aos controladores pertencentes ao ecossistema Matter.
-\end{itemize}
-
-Esse caminho permite que uma ação originada em uma interface RF legada seja apresentada ao restante da residência por meio de uma representação padronizada.
-
-O aplicativo de configuração não participa dessas etapas durante a operação normal. Sua atuação ocorre anteriormente, durante o cadastro que estabeleceu a associação entre o comando RF e sua função.
-
-\subsection{Fluxo Matter–RF}
-
-No sentido inverso, a comunicação é iniciada por um controlador pertencente ao ecossistema Matter. O fluxo é composto pelas seguintes etapas:
-
-\begin{itemize}
-    \item o controlador Matter envia um comando destinado ao ponto de extremidade que representa o dispositivo legado;
-    \item a pilha Matter do gateway recebe a solicitação e a encaminha à lógica da aplicação;
-    \item o firmware identifica a função solicitada e consulta o mapeamento armazenado;
-    \item o comando de código fixo associado à função é recuperado;
-    \item o CC1101 é colocado no modo de transmissão;
-    \item o gateway transmite o sinal de radiofrequência correspondente;
-    \item o receptor legado recebe o comando e executa a operação de acordo com seu funcionamento original.
-\end{itemize}
-
-Essa direção constitui uma diferença importante em relação a uma solução destinada apenas ao monitoramento de sinais RF. O gateway desenvolvido não apenas observa eventos transmitidos pelos dispositivos legados, mas também prevê a emissão de comandos previamente cadastrados, permitindo que atuadores compatíveis sejam controlados a partir do ecossistema Matter.
-
-A arquitetura é, portanto, bidirecional no nível do gateway, ainda que o dispositivo legado individual possa operar de maneira unidirecional. Essa distinção deve ser observada ao interpretar o comportamento do sistema.
-
-\subsection{Gerenciamento do estado lógico}
-
-A representação de um dispositivo legado no Matter introduz a necessidade de manter um estado lógico no gateway. Em sistemas modernos que oferecem comunicação bidirecional nativa, o estado pode ser confirmado pelo próprio dispositivo. Entretanto, muitos equipamentos simples em 433 MHz apenas recebem ou transmitem comandos e não fornecem confirmação explícita da execução da operação.
-
-Consequentemente, o estado mantido pelo gateway deve ser interpretado como o último estado conhecido ou inferido a partir das informações disponíveis, e não necessariamente como uma medição direta do estado físico do equipamento.
-
-Quando um comando RF previamente cadastrado é recebido pelo gateway, a associação correspondente pode ser utilizada para atualizar o estado lógico representado no Matter. De modo semelhante, quando o próprio gateway transmite um comando em resposta a uma solicitação Matter, ele conhece a ação solicitada, mas isso não significa necessariamente que o equipamento legado tenha confirmado sua execução.
-
-Essa limitação é particularmente importante em dispositivos cujo comando atua como alternância (toggle). Se uma transmissão for perdida, o estado inferido pelo gateway pode divergir do estado físico do atuador. Sempre que o equipamento utilizado permitir comandos independentes para ligar e desligar, sua utilização é preferível porque reduz a dependência do estado anterior para determinar o resultado esperado da operação.
-
-Também podem existir alterações físicas que não geram uma transmissão de radiofrequência observável pelo gateway, como uma atuação manual diretamente no equipamento. Nesses casos, a arquitetura não possui informação suficiente para atualizar automaticamente a representação Matter.
-
-Por esse motivo, a avaliação experimental deverá distinguir entre a correta tradução e transmissão dos comandos pelo gateway e a confirmação física da ação realizada pelo equipamento legado.
-
-\subsection{Limites de segurança da arquitetura}
-
-A utilização do Matter melhora a padronização e fornece os mecanismos de segurança pertencentes à comunicação no domínio Matter, mas não altera as propriedades de segurança do protocolo RF legado.
-
-Como o escopo deste trabalho é composto por dispositivos de código fixo, os comandos transmitidos na interface de 433 MHz permanecem reproduzíveis. Portanto, a integração de um dispositivo desse tipo ao Matter não elimina sua suscetibilidade original à captura e à repetição não autorizada do sinal.
-
-O gateway proposto deve ser interpretado como uma solução de interoperabilidade, e não como um mecanismo destinado a adicionar segurança criptográfica à interface de radiofrequência dos dispositivos existentes.
-
-Protocolos que empregam código rolante utilizam mecanismos adicionais destinados a dificultar a reutilização de transmissões anteriormente válidas. A implementação desses sistemas exigiria uma arquitetura de processamento diferente daquela destinada à captura e à reprodução de comandos fixos e, conforme a delimitação estabelecida para este trabalho, permanece fora do escopo do protótipo.
-
-Essa separação também estabelece uma fronteira clara para a continuidade da pesquisa: futuras versões do gateway poderão investigar mecanismos para integrar dispositivos que utilizem diferentes famílias de código rolante, preservando a arquitetura de abstração e de representação Matter desenvolvida neste trabalho.
-
-
-\section{Desenvolvimento do hardware}
-
-
-
-\section{Desenvolvimento do firmware}
+O procedimento de persistência compreende aprender e consultar os códigos, reiniciar e consultar novamente; depois, excluir, reiniciar e confirmar o desabilitamento, seguido de recadastro. A sequência efetivamente registrada e a versão do firmware devem ser arquivadas com os resultados. A instrumentação de latência ainda não produziu medidas físicas apresentadas nesta monografia.

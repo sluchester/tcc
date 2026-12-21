@@ -1,0 +1,36 @@
+\chapter{Introdução}\label{cap:introducao}
+
+A automação residencial reúne equipamentos de diferentes fabricantes, gerações e protocolos. Essa heterogeneidade dificulta a interoperabilidade quando dispositivos antigos precisam coexistir com plataformas atuais \cite{Belli2024,Mota2024}. Entre as interfaces legadas estão controles remotos de radiofrequência (RF) na região de 433 MHz. Ferreira e Ribeiro \citeyear{DavidAlandeOliveiraFerreira2018} examinaram o uso de módulos dessa faixa em monitoramento residencial.
+
+Parte desses controles transmite comandos de código fixo: uma mesma função pode ser reconhecida novamente pelo padrão lógico recebido. A repetibilidade permite o cadastro de um comando, mas também torna possível sua captura e reprodução indevida. Sistemas de código rolante alteram o valor transmitido entre acionamentos e oferecem outra abordagem de proteção \cite{Ghanem2022}. Este trabalho limita-se ao código fixo e a uma demonstração não crítica com LED.
+
+O Matter fornece um modelo de aplicação para dispositivos em rede IP \cite{MatterSpecification2024}. Um controle RF legado não executa essa pilha. Neste trabalho, a investigação concentra-se no uso desse controle como entrada para o acionamento de um dispositivo Matter: o CC1101 recebe o sinal, o ESP32 reconhece um código cadastrado e solicita a ação correspondente a um alvo na rede local. O controle remoto não precisa ser modificado.
+
+O protótipo emprega uma placa ESP32-WROOM-32 e um módulo CC1101. O gateway desempenha a função de cliente OnOff; um segundo ESP32 executa o servidor Matter e aciona um LED. O cadastro local associa dois códigos às funções predefinidas de ligar e desligar. Comissionamento, permissões de acesso e binding preparam a comunicação entre os nós. A implementação tomou como referência o exemplo oficial \textit{light\_switch} da Espressif \cite{EspressifLightSwitch}.
+
+\section{Justificativa}\label{justificativa}
+
+A proposta investiga o reaproveitamento de um controle RF de código fixo como interface de acionamento de um alvo Matter. O elemento intermediário configurável permite relacionar uma entrada legada a uma aplicação de automação padronizada. No recorte adotado, a validação funcional verifica a associação entre os códigos cadastrados e as ações observadas no alvo. A persistência é uma propriedade implementada no fonte; sua verificação experimental completa constitui uma etapa documental ainda pendente.
+
+A investigação não pressupõe compatibilidade com todos os controles de 433 MHz nem implementa a transmissão RF acionada por Matter. Como comandos de código fixo continuam reproduzíveis, a demonstração com LED não comprova adequação a funções críticas de controle de acesso \cite{Ghanem2022}.
+
+\section{Problema de pesquisa}\label{problema_pesquisa}
+
+Como receber e reconhecer comandos de um controle remoto de código fixo na região de 433 MHz e traduzi-los, por meio de um gateway com cadastro persistente, em ações de ligar e desligar um dispositivo Matter na rede local?
+
+\section{Objetivos}\label{objetivos}
+
+\subsection{Objetivo geral}\label{objetivo_geral}
+
+Desenvolver e validar funcionalmente um protótipo de gateway baseado em ESP32 e CC1101, capaz de receber comandos de um controle remoto de código fixo na região de 433 MHz e traduzi-los em comandos Matter para o acionamento de um dispositivo na rede local.
+
+\subsection{Objetivos específicos}\label{objetivo_especificos}
+
+\begin{enumerate}
+    \item Caracterizar os códigos e as temporizações dos sinais do controle remoto selecionado para os ensaios.
+    \item Montar o gateway com ESP32 e CC1101 para recepção e processamento dos sinais RF.
+    \item Implementar a decodificação e o reconhecimento dos códigos cadastrados, com tratamento das repetições transmitidas pelo controle.
+    \item Implementar o cadastro, a exclusão e o armazenamento persistente dos códigos, associados às funções predefinidas de ligar e desligar.
+    \item Enviar comandos OnOff a um alvo Matter comissionado e vinculado ao gateway por meio da pilha esp-matter.
+    \item Validar o fluxo RF→Matter pela atuação observada no LED do alvo e verificar a manutenção do cadastro após reinicialização.
+\end{enumerate}

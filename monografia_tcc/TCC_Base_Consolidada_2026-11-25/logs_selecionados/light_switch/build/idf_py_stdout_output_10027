@@ -1,0 +1,1133 @@
+Command: /home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python /home/luan.barros/esp-idf/tools/idf_monitor.py -p /dev/ttyACM0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/luan.barros/esp/esp-matter/examples/light_switch/build/light_switch.elf /home/luan.barros/esp/esp-matter/examples/light_switch/build/bootloader/bootloader.elf -m '/home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python' '/home/luan.barros/esp-idf/tools/idf.py' '-p' '/dev/ttyACM0'
+ng -> Connecting_Failed
+[0;33mW (101414) wifi:Haven't to connect to a���-'YK�dr������Z���Y	r]��[0m
+��qY�Y"Y��Ʉets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15820
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.2-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov 12 2026 14:53:25[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.0[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (36) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 esp_secure_cert  unknown          3f 06 0000d000 00002000[0m
+[0;32mI (63) boot:  1 nvs              WiFi data        01 02 00010000 0000c000[0m
+[0;32mI (69) boot:  2 nvs_keys         NVS keys         01 04 0001c000 00001000[0m
+[0;32mI (76) boot:  3 otadata          OTA data         01 00 0001d000 00002000[0m
+[0;32mI (82) boot:  4 phy_init         RF data          01 01 0001f000 00001000[0m
+[0;32mI (89) boot:  5 ota_0            OTA app          00 10 00020000 001e0000[0m
+[0;32mI (95) boot:  6 ota_1            OTA app          00 11 00200000 001e0000[0m
+[0;32mI (102) boot:  7 fctry            WiFi data        01 02 003e0000 00006000[0m
+[0;32mI (109) boot: End of partition table[0m
+[0;32mI (112) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=3a5ach (239020) map[0m
+[0;32mI (205) esp_image: segment 1: paddr=0005a5d4 vaddr=3ffbdb60 size=05a44h ( 23108) load[0m
+[0;32mI (214) esp_image: segment 2: paddr=00060020 vaddr=400d0020 size=11f348h (1176392) map[0m
+[0;32mI (633) esp_image: segment 3: paddr=0017f370 vaddr=3ffc35a4 size=00624h (  1572) load[0m
+[0;32mI (634) esp_image: segment 4: paddr=0017f99c vaddr=40080000 size=1c514h (115988) load[0m
+[0;32mI (685) esp_image: segment 5: paddr=0019beb8 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (699) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (699) boot: Disabling RNG early entropy source...[0m
+[0;32mI (710) cpu_start: Multicore app[0m
+[0;32mI (718) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (718) cpu_start: Pro cpu start user code[0m
+[0;32mI (719) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (720) app_init: Application information:[0m
+[0;32mI (724) app_init: Project name:     light_switch[0m
+[0;32mI (728) app_init: App version:      1.0[0m
+[0;32mI (732) app_init: Compile time:     Nov 12 2026 14:52:38[0m
+[0;32mI (737) app_init: ELF file SHA256:  a4304e382...[0m
+[0;32mI (741) app_init: ESP-IDF:          v6.0.2-dirty[0m
+[0;32mI (746) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (750) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (754) efuse_init: Chip rev:         v3.0[0m
+[0;32mI (758) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (764) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM[0m
+[0;32mI (769) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM[0m
+[0;32mI (774) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM[0m
+[0;32mI (779) heap_init: At 3FFD5688 len 0000A978 (42 KiB): DRAM[0m
+[0;32mI (784) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (790) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (795) heap_init: At 4009C514 len 00003AEC (14 KiB): IRAM[0m
+[0;32mI (802) spi_flash: detected chip: generic[0m
+[0;32mI (804) spi_flash: flash io: dio[0m
+[0;32mI (812) coexist: coex firmware version: 6f3d08c[0m
+[0;32mI (814) main_task: Started on CPU0[0m
+[0;32mI (814) main_task: Calling app_main()[0m
+[0;32mI (844) button: IoT Button Version: 4.2.3[0m
+[0;32mI (854) app_main: Switch created with endpoint_id 1[0m
+[0;32mI (864) wifi:wifi driver task: 3ffdbda8, prio:23, stack:6656, core=0[0m
+[0;32mI (874) wifi:wifi firmware version: 00ad238[0m
+[0;32mI (874) wifi:wifi certification version: v7.0[0m
+[0;32mI (874) wifi:config NVS flash: enabled[0m
+[0;32mI (874) wifi:config nano formatting: disabled[0m
+[0;32mI (884) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (884) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (894) wifi:Init management short buffer num: 32[0m
+[0;32mI (894) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (894) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (904) wifi:Init static rx buffer num: 10[0m
+[0;32mI (904) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (914) wifi_init: rx ba win: 6[0m
+[0;32mI (914) wifi_init: accept mbox: 6[0m
+[0;32mI (914) wifi_init: tcpip mbox: 32[0m
+[0;32mI (914) wifi_init: udp mbox: 6[0m
+[0;32mI (924) wifi_init: tcp mbox: 6[0m
+[0;32mI (924) wifi_init: tcp tx win: 5760[0m
+[0;32mI (924) wifi_init: tcp rx win: 5760[0m
+[0;32mI (934) wifi_init: tcp mss: 1440[0m
+[0;32mI (934) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (934) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (964) chip[DL]: NVS set: chip-counters/reboot-count = 9 (0x9)[0m
+[0;32mI (964) BTDM_INIT: BT controller compile version [e02a38e][0m
+[0;32mI (964) BTDM_INIT: Using main XTAL as clock source[0m
+[0;32mI (964) BTDM_INIT: Bluetooth MAC: 7c:87:ce:23:37:b2[0m
+[0;32mI (974) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (1054) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (1354) CHIP[DL]: BLE host-controller synced[0m
+[1;31mE (1864) chip[DL]: Long dispatch time: 897 ms, for event type 2[0m
+[0;32mI (1864) chip[DL]: Starting ESP WiFi layer[0m
+[0;32mI (1864) wifi:mode : sta (7c:87:ce:23:37:b0)[0m
+[0;32mI (1864) wifi:enable tsf[0m
+[0;33mW (1864) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (1874) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (1874) chip[DL]: I (1874) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+Posting ESPSystemEvent: Wifi Event with eventId : 43I (1884) chip[DL]: 
+Done driving station state, nothing else to do...
+[0;32mI (1894) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 2[0m
+[0;32mI (1894) chip[SVR]: Initializing session resumption storage...[0m
+[0;32mI (1904) chip[SVR]: Initializing subscription resumption storage...[0m
+[0;32mI (1914) chip[SVR]: Server initializing...[0m
+[0;32mI (1914) chip[TS]: Last Known Good Time: 2023-10-14T01:16:48[0m
+[0;32mI (1924) chip[DMG]: AccessControl: initializing[0m
+[0;32mI (1924) chip[DMG]: Examples::AccessControlDelegate::Init[0m
+[0;32mI (1934) chip[DMG]: AccessControl: setting[0m
+[0;32mI (1934) chip[DMG]: DefaultAclStorage: initializing[0m
+[0;32mI (1934) chip[DMG]: DefaultAclStorage: 0 entries loaded[0m
+[0;32mI (1944) chip[SVR]: WARNING: mTestEventTriggerDelegate is null[0m
+[0;32mI (1974) chip[DMG]: AccessControlCluster: initializing[0m
+[0;32mI (1984) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (1984) chip[DIS]: Updating services using commissioning mode 1[0m
+[0;32mI (1984) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: DA0E8D22C158A432.[0m
+[0;32mI (1994) chip[DIS]: mDNS service published: _matterc._udp[0m
+[0;32mI (1994) chip[IN]: CASE Server enabling CASE session setups[0m
+[0;32mI (2004) chip[SVR]: Joining Multicast groups[0m
+[0;32mI (2004) chip[SVR]: Server Listening...[0m
+[0;32mI (2014) chip[DL]: WIFI_EVENT_STA_START[0m
+[0;33mW (2014) wifi:Haven't to connect to a suitable AP now![0m
+I (202p_wifi_connect() failed: ESP_ERR_WIFI_CONN
+[5n[0;32mI (2034) chip[DL]: Configuring CHIPoBLE advertising (interval 25 ms, connectable)[0m
+[0;32mI (2044) NimBLE: GAP procedure initiated: advertise; [0m
+[0;32mI (2044) NimBLE: disc_mode=2[0m
+[0;32mI (2044) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=40 adv_itvl_max=40[0m
+[0;32mI (2054) NimBLE: [0m
+
+[0;32mI (2064) chip[DL]: CHIPoBLE advertising started[0m
+[0;32mI (2064) app_main: Commissioning window opened[0m
+> I (3014) main_task: Returned from app_main()
+[0ndating network status: Error ESP32:0x050nfigured network when uptoli: Wifi Event with eventId : 5
+[0;32mI (6474) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (6474) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (6484) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (6484) chip[DL]: Failed to get confidating network status: Error ESP32:0x0500300F[0m
+[0;32mI (6524) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (6534) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (6634) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (6634) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (6634) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (6644) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (6654) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (6654) chip[DL]: Done driving station state, nothing else to do...[0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15820
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.2-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov 12 2026 14:53:25[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.0[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (36) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 esp_secure_cert  unknown          3f 06 0000d000 00002000[0m
+[0;32mI (63) boot:  1 nvs              WiFi data        01 02 00010000 0000c000[0m
+[0;32mI (69) boot:  2 nvs_keys         NVS keys         01 04 0001c000 00001000[0m
+[0;32mI (76) boot:  3 otadata          OTA data         01 00 0001d000 00002000[0m
+[0;32mI (82) boot:  4 phy_init         RF data          01 01 0001f000 00001000[0m
+[0;32mI (89) boot:  5 ota_0            OTA app          00 10 00020000 001e0000[0m
+[0;32mI (95) boot:  6 ota_1            OTA app          00 11 00200000 001e0000[0m
+[0;32mI (102) boot:  7 fctry            WiFi data        01 02 003e0000 00006000[0m
+[0;32mI (109) boot: End of partition table[0m
+[0;32mI (112) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=3a5ach (239020) map[0m
+[0;32mI (205) esp_image: segment 1: paddr=0005a5d4 vaddr=3ffbdb60 size=05a44h ( 23108) load[0m
+[0;32mI (214) esp_image: segment 2: paddr=00060020 vaddr=400d0020 size=11f348h (1176392) map[0m
+[0;32mI (633) esp_image: segment 3: paddr=0017f370 vaddr=3ffc35a4 size=00624h (  1572) load[0m
+[0;32mI (634) esp_image: segment 4: paddr=0017f99c vaddr=40080000 size=1c514h (115988) load[0m
+[0;32mI (685) esp_image: segment 5: paddr=0019beb8 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (699) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (699) boot: Disabling RNG early entropy source...[0m
+[0;32mI (710) cpu_start: Multicore app[0m
+[0;32mI (718) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (718) cpu_start: Pro cpu start user code[0m
+[0;32mI (719) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (720) app_init: Application information:[0m
+[0;32mI (724) app_init: Project name:     light_switch[0m
+[0;32mI (729) app_init: App version:      1.0[0m
+[0;32mI (732) app_init: Compile time:     Nov 12 2026 14:52:38[0m
+[0;32mI (737) app_init: ELF file SHA256:  a4304e382...[0m
+[0;32mI (741) app_init: ESP-IDF:          v6.0.2-dirty[0m
+[0;32mI (746) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (750) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (754) efuse_init: Chip rev:         v3.0[0m
+[0;32mI (758) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (764) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM[0m
+[0;32mI (769) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM[0m
+[0;32mI (774) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM[0m
+[0;32mI (779) heap_init: At 3FFD5688 len 0000A978 (42 KiB): DRAM[0m
+[0;32mI (784) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (790) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (795) heap_init: At 4009C514 len 00003AEC (14 KiB): IRAM[0m
+[0;32mI (802) spi_flash: detected chip: generic[0m
+[0;32mI (804) spi_flash: flash io: dio[0m
+[0;32mI (812) coexist: coex firmware version: 6f3d08c[0m
+[0;32mI (814) main_task: Started on CPU0[0m
+[0;32mI (814) main_task: Calling app_main()[0m
+[0;32mI (844) button: IoT Button Version: 4.2.3[0m
+[0;32mI (854) app_main: Switch created with endpoint_id 1[0m
+[0;32mI (864) wifi:wifi driver task: 3ffdbe2c, prio:23, stack:6656, core=0[0m
+[0;32mI (874) wifi:wifi firmware version: 00ad238[0m
+[0;32mI (874) wifi:wifi certification version: v7.0[0m
+[0;32mI (874) wifi:config NVS flash: enabled[0m
+[0;32mI (874) wifi:config nano formatting: disabled[0m
+[0;32mI (884) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (884) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (894) wifi:Init management short buffer num: 32[0m
+[0;32mI (894) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (894) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (904) wifi:Init static rx buffer num: 10[0m
+[0;32mI (904) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (914) wifi_init: rx ba win: 6[0m
+[0;32mI (914) wifi_init: accept mbox: 6[0m
+[0;32mI (914) wifi_init: tcpip mbox: 32[0m
+[0;32mI (914) wifi_init: udp mbox: 6[0m
+[0;32mI (924) wifi_init: tcp mbox: 6[0m
+[0;32mI (924) wifi_init: tcp tx win: 5760[0m
+[0;32mI (924) wifi_init: tcp rx win: 5760[0m
+[0;32mI (934) wifi_init: tcp mss: 1440[0m
+[0;32mI (934) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (934) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (964) chip[DL]: NVS set: chip-counters/reboot-count = 10 (0xA)[0m
+[0;32mI (964) BTDM_INIT: BT controller compile version [e02a38e][0m
+[0;32mI (964) BTDM_INIT: Using main XTAL as clock source[0m
+[0;32mI (964) BTDM_INIT: Bluetooth MAC: 7c:87:ce:23:37:b2[0m
+[0;32mI (974) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (1054) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (1354) CHIP[DL]: BLE host-controller synced[0m
+[1;31mE (1864) chip[DL]: Long dispatch time: 897 ms, for event type 2[0m
+[0;32mI (1864) chip[DL]: Starting ESP WiFi layer[0m
+[0;32mI (1864) wifi:mode : sta (7c:87:ce:23:37:b0)[0m
+[0;32mI (1864) wifi:enable tsf[0m
+[0;33mW (1864) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (1874) chip[DL]: Attempting to connect WiFi station interfaceI (1874) chip[DL]: [0m
+Posting ESPSystemEvent: Wifi Event with eventId : 43
+[0;32mI (1884) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;32mI (1884) chip[DL]: I (1884) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 2[0m
+Done driving station state, nothing else to do...
+[0;32mI (1904) chip[SVR]: Initializing session resumption storage...[0m
+[0;32mI (1904) chip[SVR]: Initializing subscription resumption storage...[0m
+[0;32mI (1914) chip[SVR]: Server initializing...[0m
+[0;32mI (1914) chip[TS]: Last Known Good Time: 2023-10-14T01:16:48[0m
+[0;32mI (1924) chip[DMG]: AccessControl: initializing[0m
+[0;32mI (1924) chip[DMG]: Examples::AccessControlDelegate::Init[0m
+[0;32mI (1934) chip[DMG]: AccessControl: setting[0m
+[0;32mI (1934) chip[DMG]: DefaultAclStorage: initializing[0m
+[0;32mI (1934) chip[DMG]: DefaultAclStorage: 0 entries loaded[0m
+[0;32mI (1944) chip[SVR]: WARNING: mTestEventTriggerDelegate is null[0m
+[0;32mI (1974) chip[DMG]: AccessControlCluster: initializing[0m
+[0;32mI (1984) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (1984) chip[DIS]: Updating services using commissioning mode 1[0m
+[0;32mI (1984) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: F002D5666214EF7D.[0m
+[0;32mI (1994) chip[DIS]: mDNS service published: _matterc._udp[0m
+[0;32mI (1994) chip[IN]: CASE Server enabling CASE session setups[0m
+[0;32mI (2004) chip[SVR]: Joining Multicast groups[0m
+[0;32mI (2004) chip[SVR]: Server Listening...[0m
+[0;32mI (2014) chip[DL]: WIFI_EVENT_STA_START[0m
+[0;33mW (2014) wifi:Haven't to connect to a suitable AP now![0m
+I (2esp_wifi_connect() failed: ESP_ERR_WIFI_CONN
+[5n[0;32mI (2034) chip[DL]: Configuring CHIPoBLE advertising (interval 25 ms, connectable)[0m
+[0;32mI (2044) NimBLE: GAP procedure initiated: advertise; [0m
+[0;32mI (2044) NimBLE: disc_mode=2[0m
+[0;32mI (2054) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=40 adv_itvl_max=40[0m
+[0;32mI (2054) NimBLE: [0m
+
+[0;32mI (2054) chip[DL]: CHIPoBLE advertising started[0m
+[0;32mI (2064) app_main: Commissioning window opened[0m
+> I (3034) main_task: Returned from app_main()
+[0ndating network status: Error ESP32:0t configured network when uptoli: Wifi Event with eventId : 5
+[0;32mI (6474) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (6474) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (6484) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (6494) chip[DL]: Failed to get confidating network status: Error ESP32:0x0500300F[0m
+[0;32mI (6524) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (6534) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (6634) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (6634) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (6644) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (6644) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (6654) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (6654) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network statDL]: Failed to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (11474) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (11474) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (11494) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (11494) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (11524) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (11534) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (11634) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (11634) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (11644) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (11644) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (11654) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (11654) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (16464) wifi:Coexist: Wi-Fi connect [ARGUMENTOS_SENSIVEIS_REDACTADOS]
+
+[0;32mI (16474) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 5[0m
+[0;32mI (16474) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (16484) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (16484) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (16494) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;33mW (16504) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (16504) chip[DL]: WiFi station state change: Connecting_Failed -> NotConnected[0m
+xW (16514) wifi:Haven't to connect to a suitable AP now!
+[1;31mE (16524) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (16524) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (16534) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (16634) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (16634) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (16644) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (16644) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (16654) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (16654) chip[DL]: Done driving station state, nothing else to do...[0m
+maI (21464) wifi:Coexist: Wi-Fi connect [ARGUMENTOS_SENSIVEIS_REDACTADOS]
+
+[0;32mI (21474) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 5[0m
+[0;32mI (21474) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (21474) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (21484) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (21494) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;33mW (21504) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (21504) chip[DL]: WiFi station state change: Connecting_Failed -> NotConnected[0m
+[0;33mW (21514) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (21524) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (21524) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (21534) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (21634) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (21634) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (21644) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (21644) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (21654) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (21654) chip[DL]: Done driving station state, nothing else to do...[0m
+  > 
+
+Error: -1
+> I (26464) wifi:Coexist: Wi-Fi connect [ARGUMENTOS_SENSIVEIS_REDACTADOS]
+
+[0;32mI (26474) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 5[0m
+[0;32mI (26474) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (26474) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (26484) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (26484) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;33mW (26504) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (26504) chip[DL]: WiFi station state change: Connecting_Failed -> NotConnected[0m
+[0;33mW (26514) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (26514) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (26524) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (26534) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (26634) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (26634) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (26634) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (26644) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (26654) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (26654) chip[DL]: Done driving station state, nothing else to do...[0m
+> rk when updating network status:: Failed to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (31474) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (31474) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (31484) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (31484) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (31524) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (31534) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (31634) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (31634) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (31634) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (31634) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (31654) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (31654) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (31984) chip[DL]: bleAdv Timeout : Start slow advertisement[0m
+[0;32mI (31984) chip[DL]: Configuring CHIPoBLE advertising (interval 500 ms, connectable)[0m
+[0;32mI (31984) chip[DL]: Device already advertising, stop active advertisement and restart[0m
+[0;32mI (31994) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (32004) NimBLE: GAP procedure initiated: advertise; [0m
+[0;32mI (32004) NimBLE: disc_mode=2[0m
+[0;32mI (32004) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=800 adv_itvl_max=800[0m
+[0;32mI (32014) NimBLE: [0m
+
+rk when updating network status: Error ESto get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (36464) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (36484) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (36484) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (36484) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (36524) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (36524) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (36624) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (36634) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (36634) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (36634) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (36654) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (36654) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error E to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (41464) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (41474) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (41484) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (41484) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (41524) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (41524) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (41624) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (41624) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (41634) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (41634) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (41644) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (41644) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error E to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (46464) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (46474) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (46474) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (46474) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (46524) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (46524) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (46624) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (46624) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (46624) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (46624) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (46644) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (46644) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status:  Failed to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (51454) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (51464) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (51474) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (51474) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (51514) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (51514) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (51614) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (51614) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (51624) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (51624) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (51634) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (51634) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error ESto get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (56454) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (56464) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (56464) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (56464) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (56514) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (56514) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (56614) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (56614) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (56614) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (56624) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (56634) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (56634) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error ESto get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (61444) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (61464) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (61464) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (61464) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (61504) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (61504) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (61604) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (61614) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (61614) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (61614) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (61624) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (61634) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error d to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (66444) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (66454) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (66464) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (66464) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (66504) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (66504) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (66604) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (66604) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (66614) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (66614) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (66624) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (66624) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error E to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (71444) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (71454) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (71454) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (71454) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (71504) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (71504) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (71604) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (71604) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (71604) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (71604) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (71624) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (71624) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error E to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (76434) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (76444) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (76454) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (76454) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (76494) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (76494) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (76594) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (76594) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (76604) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (76604) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (76614) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (76614) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Erriled to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (81434) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (81444) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (81444) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (81444) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (81494) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (81494) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (81594) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (81594) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (81594) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (81604) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (81614) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (81614) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Erailed to get configured netwoeolint: Wifi Event with eventId : 5
+[0;32mI (86424) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (86444) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (86444) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (86444) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (86484) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (86484) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (86584) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (86594) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (86594) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (86594) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (86614) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (86614) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: EFailed to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (91424) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (91434) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (91434) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (91444) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (91484) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (91484) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (91584) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (91584) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (91594) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (91594) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (91604) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (91604) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Erailed to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (96424) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (96434) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (96434) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (96434) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (96484) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (96484) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (96584) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (96584) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (96584) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (96584) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (96604) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (96604) chip[DL]: Done driving station state, nothing else to do...[0m
+ured network when updating networkchip[DL]: Failed to get configE povent: Wifi Event with eventId : 5
+[0;32mI (101414) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (101424) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (101434) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (101434) chip[DL]: Failed ured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (101474) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (101474) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (101574) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (101574) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (101584) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (101584) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (101594) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (101594) chip[DL]: Done driving station state, nothing else to do...[0m
+ured network when updating netwo) chip[DL]: Failed to get configE povent: Wifi Event with eventId : 5
+[0;32mI (106414) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (106424) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (106424) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (106424) chip[DL]: Failed ured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (106474) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (106474) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (106574) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (106574) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (106574) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (106584) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (106594) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (106594) chip[DL]: Done driving station state, nothing else to do...[0m
+ured network when updating networkchip[DL]: Failed to get configE povent: Wifi Event with eventId : 5
+[0;32mI (111404) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (111424) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (111424) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (111424) chip[DL]: Failed ured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (111464) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (111474) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (111574) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (111574) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (111574) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (111574) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (111594) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (111594) chip[DL]: Done driving station state, nothing else to do...[0m
+ured network when updating network statDL]: Failed to get configE povent: Wifi Event with eventId : 5
+[0;32mI (116404) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (116414) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (116424) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (116424) chip[DL]: Failed ured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (116464) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (116464) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (116564) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (116564) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (116574) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (116574) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (116584) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (116584) chip[DL]: Done driving station state, nothing else to do...[0m
+ured network when updating netwo) chip[DL]: Failed to get configE povent: Wifi Event with eventId : 5
+[0;32mI (121404) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (121414) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (121414) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (121414) chip[DL]: Failed ured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (121464) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (121464) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (121564) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (121564) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (121564) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (121574) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (121584) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (121584) chip[DL]: Done driving station state, nothing else to do...[0m
+ured network when updating network status: Error ESP3 get configE povent: Wifi Event with eventId : 5
+[0;32mI (126394) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (126414) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (126414) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (126414) chip[DL]: Failed ured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (126454) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (126464) chip[DL]: Done driving station state, nothing else to do...[0m
+>I (126474) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 1
+[0;32mI (126474) chip[DL]: IP_EVENT_STA_LOST_IP[0m
+[0;32mI (126474) chip[DL]: IPv4 address lost on WiFi station interface[0m
+[0;32mI (126484) app_main: Interface IP Address Changed[0m
+[0;33mW (126564) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (126564) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (126564) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (126564) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (126584) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (126584) chip[DL]: Done driving station state, nothing else to do...[0m
+ > matter esp wifi connect [ARGUMENTOS_SENSIVEIS_REDACTADOS]
+
+Error: -1
+> I (131394) wifi:Coexist: Wi-Fi connect [ARGUMENTOS_SENSIVEIS_REDACTADOS]
+
+[0;32mI (131394) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 5[0m
+[0;32mI (131394) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (131404) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (131414) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (131414) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;33mW (131424) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (131424) chip[DL]: WiFi station state change: Connecting_Failed -> NotConnected[0m
+[0;33mW (131444) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (131444) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (131454) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (131454) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (131554) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (131564) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (131564) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (131564) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (131574) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (131584) chip[DL]: Done driving station state, nothing else to do...[0m
+[A  matter esp wifi connect [ARGUMENTOS_SENSIVEIS_REDACTADOS]
+
+[1;31mE (135124) wifi_init: Failed to init, WiFi is initialized by esp_wifi_init[0m
+[0;32mI (135134) wifi:flush txq[0m
+[0;32mI (135134) wifi:stop sw txq[0m
+[0;32mI (135134) wifi:lmac stop hw txq[0m
+[0;33mW (135134) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (135134) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 3[0m
+[0;32mI (135194) wifi:mode : sta (7c:87:ce:23:37:b0)[0m
+[0;32mI (135204) wifi:enable tsf[0m
+Done
+> I (135204) chip[DL]: WIFI_EVENT_STA_STOP
+[0;32mI (135204) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 2[0m
+[0;33mW (135204) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (135224) chip[DL]: Attempting to connect WiFi station interface[0m
+[1;31mE (135224) wifi:sta is connecting, return error[0m
+[1;31mE (135224) chip[DL]: esp_wifi_connect() failed: ESP_ERR_WIFI_CONN[0m
+[0;32mI (135234) chip[DL]: WIFI_EVENT_STA_START[0m
+[0;33mW (135234) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (135244) chip[DL]: Attempting to connect WiFi station interface[0m
+[1;31mE (135254) wifi:sta is connecting, return error[0m
+[1;31mE (135254) chip[DL]: esp_wifi_connect() failed: ESP_ERR_WIFI_CONN[0m
+[0;32mI (135714) wifi:new:<2,1>, old:<1,0>, ap:<255,255>, sta:<2,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (135714) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (135724) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 43[0m
+[0;32mI (135734) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (135744) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (135804) wifi:connected with SMART_LOCKER_TESTE, aid = 1, channel 2, 40U, bssid = [CAMPO_SENSIVEL_REDACTADO]
+[0;32mI (135804) wifi:security: WPA2-PSK, phy: bgn, rssi: -50, cipher(pairwise:0x3, group:0x3), pmf:0[0m
+[0;32mI (135834) wifi:pm start, type: 1[0m
+
+[0;32mI (135834) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (135844) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 4[0m
+[0;32mI (135844) chip[DL]: WIFI_EVENT_STA_CONNECTED[0m
+[0;32mI (135844) chip[DL]: I (135854) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 9[0m
+WiFi station state change: Connecting -> Connecting_Succeeded
+[0;32mI (135874) chip[DL]: WiFi station state change: Connecting_Succeeded -> Connected[0m
+[0;32mI (135874) chip[DL]: WiFi station interface connected[0m
+[0;32mI (135874) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (135884) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (135884) chip[DL]: Updating advertising data[0m
+[0;32mI (135894) chip[DL]: Configuring CHIPoBLE advertising (interval 500 ms, connectable)[0m
+[0;32mI (135894) chip[DL]: Device already advertising, stop active advertisement and restart[0m
+[0;32mI (135914) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (135914) NimBLE: GAP procedure initiated: advertise; [0m
+[0;32mI (135914) NimBLE: disc_mode=2[0m
+[0;32mI (135924) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=800 adv_itvl_max=800[0m
+[0;32mI (135924) NimBLE: [0m
+
+[0;32mI (137854) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3[0m
+[0;32mI (137854) chip[DL]: IP_EVENT_GOT_IP6[0m
+[0;32mI (137854) chip[DL]: IPv6 addr available. Ready on WIFI_STA_DEF interface: fe80:0000:0000:0000:7e87:ceff:fe23:37b0[0m
+[0;32mI (137874) app_main: Interface IP Address Changed[0m
+[0;32mI (137874) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (137874) chip[DIS]: Updating services using commissioning mode 1[0m
+[0;32mI (137884) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: F002D5666214EF7D.[0m
+[0;32mI (137894) chip[DIS]: mDNS service published: _matterc._udp[0m
+[0;32mI (137894) chip[SVR]: Server initialization complete[0m
+[0;32mI (137904) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (137914) chip[DIS]: Updating services using commissioning mode 1[0m
+[0;32mI (137914) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: F002D5666214EF7D.[0m
+[0;32mI (137924) chip[DIS]: mDNS service published: _matterc._udp[0m
+[0;32mI (137924) chip[SWU]: Stopping the watchdog timer[0m
+[0;32mI (137934) chip[SWU]: Starting the periodic query timer, timeout: 86400 seconds[0m
+[0;32mI (137944) chip[IM]: No subscriptions to resume[0m
+[0;32mI (137954) chip[SVR]: Cannot load binding table: a0[0m
+[0;32mI (139374) esp_netif_handlers: sta ip: 192.168.0.102, mask: 255.255.255.0, gw: 192.168.0.1[0m
+[0;32mI (139374) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 0[0m
+[0;32mI (139384) chip[DL]: IP_EVENT_STA_GOT_IP[0m
+[0;32mI (139384) chip[DL]: IPv4 address changed on WiFi station interface: 192.168.0.102/255.255.255.0 gateway 192.168.0.1[0m
+[0;32mI (139384) chip[DL]: IPv4 Internet connectivity ESTABLISHED[0m
+[0;32mI (139404) app_main: Interface IP Address Changed[0m
+[0;32mI (139404) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (139414) chip[DIS]: Updating services using commissioning mode 1[0m
+[0;32mI (139424) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: F002D5666214EF7D.[0m
+[0;32mI (139434) chip[DIS]: mDNS service published: _matterc._udp[0m
+[0;32mI (142124) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+RB������J�=UQ}!==-� Ignore invalid ICMP packet
+[0;32mI (231824) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (269464) wifi:<ba-add>idx:0 (ifx:0, c4:e9:84:54:12:4e), tid:0,[0m
+ssn Msg Retr
+[0;32mI (398584) chip[EM]: ??1 [E:39454r S:0 M:42838353] (U)-om -- Type 0000:20 (SecureChannel:PBKDFParamRequest) (B:98)[0m
+[0;32mI (398554) chip[EM]: <<< [E:39454r S:0 M:42838352 (Ack:200036450)] (U) Msg TX from 0000000000000000 to 0:7E3B73294D4B2CDD [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (Secu Msg Retransmission to 0:0000000000000000 scheduled for 339ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (398604) chip[SVR]: Commissioning session establishment step started[0m
+[0;32mI (398654) chip[EM]: >>> [E:39454r S:0 M:200036451 (Ack:42838353)] (U) Msg RX from 0:7E3B73294D4B2CDD [0000] to 0000000000000000 --- Type 0000:22 (SecureChannel:PASE_Pake1) (B:96)[0m
+[0;32mI (398674) chip[EM]: <<< [E:39454r S:0 M:42838354 (Ack:200036451)] (U) Msg TX from 0000000000000000 to 0:7E3B73294D4B2CDD [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (400204) chip[EM]: <<< [E:39454r S:0 M:42838355 (Ack:200036451)] (U) Msg TX from 0000000000000000 to 0:7E3B73294D4B2CDD [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:23 (SecureChannel:PASE_Pake2) (B:131)[0m
+[0;32mI (400224) chip[EM]: ??1 [E:39454r S:0 M:42838355] (U) Msg Retransmission to 0:0000000000000000 scheduled for 340ms from now [State:Active II:500 AI:300 AT:4000][0m
+[1;31mE (400234) chip[DL]: Long dispatch time: 1581 ms, for event type 3[0m
+[0;32mI (400294) chip[EM]: >>> [E:39454r S:0 M:200036452 (Ack:42838355)] (U) Msg RX from 0:7E3B73294D4B2CDD [0000] to 0000000000000000 --- Type 0000:24 (SecureChannel:PASE_Pake3) (B:63)[0m
+[0;32mI (400304) chip[EM]: <<< [E:39454r S:0 M:42838356 (Ack:200036452)] (U) Msg TX from 0000000000000000 to 0:7E3B73294D4B2CDD [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (400324) chip[EM]: <<< [E:39454r S:0 M:42838357 (Ack:200036452)] (U) Msg TX from 0000000000000000 to 0:7E3B73294D4B2CDD [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)[0m
+[0;32mI (400344) chip[EM]: ??1 [E:39454r S:0 M:42838357] (U) Msg Retransmission to 0:0000000000000000 scheduled for 361ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (400364) chip[SC]: SecureSession[0x3ffc6e88, LSID:59355]: State change 'kEstablishing' --> 'kActive'[0m
+[0;32mI (400364) chip[SVR]: Commissioning completed session establishment step[0m
+[0;32mI (400384) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (400394) chip[DIS]: Updating services using commissioning mode 0[0m
+[0;32mI (400404) chip[SVR]: Device completed Rendezvous process[0m
+[0;32mI (400404) chip[EM]: >>> [E:39455r S:59355 M:23588514] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:136)[0m
+[0;32mI (400424) chip[EM]: >>> [E:39454r S:0 M:200036453 (Ack:42838357)] (U) Msg RX from 0:7E3B73294D4B2CDD [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (400444) app_main: Commissioning session started[0m
+[0;32mI (400444) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (400444) chip[DL]: CHIPoBLE advertising stopped[0m
+[0;32mI (400444) app_main: Commissioning window closed[0m
+[1;31mE (400464) chip[DMG]: Fail to retrieve data, roll back and encode status on clusterId: 0x0000_0030, attributeId: 0x0000_000Cerr = 586[0m
+[0;32mI (400474) chip[DL]: NVS set: chip-config/reg-location = 0 (0x0)[0m
+[0;32mI (400484) chip[EM]: <<< [E:39455r S:59355 M:247978742 (Ack:23588514)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0001:05 (IM:ReportData) (B:257)[0m
+[0;32mI (400494) chip[EM]: ??1 [E:39455r S:59355 M:247978742] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 345ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (400524) chip[EM]: >>> [E:39456r S:59355 M:23588515] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:02 (IM:ReadRequest) (B:80)[0m
+[0;32mI (400534) chip[EM]: >>> [E:39455r S:59355 M:23588516 (Ack:247978742)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[1;31mE (400554) chip[DMG]: Fail to retrieve data, roll back and encode status on clusterId: 0x0000_003E, attributeId: 0x0000_0006err = 586[0m
+[0;32mI (400574) chip[EM]: <<< [E:39456r S:59355 M:247978743 (Ack:23588515)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0001:05 (IM:ReportData) (B:147)[0m
+[0;32mI (400594) chip[EM]: ??1 [E:39456r S:59355 M:247978743] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 346ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (400614) chip[EM]: >>> [E:39457r S:59355 M:23588517] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:65)[0m
+[0;32mI (400634) chip[FS]: GeneralCommissioning: Received ArmFailSafe (60s)[0m
+[0;32mI (400634) chip[EM]: <<< [E:39457r S:59355 M:247978744 (Ack:23588517)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0001:09 (IM:InvokeCommandResponse) (B:70)[0m
+[0;32mI (400654) chip[EM]: ??1 [E:39457r S:59355 M:247978744] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 342ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (400674) chip[EM]: >>> [E:39456r S:59355 M:23588518 (Ack:247978743)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (400694) chip[EM]: >>> [E:39458r S:59355 M:23588519] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:70)[0m
+[0;32mI (400714) chip[DL]: NVS set: chip-config/reg-location = 0 (0x0)[0m
+[0;32mI (400724) chip[DL]: NVS set: chip-config/country-code = "XX"[0m
+[0;32mI (400724) chip[EM]: <<< [E:39458r S:59355 M:247978745 (Ack:23588519)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0001:09 (IM:InvokeCommandResponse) (B:70)[0m
+[0;32mI (400744) chip[EM]: ??1 [E:39458r S:59355 M:247978745] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 405ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (400764) chip[EM]: >>> [E:39457r S:59355 M:23588520 (Ack:247978744)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (400784) chip[EM]: >>> [E:39459r S:59355 M:23588521] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:62)[0m
+[0;32mI (400794) chip[ZCL]: OpCreds: Certificate Chain request received for PAI[0m
+[0;32mI (400804) chip[EM]: <<< [E:39459r S:59355 M:247978746 (Ack:23588521)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0001:09 (IM:InvokeCommandResponse) (B:531)[0m
+[0;32mI (400824) chip[EM]: ??1 [E:39459r S:59355 M:247978746] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 346ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (400844) chip[EM]: >>> [E:39458r S:59355 M:23588522 (Ack:247978745)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (400864) chip[EM]: >>> [E:39460r S:59355 M:23588523] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:62)[0m
+[0;32mI (400874) chip[ZCL]: OpCreds: Certificate Chain request received for DAC[0m
+[0;32mI (400884) chip[EM]: <<< [E:39460r S:59355 M:247978747 (Ack:23588523)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0001:09 (IM:InvokeCommandResponse) (B:561)[0m
+[0;32mI (400904) chip[EM]: ??1 [E:39460r S:59355 M:247978747] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 370ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (400924) chip[EM]: >>> [E:39459r S:59355 M:23588524 (Ack:247978746)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (400944) chip[EM]: >>> [E:39461r S:59355 M:23588525] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:94)[0m
+[0;32mI (400954) chip[ZCL]: OpCreds: Received an AttestationRequest command[0m
+[0;32mI (401284) chip[ZCL]: OpCreds: AttestationRequest successful.[0m
+[0;32mI (401284) chip[EM]: <<< [E:39461r S:59355 M:247978748 (Ack:23588525)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0001:09 (IM:InvokeCommandResponse) (B:718)[0m
+[0;32mI (401304) chip[EM]: ??1 [E:39461r S:59355 M:247978748] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 408ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (401324) chip[EM]: >>> [E:39460r S:59355 M:23588526 (Ack:247978747)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (401344) chip[EM]: >>> [E:39461r S:59355 M:23588525] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:94)[0m
+[0;32mI (401364) chip[EM]: <<< [E:39461r S:59355 M:247978749 (Ack:23588525)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (401384) chip[EM]: >>> [E:39462r S:59355 M:23588527] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:94)[0m
+[0;32mI (401394) chip[ZCL]: OpCreds: Received a CSRRequest command[0m
+[0;32mI (402014) chip[ZCL]: OpCreds: AllocatePendingOperationalKey succeeded[0m
+[0;32mI (402334) chip[ZCL]: OpCreds: CSRRequest successful.[0m
+[0;32mI (402344) chip[EM]: <<< [E:39462r S:59355 M:247978750 (Ack:23588527)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0001:09 (IM:InvokeCommandResponse) (B:397)[0m
+[0;32mI (402364) chip[EM]: ??1 [E:39462r S:59355 M:247978750] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 369ms from now [State:Active II:500 AI:300 AT:4000][0m
+[1;31mE (402374) chip[DL]: Long dispatch time: 999 ms, for event type 3[0m
+[0;32mI (402384) chip[EM]: >>> [E:39461r S:59355 M:23588528 (Ack:247978748)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (402394) chip[EM]: >>> [E:39462r S:59355 M:23588527] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:94)[0m
+[0;32mI (402414) chip[EM]: <<< [E:39462r S:59355 M:247978751 (Ack:23588527)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (402434) chip[EM]: >>> [E:39462r S:59355 M:23588527] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:94)[0m
+[0;32mI (402454) chip[EM]: <<< [E:39462r S:59355 M:247978752 (Ack:23588527)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (402474) chip[EM]: >>> [E:39463r S:59355 M:23588529] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:293)[0m
+[0;32mI (402494) chip[ZCL]: OpCreds: Received an AddTrustedRootCertificate command[0m
+[0;32mI (403124) chip[ZCL]: OpCreds: AddTrustedRootCertificate successful.[0m
+[0;32mI (403134) chip[EM]: <<< [E:39463r S:59355 M:247978753 (Ack:23588529)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)[0m
+[0;32mI (403154) chip[EM]: ??1 [E:39463r S:59355 M:247978753] (S) Msg Retransmission to 0:FFFFFFFB00000000 scheduled for 357ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (403164) chip[EM]: >>> [E:39462r S:59355 M:23588530 (Ack:247978750)] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (403184) chip[EM]: >>> [E:39463r S:59355 M:23588529] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:293)[0m
+[0;32mI (403204) chip[EM]: <<< [E:39463r S:59355 M:247978754 (Ack:23588529)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (403224) chip[EM]: >>> [E:39463r S:59355 M:23588529] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:293)[0m
+[0;32mI (403244) chip[EM]: <<< [E:39463r S:59355 M:247978755 (Ack:23588529)] (S) Msg TX from 0000000000000000 to 0:FFFFFFFB00000000 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (403264) chip[EM]: >>> [E:39464r S:59355 M:23588531] (S) Msg RX from 0:FFFFFFFB00000000 [0000] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:567)[0m
+[0;32mI (403284) chip[ZCL]: OpCreds: Received an AddNOC command[0m
+[0;32mI (403284) chip[FP]: Validating NOC chain[0m
+[0;32mI (404554) chip[FP]: NOC chain validation successful[0m
+[0;32mI (404554) chip[FP]: Added new fabric at index: 0x1[0m
+[0;32mI (404554) chip[FP]: Assigned compressed fabric ID: 0x799A1E91DCD7C33A, node ID: 0x0000000000007283[0m
+[0;32mI (404574) chip[TS]: Last Known Good Time: 2023-10-14T01:16:48[0m
+[0;32mI (404574) chip[TS]: New proposed Last Known Good Time: 2021-01-01T00:00:00[0m
+[0;32mI (404584) chip[TS]: Retaining current Last Known Good Time[0m
+[0;32mI (404604) chip[ZCL]: OpCreds: ACL entry created for Fabric index 0x1 CASE Admin Subject 0x000000000001B669[0m
+[0;32mI (404604) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000007283[0m
+[0;32mI (404614) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000007283.[0m
+[0;32mI (404624) chip[DIS]: mDNS service published: _matter._tcp[0m
+[0;32mI (404634) chip[ZCL]: OpCreds: successfully created fabric index 0x1 via AddNOC[0m
+[0;32mI (404644) chip[EM]: <<< [E:39464r S:59355 M:247978756 (Ack:23588531)] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0001:09 (IM:InvokeCommandResponse) (B:70)[0m
+[0;32mI (404664) chip[EM]: ??1 [E:39464r S:59355 M:247978756] (S) Msg Retransmission to 1:FFFFFFFB00000000 scheduled for 386ms from now [State:Active II:500 AI:300 AT:4000][0m
+[1;31mE (404684) chip[DL]: Long dispatch time: 1420 ms, for event type 3[0m
+[0;32mI (404684) chip[EM]: >>> [E:39463r S:59355 M:23588532 (Ack:247978753)] (S) Msg RX from 1:FFFFFFFB00000000 [C33A] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (404704) chip[EM]: >>> [E:39464r S:59355 M:23588531] (S) Msg RX from 1:FFFFFFFB00000000 [C33A] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:567)[0m
+[0;32mI (404724) chip[EM]: <<< [E:39464r S:59355 M:247978757 (Ack:23588531)] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (404744) chip[EM]: >>> [E:39464r S:59355 M:23588531] (S) Msg RX from 1:FFFFFFFB00000000 [C33A] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:567)[0m
+[0;32mI (404764) chip[EM]: <<< [E:39464r S:59355 M:247978758 (Ack:23588531)] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (404784) chip[EM]: >>> [E:39464r S:59355 M:23588531] (S) Msg RX from 1:FFFFFFFB00000000 [C33A] to 0000000000000000 --- Type 0001:08 (IM:InvokeCommandRequest) (B:567)[0m
+[0;32mI (404794) chip[EM]: <<< [E:39464r S:59355 M:247978759 (Ack:23588531)] (S) Msg TX from 0000000000000000 to 1:FFFFFFFB00000000 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (404824) chip[EM]: >>> [E:39464r S:59355 M:23588533 (Ack:247978756)] (S) Msg RX from 1:FFFFFFFB00000000 [C33A] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (404874) chip[EM]: >>> [E:39465r S:0 M:200036454] (U) Msg RX from 0:FDEE0717A4E19669 [0000] to 0000000000000000 --- Type 0000:30 (SecureChannel:CASE_Sigma1) (B:203)[0m
+[0;32mI (404884) chip[IN]: CASE Server received Sigma1 message . Starting handshake. EC 0x3ffc8ab0[0m
+[0;32mI (404884) chip[EM]: <<< [E:39465r S:0 M:42838358 (Ack:200036454)] (U) Msg TX from 0000000000000000 to 0:FDEE0717A4E19669 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (404904) chip[SC]: Received Sigma1 msg[0m
+[0;32mI (404914) chip[SC]: CASE matched destination ID: fabricIndex 1, NodeID 0x0000000000007283[0m
+[0;32mI (405844) chip[EM]: <<< [E:39465r S:0 M:42838359 (Ack:200036454)] (U) Msg TX from 0000000000000000 to 0:FDEE0717A4E19669 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:31 (SecureChannel:CASE_Sigma2) (B:752)[0m
+[0;32mI (405854) chip[EM]: ??1 [E:39465r S:0 M:42838359] (U) Msg Retransmission to 0:0000000000000000 scheduled for 398ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (405874) chip[SC]: Sent Sigma2 msg[0m
+[1;31mE (405874) chip[DL]: Long dispatch time: 1004 ms, for event type 3[0m
+[0;32mI (405884) chip[EM]: >>> [E:39465r S:0 M:200036455 (Ack:42838359)] (U) Msg RX from 0:FDEE0717A4E19669 [0000] to 0000000000000000 --- Type 0000:32 (SecureChannel:CASE_Sigma3) (B:598)[0m
+[0;32mI (405894) chip[EM]: <<< [E:39465r S:0 M:42838360 (Ack:200036455)] (U) Msg TX from 0000000000000000 to 0:FDEE0717A4E19669 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (405914) chip[SC]: Received Sigma3 msg[0m
+[1;31mE (405924) chip[SC]: The device does not support GetClock_RealTimeMS() API: 6c.  Falling back to Last Known Good UTC Time[0m
+[1;31mE (407824) chip[DL]: Long dispatch time: 1901 ms, for event type 2[0m
+[0;32mI (407844) chip[EM]: <<< [E:39465r S:0 M:42838361 (Ack:200036455)] (U) Msg TX from 0000000000000000 to 0:FDEE0717A4E19669 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)[0m
+[0;32mI (407864) chip[EM]: ??1 [E:39465r S:0 M:42838361] (U) Msg Retransmission to 0:0000000000000000 scheduled for 379ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (407874) chip[SC]: SecureSession[0x3ffc6f68, LSID:59356]: State change 'kEstablishing' --> 'kActive'[0m
+[0;32mI (407884) chip[IN]: CASE Session established to peer: <000000000001B669, 1>[0m
+[0;32mI (407904) chip[EM]: >>> [E:39466r S:59356 M:267969958] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000007283 --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)[0m
+[0;32mI (407914) chip[FS]: GeneralCommissioning: Received CommissioningComplete[0m
+[0;32mI (407924) chip[FP]: Metadata for Fabric 0x1 persisted to storage.[0m
+[0;32mI (407954) chip[TS]: Committing Last Known Good Time to storage: 2023-10-14T01:16:48[0m
+[0;32mI (407964) chip[ZCL]: OpCreds: Fabric index 0x1 was committed to storage. Compressed Fabric Id 0x799A1E91DCD7C33A, FabricId 0000000000000001, NodeId 0000000000007283, VendorId 0xFFF1[0m
+[0;32mI (407984) chip[FS]: GeneralCommissioning: Successfully committed pending fabric data[0m
+[0;32mI (407984) chip[FS]: Fail-safe cleanly disarmed[0m
+[0;32mI (407984) chip[EM]: <<< [E:39466r S:59356 M:121026119 (Ack:267969958)] (S) Msg TX from 0000000000007283 to 1:000000000001B669 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:51401] --- Type 0001:09 (IM:InvokeCommandResponse) (B:70)[0m
+[0;32mI (408004) chip[EM]: ??1 [E:39466r S:59356 M:121026119] (S) Msg Retransmission to 1:000000000001B669 scheduled for 380ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (408024) chip[EM]: >>> [E:39465r S:0 M:200036456 (Ack:42838361)] (U) Msg RX from 0:FDEE0717A4E19669 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (408034) chip[SVR]: Commissioning completed successfully[0m
+[0;32mI (408044) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (408054) chip[DIS]: Updating services using commissioning mode 0[0m
+[0;32mI (408054) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000007283[0m
+[0;32mI (408064) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000007283.[0m
+[0;32mI (408074) chip[DIS]: mDNS service published: _matter._tcp[0m
+[0;32mI (408084) chip[SC]: SecureSession[0x3ffc6e88, LSID:59355]: State change 'kActive' --> 'kPendingEviction'[0m
+[0;32mI (408084) chip[SWU]: Device commissioned, schedule a default provider query[0m
+[0;32mI (408094) app_main: Commissioning complete[0m
+[0;32mI (408094) esp_matter_core: Commissioning Complete[0m
+[0;32mI (408104) chip[EM]: >>> [E:39466r S:59356 M:267969959 (Ack:121026119)] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000007283 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (408114) app_main: Commissioning window closed[0m
+[0;32mI (408114) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (408144) chip[DL]: BLE deinit successful and memory reclaimed[0m
+hed destination ID: fabricIndex 1, NodeID 0x0000000000007283
+tc-m 0- Type 0000:30 (SecureChannel:CASE_Sigma1) (B:203)
+[0;32mI (428914) chip[IN]: CASE Server received Sigma1 message . Starting handshake. EC 0x3ffc8ab0[0m
+[0;32mI (428924) chip[EM]: <<< [E:7971r S:0 M:42838362 (Ack:153924848)] (U) Msg TX from 0000000000000000 to 0:0Bhed destination ID: fabricIndex 1, NodeID 0x0000000000007283[0m
+[0;32mI (429854) chip[EM]: <<< [E:7971r S:0 M:42838363 (Ack:153924848)] (U) Msg TX from 0000000000000000 to 0:0BDCFA7132D7B690 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:59817] --- Type 0000:31 (SecureChannel:CASE_Sigma2) (B:752)[0m
+[0;32mI (429874) chip[EM]: ??1 [E:7971r S:0 M:42838363] (U) Msg Retransmission to 0:0000000000000000 scheduled for 392ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (429884) chip[SC]: Sent Sigma2 msg[0m
+[1;31mE (429884) chip[DL]: Long dispatch time: 985 ms, for event type 3[0m
+[0;32mI (429894) chip[EM]: >>> [E:7971r S:0 M:153924849 (Ack:42838363)] (U) Msg RX from 0:0BDCFA7132D7B690 [0000] to 0000000000000000 --- Type 0000:32 (SecureChannel:CASE_Sigma3) (B:598)[0m
+[0;32mI (429914) chip[EM]: <<< [E:7971r S:0 M:42838364 (Ack:153924849)] (U) Msg TX from 0000000000000000 to 0:0BDCFA7132D7B690 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:59817] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (429924) chip[SC]: Received Sigma3 msg[0m
+[1;31mE (429934) chip[SC]: The device does not support GetClock_RealTimeMS() API: 6c.  Falling back to Last Known Good UTC Time[0m
+[1;31mE (431794) chip[DL]: Long dispatch time: 1853 ms, for event type 2[0m
+[0;32mI (431814) chip[EM]: <<< [E:7971r S:0 M:42838365 (Ack:153924849)] (U) Msg TX from 0000000000000000 to 0:0BDCFA7132D7B690 [0000] [UDP:[fe80::587a:e7c8:fb41:923%st2]:59817] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)[0m
+[0;32mI (431834) chip[EM]: ??1 [E:7971r S:0 M:42838365] (U) Msg Retransmission to 0:0000000000000000 scheduled for 361ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (431854) chip[SC]: SecureSession[0x3ffc7048, LSID:59357]: State change 'kEstablishing' --> 'kActive'[0m
+[0;32mI (431854) chip[IN]: CASE Session established to peer: <000000000001B669, 1>[0m
+[0;32mI (431884) chip[EM]: >>> [E:7972r S:59357 M:167754092] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000007283 --- Type 0001:02 (IM:ReadRequest) (B:51)[0m
+[0;32mI (431904) chip[EM]: >>> [E:7971r S:0 M:153924850 (Ack:42838365)] (U) Msg RX from 0:0BDCFA7132D7B690 [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (431924) chip[EM]: <<< [E:7972r S:59357 M:105441766 (Ack:167754092)] (S) Msg TX from 0000000000007283 to 1:000000000001B669 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st2]:59817] --- Type 0001:05 (IM:ReportData) (B:72)[0m
+[0;32mI (431944) chip[EM]: ??1 [E:7972r S:59357 M:105441766] (S) Msg Retransmission to 1:000000000001B669 scheduled for 368ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (431974) chip[EM]: >>> [E:7972r S:59357 M:167754093 (Ack:105441766)] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000007283 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[1;31mE (438094) chip[SWU]: No suitable OTA Provider candidate found[0m
+
+ (4I (892804) wifi:new:<2,0>, old:<2,1>, ap:<255,255>, sta:<2,0>, pgof: ESPSystemEvent: Wifi Event with eventId : 43
+[0;32mI (894754) wifi:new:<2,1>, old:<2,0>, ap:<255,255>, sta:<2,1>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (894754) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 43[0m
+[0;32mI (1742494) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (1746684) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (1754964) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (1770824) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+50) boot: ## Label   urce...
+[0;32mI (47) boot: Partition Table:[0m
+I (_I_Fdrv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15820
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.2-dirty 2nd stage bootloader[0m
+[0;32mI (27) 50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 esp_secure_cert  unknown          3f 06 0000d000 00002000[0m
+[0;32mI (63) boot:  1 nvs              WiFi data        01 02 00010000 0000c000[0m
+[0;32mI (69) boot:  2 nvs_keys         NVS keys         01 04 0001c000 00001000[0m
+[0;32mI (76) boot:  3 otadata          OTA data         01 00 0001d000 00002000[0m
+[0;32mI (82) boot:  4 phy_init         RF data          01 01 0001f000 00001000[0m
+[0;32mI (89) boot:  5 ota_0            OTA app          00 10 00020000 001e0000[0m
+[0;32mI (95) boot:  6 ota_1            OTA app          00 11 00200000 001e0000[0m
+[0;32mI (102) boot:  7 fctry            WiFi data        01 02 003e0000 00006000[0m
+[0;32mI (109) boot: End of partition table[0m
+[0;32mI (112) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=3a5ach (239020) map[0m
+[0;32mI (205) esp_image: segment 1: paddr=0005a5d4 vaddr=3ffbdb60 size=05a44h ( 23108) load[0m
+[0;32mI (214) esp_image: segment 2: paddr=00060020 vaddr=400d0020 size=11f348h (1176392) map[0m
+[0;32mI (633) esp_image: segment 3: paddr=0017f370 vaddr=3ffc35a4 size=00624h (  1572) load[0m
+[0;32mI (634) esp_image: segment 4: paddr=0017f99c vaddr=40080000 size=1c514h (115988) load[0m
+[0;32mI (685) esp_image: segment 5: paddr=0019beb8 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (699) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (699) boot: Disabling RNG early entropy source...[0m
+[0;32mI (710) cpu_start: Multicore app[0m
+[0;32mI (718) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (718) cpu_start: Pro cpu start user code[0m
+[0;32mI (719) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (720) app_init: Application information:[0m
+[0;32mI (724) app_init: Project name:     light_switch[0m
+[0;32mI (728) app_init: App version:      1.0[0m
+[0;32mI (732) app_init: Compile time:     Nov 12 2026 14:52:38[0m
+[0;32mI (737) app_init: ELF file SHA256:  a4304e382...[0m
+[0;32mI (741) app_init: ESP-IDF:          v6.0.2-dirty[0m
+[0;32mI (746) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (750) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (754) efuse_init: Chip rev:         v3.0[0m
+[0;32mI (758) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (764) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM[0m
+[0;32mI (769) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM[0m
+[0;32mI (774) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM[0m
+[0;32mI (779) heap_init: At 3FFD5688 len 0000A978 (42 KiB): DRAM[0m
+[0;32mI (784) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (790) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (795) heap_init: At 4009C514 len 00003AEC (14 KiB): IRAM[0m
+[0;32mI (802) spi_flash: detected chip: generic[0m
+[0;32mI (804) spi_flash: flash io: dio[0m
+[0;32mI (812) coexist: coex firmware version: 6f3d08c[0m
+[0;32mI (814) main_task: Started on CPU0[0m
+[0;32mI (814) main_task: Calling app_main()[0m
+[0;32mI (854) button: IoT Button Version: 4.2.3[0m
+[0;32mI (864) app_main: Switch created with endpoint_id 1[0m
+[0;32mI (874) wifi:wifi driver task: 3ffdbeb0, prio:23, stack:6656, core=0[0m
+[0;32mI (884) wifi:wifi firmware version: 00ad238[0m
+[0;32mI (884) wifi:wifi certification version: v7.0[0m
+[0;32mI (884) wifi:config NVS flash: enabled[0m
+[0;32mI (884) wifi:config nano formatting: disabled[0m
+[0;32mI (894) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (894) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (904) wifi:Init management short buffer num: 32[0m
+[0;32mI (904) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (904) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (914) wifi:Init static rx buffer num: 10[0m
+[0;32mI (914) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (924) wifi_init: rx ba win: 6[0m
+[0;32mI (924) wifi_init: accept mbox: 6[0m
+[0;32mI (924) wifi_init: tcpip mbox: 32[0m
+[0;32mI (934) wifi_init: udp mbox: 6[0m
+[0;32mI (934) wifi_init: tcp mbox: 6[0m
+[0;32mI (934) wifi_init: tcp tx win: 5760[0m
+[0;32mI (934) wifi_init: tcp rx win: 5760[0m
+[0;32mI (944) wifi_init: tcp mss: 1440[0m
+[0;32mI (944) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (944) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (974) chip[DL]: NVS set: chip-counters/reboot-count = 11 (0xB)[0m
+[0;32mI (974) BTDM_INIT: BT controller compile version [e02a38e][0m
+[0;32mI (974) BTDM_INIT: Using main XTAL as clock source[0m
+[0;32mI (974) BTDM_INIT: Bluetooth MAC: 7c:87:ce:23:37:b2[0m
+[0;32mI (984) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (1064) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (1374) CHIP[DL]: BLE host-controller synced[0m
+[1;31mE (1874) chip[DL]: Long dispatch time: 897 ms, for event type 2[0m
+[0;32mI (1874) chip[DL]: Starting ESP WiFi layer[0m
+[0;32mI (1874) wifi:mode : sta (7c:87:ce:23:37:b0)[0m
+[0;32mI (1874) wifi:enable tsf[0m
+[0;33mW (1874) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (1884) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (1884) chip[DL]: I (1884) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+Posting ESPSystemEvent: Wifi Event with eventId : 43I (1894) chip[DL]: 
+[0;32mI (1904) wifi:Done driving station state, nothing else to do...[0m
+new:<2,1>, old:<1,0>, ap:<255,255>, sta:<2,1>, prof:1, snd_ch_cfg:0x0
+[0;32mI (1904) chip[SVR]: Initializing session resumption storage...[0m
+[0;32mI (1914) wifi:I (1914) chip[SVR]: state: init -> auth (0xb0)Initializing subscription resumption storage...[0m
+
+[0;32mI (1934) chip[SVR]: Server initializing...[0m
+[0;32mI (1934) chip[TS]: Last Known Good Time: 2023-10-14T01:16:48[0m
+[0;32mI (1934) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (1934) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 2[0m
+[0;32mI (1944) chip[FP]: Fabric index 0x1 was retrieved from storage. Compressed FabricId 0x799A1E91DCD7C33A, FabricId 0x0000000000000001, NodeId 0x0000000000007283, VendorId 0xFFF1I (1944) wifi:[0m
+state: assoc -> run (0x10)
+[0;32mI (1964) chip[DMG]: AccessControl: initializing[0m
+[0;32mI (1974) chip[DMG]: Examples::AccessControlDelegate::Init[0m
+[0;32mI (1944) chip[DL]: I (1974) chip[DMG]: Posting ESPSystemEvent: Wifi Event with eventId : 43AccessControl: setting[0m
+
+[0;32mI (1984) chip[DMG]: DefaultAclStorage: initializing[0m
+[0;32mI (1994) chip[DMG]: DefaultAclStorage: 1 entries loaded[0m
+[0;32mI (1994) chip[SVR]: WARNING: mTestEventTriggerDelegate is null[0m
+[0;32mI (2004) wifi:connected with SMART_LOCKER_TESTE, aid = 1, channel 2, 40U, bssid = [CAMPO_SENSIVEL_REDACTADO]
+[0;32mI (2004) wifi:security: WPA2-PSK, phy: bgn, rssi: -44, cipher(pairwise:0x3, group:0x3), pmf:0[0m
+[0;32mI (2024) wifi:pm start, type: 1[0m
+
+[0;32mI (2024) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (2034) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (2034) chip[DMG]: AccessControlCluster: initializing[0m
+[0;32mI (2034) chip[SVR]: Fabric already commissioned. Disabling BLE advertisement[0m
+[0;32mI (2034) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 4[0m
+[0;32mI (2044) chip[IN]: CASE Server enabling CASE session setups[0m
+[0;32mI (2054) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 9[0m
+[0;32mI (2054) chip[SVR]: Joining Multicast groups[0m
+[0;32mI (2074) chip[SVR]: Server Listening...[0m
+[0;32mI (2074) chip[DL]: WIFI_EVENT_STA_START[0m
+p[DL]: WiFi station state change: Connecting -> Connecting_Succeeded
+[5n[0;32mI (2084) chip[DL]: WiFi station state change: Connecting_Succeeded -> Connected[0m
+[0;32mI (2104) chip[DL]: WiFi station interface connected[0m
+[0;32mI (2104) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (2104) chip[DL]: Updating advertising data[0m
+[0;32mI (2124) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (2134) chip[DL]: BLE deinit successful and memory reclaimed[0m
+> I (3064) main_task: Returned from app_main()
+[0nI (3244) esp_netif_handlers: sta ip: 192.168.0.102, mask: 255.255.255.0, gw: 192.168.0.1
+[0;32mI (3244) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 0[0m
+[0;32mI (3244) chip[DL]: IP_EVENT_STA_GOT_IP[0m
+[0;32mI (3254) chip[DL]: IPv4 address changed on WiFi station interface: 192.168.0.102/255.255.255.0 gateway 192.168.0.1[0m
+[0;32mI (3254) chip[DL]: IPv4 Internet connectivity ESTABLISHED[0m
+[0;32mI (3274) app_main: Interface IP Address Changed[0m
+[0;32mI (3274) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (3274) chip[DIS]: Updating services using commissioning mode 0[0m
+[0;32mI (3274) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000007283[0m
+[0;32mI (3294) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000007283.[0m
+[0;32mI (3304) chip[DIS]: mDNS service published: _matter._tcp[0m
+[0;32mI (3864) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3[0m
+[0;32mI (3864) chip[DL]: IP_EVENT_GOT_IP6[0m
+[0;32mI (3864) chip[DL]: IPv6 addr available. Ready on WIFI_STA_DEF interface: fe80:0000:0000:0000:7e87:ceff:fe23:37b0[0m
+[0;32mI (3884) app_main: Interface IP Address Changed[0m
+[0;32mI (3884) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (3894) chip[DIS]: Updating services using commissioning mode 0[0m
+[0;32mI (3894) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000007283[0m
+[0;32mI (3904) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000007283.[0m
+[0;32mI (3914) chip[DIS]: mDNS service published: _matter._tcp[0m
+[0;32mI (3924) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (3924) chip[DIS]: Updating services using commissioning mode 0[0m
+[0;32mI (3934) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000007283[0m
+[0;32mI (3934) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000007283.[0m
+[0;32mI (3954) chip[DIS]: mDNS service published: _matter._tcp[0m
+[0;32mI (3954) chip[SVR]: Server initialization complete[0m
+[0;32mI (3964) chip[SWU]: Stopping the watchdog timer[0m
+[0;32mI (3964) chip[SWU]: Starting the periodic query timer, timeout: 86400 seconds[0m
+[0;32mI (3984) chip[IM]: No subscriptions to resume[0m
+[0;32mI (3984) chip[SVR]: Cannot load binding table: a0[0m
+[0;32mI (22574) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (36594) wifi:<ba-add>idx:0 (ifx:0, c4:e9:84:54:12:4e), tid:0, [0m
+sn:I (36794) chip[EM]: >>> [E:49245r S:0 M:31662331] (U) Msg RX from 0:38E981620ABB6A9D [0000] to 0000000000000000 --- Type 0000:30 (SecureChannel:CASE_Sigma1) (B:203)
+[0;32mI (36814) chip[IN]: CASE Server received Sigma1 message . Starting handshake. EC 0x3ffc8ab0[0m
+[0;32mI (36814) chip[EM]: <<< [E:49245r S:0 M:58107225 (Ack:31662331)] (U) Msg TX from 0000000000000000 to 0:38E981620ABB6A9D [0000] [UDP:[fe80::587a:e7c8:fb41:923%st1]:52477] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (36834) chip[SC]: Received Sigma1 msg[0m
+[0;32mI (36844) chip[SC]: CASE matched destination ID: fabricIndex 1, NodeID 0x0000000000007283[0m
+[0;32mI (37754) chip[EM]: <<< [E:49245r S:0 M:58107226 (Ack:31662331)] (U) Msg TX from 0000000000000000 to 0:38E981620ABB6A9D [0000] [UDP:[fe80::587a:e7c8:fb41:923%st1]:52477] --- Type 0000:31 (SecureChannel:CASE_Sigma2) (B:752)[0m
+[0;32mI (37774) chip[EM]: ??1 [E:49245r S:0 M:58107226] (U) Msg Retransmission to 0:0000000000000000 scheduled for 407ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (37784) chip[SC]: Sent Sigma2 msg[0m
+[1;31mE (37784) chip[DL]: Long dispatch time: 989 ms, for event type 3[0m
+[0;32mI (37794) chip[EM]: >>> [E:49245r S:0 M:31662332 (Ack:58107226)] (U) Msg RX from 0:38E981620ABB6A9D [0000] to 0000000000000000 --- Type 0000:32 (SecureChannel:CASE_Sigma3) (B:598)[0m
+[0;32mI (37804) chip[EM]: <<< [E:49245r S:0 M:58107227 (Ack:31662332)] (U) Msg TX from 0000000000000000 to 0:38E981620ABB6A9D [0000] [UDP:[fe80::587a:e7c8:fb41:923%st1]:52477] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (37824) chip[SC]: Received Sigma3 msg[0m
+[1;31mE (37834) chip[SC]: The device does not support GetClock_RealTimeMS() API: 6c.  Falling back to Last Known Good UTC Time[0m
+[1;31mE (39694) chip[DL]: Long dispatch time: 1856 ms, for event type 2[0m
+[0;32mI (39724) chip[EM]: <<< [E:49245r S:0 M:58107228 (Ack:31662332)] (U) Msg TX from 0000000000000000 to 0:38E981620ABB6A9D [0000] [UDP:[fe80::587a:e7c8:fb41:923%st1]:52477] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)[0m
+[0;32mI (39744) chip[EM]: ??1 [E:49245r S:0 M:58107228] (U) Msg Retransmission to 0:0000000000000000 scheduled for 412ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (39764) chip[SC]: SecureSession[0x3ffc6e88, LSID:3990]: State change 'kEstablishing' --> 'kActive'[0m
+[0;32mI (39764) chip[IN]: CASE Session established to peer: <000000000001B669, 1>[0m
+[0;32mI (39784) chip[EM]: >>> [E:49246r S:3990 M:158362660] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000007283 --- Type 0001:02 (IM:ReadRequest) (B:51)[0m
+[0;32mI (39784) chip[EM]: >>> [E:49245r S:0 M:31662333 (Ack:58107228)] (U) Msg RX from 0:38E981620ABB6A9D [0000] to 0000000000000000 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)[0m
+[0;32mI (39814) chip[EM]: <<< [E:49246r S:3990 M:173668015 (Ack:158362660)] (S) Msg TX from 0000000000007283 to 1:000000000001B669 [C33A] [UDP:[fe80::587a:e7c8:fb41:923%st1]:52477] --- Type 0001:05 (IM:ReportData) (B:72)[0m
+[0;32mI (39824) chip[EM]: ??1 [E:49246r S:3990 M:173668015] (S) Msg Retransmission to 1:000000000001B669 scheduled for 392ms from now [State:Active II:500 AI:300 AT:4000][0m
+[0;32mI (39854) chip[EM]: >>> [E:49246r S:3990 M:158362661 (Ack:173668015)] (S) Msg RX from 1:000000000001B669 [C33A] to 0000000000007283 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)[0m
+[0;32mI (82504) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (202884) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (450384) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+RBʚ��ʢJ�=UQ}!==-� Ignore invalid ICMP packet
+d J�3E�A
+C201�S�) c�������t�+��5�Q�������Z�fi ���с^�� ���ё�q	���A
+B�688��) c�����P[��n)�PSY��mEv���z�fi ���сV�� ���ёd J��
+
+I�)ҡ�6�J��fiJK�	2L�B ���B@B ����5���2Ljt��2L�B pr���B -��KC����A
+B�ҡ�74) ������P[��n)�PSY��mEv���Z�fi ���сV������ёd *�3��RB��!�S�) {ZVK�e-E2LrL��)�BAB ����5L��2Lj�L�2Hr���/��B d J�3E�RB�����ʢJ�=UQ}!==-� Ignore invalid ICMP packet
+RB�����ʢJ�=UQ}!==-� Ignore invalid ICMP packet
+[0;32mI (4225274) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (4242864) ROUTE_HOOK: Ignore invalid ICMP packet[0m
+[0;32mI (4276724) ROUTE_HOOK: Ignore invalid ICMP packet[0m

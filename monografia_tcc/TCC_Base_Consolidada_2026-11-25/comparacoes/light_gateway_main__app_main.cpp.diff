@@ -1,0 +1,15 @@
+--- /home/luan.barros/esp/esp-matter/examples/light_switch/main/app_main.cpp
++++ /home/luan.barros/esp/esp-matter/examples/rf_matter_switch/main/app_main.cpp
+@@ -1,3 +1,4 @@
++#include "rf_adapter.h"
+ /*
+    This example code is in the Public Domain (or CC0 licensed, at your option.)
+ 
+@@ -199,6 +200,7 @@
+     /* Matter start */
+     err = esp_matter::start(app_event_cb);
+     ABORT_APP_ON_FAILURE(err == ESP_OK, ESP_LOGE(TAG, "Failed to start Matter, err:%d", err));
++    ESP_ERROR_CHECK(rf_adapter_start());
+ 
+ #if CONFIG_ENABLE_CHIP_SHELL
+     esp_matter::console::diagnostics_register_commands();

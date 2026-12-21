@@ -1,0 +1,181 @@
+source,filename,line,boot_segment,kind,excerpt
+L1,logs-comissionamento-matter(1).txt,891,0,matter_resultado,Received Command Response Status for Endpoint=0 Cluster=0x0000_003E Command=0x0000_000B Status=0x0
+L1,logs-comissionamento-matter(1).txt,1074,0,commissioning_concluido,Commissioning complete for node ID 0x0000000000007283: success
+L1,logs-comissionamento-matter(1).txt,1445,0,servidor_commissioning_concluido,Commissioning completed successfully
+L2,logs-comissionamento-esp2-led.txt,123,0,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L2,logs-comissionamento-esp2-led.txt,274,0,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L2,logs-comissionamento-esp2-led.txt,314,1,compilacao_boot,boot: compile time Nov 17 2026 17:16:25
+L2,logs-comissionamento-esp2-led.txt,342,1,compilacao_app,app_init: Compile time:     Nov 17 2026 17:15:35
+L2,logs-comissionamento-esp2-led.txt,343,1,elf_hash_parcial,ELF file SHA256:  cded949ea...
+L2,logs-comissionamento-esp2-led.txt,450,1,erro_console,Error: -1
+L2,logs-comissionamento-esp2-led.txt,664,1,servidor_commissioning_concluido,Commissioning completed successfully
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,24,1,compilacao_boot,boot: compile time Nov 12 2026 14:53:25
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,57,1,compilacao_app,app_init: Compile time:     Nov 12 2026 14:52:38
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,58,1,elf_hash_parcial,ELF file SHA256:  a4304e382...
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,286,1,erro_console,Error: -1
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,287,1,console_bound,matter esp bound invoke 0x1 0x6 0x1
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,294,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,295,1,callback_sucesso,Send command success
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,297,1,console_bound,matter esp bound invoke 0x1 0x6 0x0
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,304,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,305,1,callback_sucesso,Send command success
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,307,1,console_bound,matter esp bound invoke 0x1 0x6 0x1
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,314,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,315,1,callback_sucesso,Send command success
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,317,1,console_bound,matter esp bound invoke 0x1 0x6 0x0
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,324,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,325,1,callback_sucesso,Send command success
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,363,1,compilacao_app,app_init: Compile time:     Nov 12 2026 14:52:38
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,364,1,elf_hash_parcial,ELF file SHA256:  a4304e382...
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,506,1,console_bound,matter esp bound invoke 0x1 0x6 0x1
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,508,1,erro_console,Error: -1
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,509,1,console_bound,matter esp bound invoke 0x1 0x6 0x1
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,516,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,517,1,callback_sucesso,Send command success
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,519,1,console_bound,matter esp bound invoke 0x1 0x6 0x0
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,526,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,527,1,callback_sucesso,Send command success
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,529,1,console_bound,matter esp bound invoke 0x1 0x6 0x1
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,536,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,537,1,callback_sucesso,Send command success
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,1337,1,acl_subject_gateway,[1]: 29315
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,1665,1,binding_lido,Binding: 1 entries
+L3,logs-comissionamento2-esp-led-onoff-completo-total.txt,1667,1,binding_node,Node: 20836
+L4,logs-controle-esp-matter-funcional.txt,20,1,compilacao_boot,boot: compile time Nov 17 2026 22:33:32
+L4,logs-controle-esp-matter-funcional.txt,55,1,compilacao_app,app_init: Compile time:     Nov 17 2026 22:32:43
+L4,logs-controle-esp-matter-funcional.txt,56,1,elf_hash_parcial,ELF file SHA256:  2ea24693d...
+L4,logs-controle-esp-matter-funcional.txt,145,1,identidade_radio,PARTNUM=00 VERSION=14
+L4,logs-controle-esp-matter-funcional.txt,149,1,estado_radio,MARCSTATE=13
+L4,logs-controle-esp-matter-funcional.txt,205,1,erro_console,Error: -1
+L4,logs-controle-esp-matter-funcional.txt,206,1,console_rf,matter esp rf status
+L4,logs-controle-esp-matter-funcional.txt,209,1,rf_status,"STATUS,a=14363809,b=14363810,frames=0,dispatches=0,lost_edges=0"
+L4,logs-controle-esp-matter-funcional.txt,211,1,console_rf,matter esp rf action on
+L4,logs-controle-esp-matter-funcional.txt,217,1,rf_dispatch_integro,"DISPATCH,t_us=74833499,action=on,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,219,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,220,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,222,1,console_rf,matter esp rf action off
+L4,logs-controle-esp-matter-funcional.txt,228,1,rf_dispatch_integro,"DISPATCH,t_us=84863593,action=off,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,230,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,231,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,233,1,console_rf,matter esp rf action on
+L4,logs-controle-esp-matter-funcional.txt,239,1,rf_dispatch_integro,"DISPATCH,t_us=212123487,action=on,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,241,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,242,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,244,1,console_rf,matter esp rf action off
+L4,logs-controle-esp-matter-funcional.txt,250,1,rf_dispatch_integro,"DISPATCH,t_us=218583519,action=off,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,252,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,253,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,260,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,261,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,268,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,269,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,276,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,277,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,284,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,285,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,292,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,293,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,295,1,rf_press_integro,"PRESS,t_us=320728891,code=14363810"
+L4,logs-controle-esp-matter-funcional.txt,299,1,rf_dispatch_integro,"DISPATCH,t_us=320771590,action=off,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,301,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,302,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,309,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,310,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,312,1,rf_press_integro,"PRESS,t_us=325430183,code=14363809"
+L4,logs-controle-esp-matter-funcional.txt,316,1,rf_dispatch_integro,"DISPATCH,t_us=325474203,action=on,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,318,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,319,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,321,1,rf_press_integro,"PRESS,t_us=327509529,code=14363809"
+L4,logs-controle-esp-matter-funcional.txt,325,1,rf_dispatch_integro,"DISPATCH,t_us=327552283,action=on,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,327,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,328,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,330,1,rf_press_integro,"PRESS,t_us=329009632,code=14363810"
+L4,logs-controle-esp-matter-funcional.txt,334,1,rf_dispatch_integro,"DISPATCH,t_us=329053564,action=off,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,340,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,341,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,343,1,console_rf,matter esp rf action on
+L4,logs-controle-esp-matter-funcional.txt,349,1,rf_dispatch_integro,"DISPATCH,t_us=383313733,action=on,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,351,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,352,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,354,1,console_rf,matter esp rf action off
+L4,logs-controle-esp-matter-funcional.txt,360,1,rf_dispatch_integro,"DISPATCH,t_us=388295405,action=off,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,362,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,363,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,370,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,371,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,378,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,379,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,386,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,387,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,389,1,rf_press_integro,"PRESS,t_us=403455664,code=14363810"
+L4,logs-controle-esp-matter-funcional.txt,393,1,rf_dispatch_integro,"DISPATCH,t_us=403497794,action=off,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,395,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,396,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,403,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,404,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,406,1,rf_press_integro,"PRESS,t_us=482250677,code=14363810"
+L4,logs-controle-esp-matter-funcional.txt,410,1,rf_dispatch_integro,"DISPATCH,t_us=482292705,action=off,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,412,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,413,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,420,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,421,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,428,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,429,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,436,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,437,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,449,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,450,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,453,1,rf_press_integro,"PRESS,t_us=569044887,code=14363809"
+L4,logs-controle-esp-matter-funcional.txt,457,1,rf_dispatch_integro,"DISPATCH,t_us=569089206,action=on,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,459,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,460,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,470,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,471,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,473,1,rf_press_integro,"PRESS,t_us=574651471,code=14363809"
+L4,logs-controle-esp-matter-funcional.txt,477,1,rf_dispatch_integro,"DISPATCH,t_us=574693499,action=on,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,479,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,480,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,482,1,rf_press_integro,"PRESS,t_us=576706042,code=14363810"
+L4,logs-controle-esp-matter-funcional.txt,486,1,rf_dispatch_integro,"DISPATCH,t_us=576747984,action=off,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,493,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,494,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,504,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,505,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,512,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,513,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,520,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,521,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,528,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,529,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,536,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,537,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,544,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,545,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,552,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,553,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,560,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,561,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,568,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,569,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,576,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,577,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,590,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,591,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,593,1,rf_press_integro,"PRESS,t_us=1642135731,code=14363810"
+L4,logs-controle-esp-matter-funcional.txt,597,1,rf_dispatch_integro,"DISPATCH,t_us=1642177863,action=off,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,599,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,600,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,617,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,618,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,620,1,rf_press_integro,"PRESS,t_us=5076165381,code=14363810"
+L4,logs-controle-esp-matter-funcional.txt,624,1,rf_dispatch_integro,"DISPATCH,t_us=5076207760,action=off,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,626,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,627,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,629,1,rf_press_integro,"PRESS,t_us=5078228531,code=14363809"
+L4,logs-controle-esp-matter-funcional.txt,633,1,rf_dispatch_integro,"DISPATCH,t_us=5078270633,action=on,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,635,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,636,1,callback_sucesso,Send command success
+L4,logs-controle-esp-matter-funcional.txt,638,1,rf_press_integro,"PRESS,t_us=5079665089,code=14363810"
+L4,logs-controle-esp-matter-funcional.txt,642,1,rf_dispatch_integro,"DISPATCH,t_us=5079707400,action=off,queue_result=ESP_OK"
+L4,logs-controle-esp-matter-funcional.txt,644,1,matter_resultado,Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+L4,logs-controle-esp-matter-funcional.txt,645,1,callback_sucesso,Send command success

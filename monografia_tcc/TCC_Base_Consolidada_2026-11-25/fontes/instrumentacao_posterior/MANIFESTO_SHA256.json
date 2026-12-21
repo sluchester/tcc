@@ -1,0 +1,23 @@
+{
+  "LEIA-ME.md": "ee4fc90e5c4b308b4e1e53927011a728505d827b720426c24e39c4ba9728e668",
+  "VALIDACAO.md": "6fdc358e855c99c6b7635b7ba344c20ae352166682f4c37fcc57bade3da31b12",
+  "configurador_usb/LEIA-ME.md": "ecfdb97eef8f0d9316801ef2f1b2a2b4b868d39ef642276a46cbfc1679fe9a31",
+  "configurador_usb/VALIDACAO.md": "4c59a2f2c0633e8aa4c269b5a7926f57bf844867a32ba48552a6e5569238a4da",
+  "configurador_usb/configurador.py": "a8c6fce93cbac8397c0c8b200537fc1adf32e5ed4872d79b1d57f309c5e0a76a",
+  "configurador_usb/metricas.py": "c6fd90edb65c8a714f712c78c450711ea9bd4b5421e66bd9d05d264adf5a2e43",
+  "configurador_usb/painel_ensaios.py": "ae3577c4410c70d18f4f362745d333434c206ecd7ecce34a4d11784d83ad347b",
+  "configurador_usb/protocolo.py": "601a13f433f32b36405f668336786d836024e3730ff74d03c9b33f041517fd1e",
+  "configurador_usb/requirements.txt": "0b81718d1cbe8a7696e45a9388c9205272b5e345cd79d0cf1ccfb7a9fd1925e9",
+  "configurador_usb/tests/test_protocolo.py": "22174ae89b5d1a25b0bb20f84059fe738ee245afd05f3b07f0c69818053dd600",
+  "configurador_usb/tests/test_transporte.py": "5297f40f97ab173e4fd7ccaed4629df9aa13fdb6adf8ce1af20802597b1a8941",
+  "configurador_usb/transporte.py": "6dc79338fbc4e744050a76814ad81bf9969000bba58c56791f6d490c482df8e2",
+  "firmware/rf_adapter.cpp": "5b6532ca7c73a628acd62a36eb4f0a9974aaddf0831a7a067538c9b034b3a1a8",
+  "firmware/rf_adapter.h": "f1e393b80aa26f6ed68b02b02096a069a76595fffd262f7b0182e4a52652d1b9",
+  "firmware/rf_metrics.cpp": "8e40a0eca7ec190d0964b9b73c3819f144d6d6a08c298b4f0f54bcca228f5af4",
+  "firmware/rf_metrics.h": "337ef11963b58eaaf23aea4d8857ece7824a7bcbd8057e112b5e8a6ce459e3f3",
+  "firmware/rf_metrics_core.hpp": "e5c97757e6d2d634d7b86fabae3b3696b16ca70d3134a4fd27f3c3dcf5434eca",
+  "tests/core_test.cpp": "b750f9405f3ebb49057cdad6bb804593f816f68623809c51579500ac68804e32",
+  "tests/test_metricas.py": "3e6598300dc4ba3759e7d48996b7e33e8004590725362e4e77524ce0ce8cdd87",
+  "tools/instalar_metricas.py": "2b594fd0047abc5a0fb1864f3362075e76b1e24f4d254871fa94be42903b12a5",
+  "tools/restaurar_metricas.py": "44ef0882781dcefa357dd12cf41d375b065780de27282d4344270702efb3411e"
+}

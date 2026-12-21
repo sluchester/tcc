@@ -1,0 +1,532 @@
+# Configurador USB — horários do computador, não latência ponta a ponta.
+2026-11-18T20:28:26.565-03:00 ets Jul 29 2019 12:21:46
+2026-11-18T20:28:26.566-03:00 
+2026-11-18T20:28:26.567-03:00 rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-11-18T20:28:26.568-03:00 configsip: 0, SPIWP:0xee
+2026-11-18T20:28:26.569-03:00 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-11-18T20:28:26.570-03:00 mode:DIO, clock div:2
+2026-11-18T20:28:26.571-03:00 load:0x3fff0040,len:6272
+2026-11-18T20:28:26.572-03:00 load:0x40078000,len:15820
+2026-11-18T20:28:26.573-03:00 load:0x40080400,len:3920
+2026-11-18T20:28:26.573-03:00 entry 0x40080644
+2026-11-18T20:28:26.574-03:00 I (27) boot: ESP-IDF v6.0.2-dirty 2nd stage bootloader
+2026-11-18T20:28:26.575-03:00 I (27) boot: compile time Nov 17 2026 22:33:32
+2026-11-18T20:28:26.576-03:00 I (28) boot: Multicore bootloader
+2026-11-18T20:28:26.577-03:00 I (29) boot: chip revision: v3.0
+2026-11-18T20:28:26.577-03:00 I (32) boot.esp32: SPI Speed      : 40MHz
+2026-11-18T20:28:26.578-03:00 I (36) boot.esp32: SPI Mode       : DIO
+2026-11-18T20:28:26.579-03:00 I (39) boot.esp32: SPI Flash Size : 4MB
+2026-11-18T20:28:26.580-03:00 I (43) boot: Enabling RNG early entropy source...
+2026-11-18T20:28:26.581-03:00 I (47) boot: Partition Table:
+2026-11-18T20:28:26.582-03:00 I (50) boot: ## Label            Usage          Type ST Offset   Length
+2026-11-18T20:28:26.584-03:00 I (56) boot:  0 esp_secure_cert  unknown          3f 06 0000d000 00002000
+2026-11-18T20:28:26.585-03:00 I (63) boot:  1 nvs              WiFi data        01 02 00010000 0000c000
+2026-11-18T20:28:26.586-03:00 I (69) boot:  2 nvs_keys         NVS keys         01 04 0001c000 00001000
+2026-11-18T20:28:26.588-03:00 I (76) boot:  3 otadata          OTA data         01 00 0001d000 00002000
+2026-11-18T20:28:26.691-03:00 I (82) boot:  4 phy_init         RF data          01 01 0001f000 00001000
+2026-11-18T20:28:26.693-03:00 I (89) boot:  5 ota_0            OTA app          00 10 00020000 001e0000
+2026-11-18T20:28:26.694-03:00 I (95) boot:  6 ota_1            OTA app          00 11 00200000 001e0000
+2026-11-18T20:28:26.696-03:00 I (102) boot:  7 fctry            WiFi data        01 02 003e0000 00006000
+2026-11-18T20:28:26.698-03:00 I (109) boot: End of partition table
+2026-11-18T20:28:26.699-03:00 I (112) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=3bf24h (245540) map
+2026-11-18T20:28:26.752-03:00 I (207) esp_image: segment 1: paddr=0005bf4c vaddr=3ffbdb60 size=040cch ( 16588) load
+2026-11-18T20:28:26.754-03:00 I (214) esp_image: segment 2: paddr=00060020 vaddr=400d0020 size=121cf4h (1187060) map
+2026-11-18T20:28:27.163-03:00 I (637) esp_image: segment 3: paddr=00181d1c vaddr=3ffc1c2c size=02168h (  8552) load
+2026-11-18T20:28:27.165-03:00 I (640) esp_image: segment 4: paddr=00183e8c vaddr=40080000 size=1e3b0h (123824) load
+2026-11-18T20:28:27.166-03:00 I (692) esp_image: segment 5: paddr=001a2244 vaddr=50000000 size=00028h (    40) load
+2026-11-18T20:28:27.270-03:00 I (707) boot: Loaded app from partition at offset 0x20000
+2026-11-18T20:28:27.273-03:00 I (707) boot: Disabling RNG early entropy source...
+2026-11-18T20:28:27.274-03:00 I (718) cpu_start: Multicore app
+2026-11-18T20:28:27.276-03:00 I (726) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+2026-11-18T20:28:27.278-03:00 I (726) cpu_start: Pro cpu start user code
+2026-11-18T20:28:27.280-03:00 I (726) cpu_start: cpu freq: 160000000 Hz
+2026-11-18T20:28:27.282-03:00 I (728) app_init: Application information:
+2026-11-18T20:28:27.283-03:00 I (732) app_init: Project name:     light_switch
+2026-11-18T20:28:27.285-03:00 I (736) app_init: App version:      1.0
+2026-11-18T20:28:27.287-03:00 I (740) app_init: Compile time:     Nov 17 2026 22:32:43
+2026-11-18T20:28:27.288-03:00 I (745) app_init: ELF file SHA256:  2ea24693d...
+2026-11-18T20:28:27.290-03:00 I (749) app_init: ESP-IDF:          v6.0.2-dirty
+2026-11-18T20:28:27.291-03:00 I (753) efuse_init: Min chip rev:     v0.0
+2026-11-18T20:28:27.293-03:00 I (757) efuse_init: Max chip rev:     v3.99 
+2026-11-18T20:28:27.294-03:00 I (761) efuse_init: Chip rev:         v3.0
+2026-11-18T20:28:27.296-03:00 I (765) heap_init: Initializing. RAM available for dynamic allocation:
+2026-11-18T20:28:27.297-03:00 I (771) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM
+2026-11-18T20:28:27.350-03:00 I (776) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM
+2026-11-18T20:28:27.351-03:00 I (782) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM
+2026-11-18T20:28:27.353-03:00 I (787) heap_init: At 3FFD58B8 len 0000A748 (41 KiB): DRAM
+2026-11-18T20:28:27.355-03:00 I (792) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+2026-11-18T20:28:27.356-03:00 I (797) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+2026-11-18T20:28:27.358-03:00 I (803) heap_init: At 4009E3B0 len 00001C50 (7 KiB): IRAM
+2026-11-18T20:28:27.359-03:00 I (809) spi_flash: detected chip: generic
+2026-11-18T20:28:27.360-03:00 I (812) spi_flash: flash io: dio
+2026-11-18T20:28:27.362-03:00 I (820) coexist: coex firmware version: 6f3d08c
+2026-11-18T20:28:27.363-03:00 I (821) main_task: Started on CPU0
+2026-11-18T20:28:27.365-03:00 I (821) main_task: Calling app_main()
+2026-11-18T20:28:27.366-03:00 I (871) button: IoT Button Version: 4.2.3
+2026-11-18T20:28:27.367-03:00 I (881) app_main: Switch created with endpoint_id 1
+2026-11-18T20:28:27.369-03:00 I (891) wifi:wifi driver task: 3ffdc188, prio:23, stack:6656, core=0
+2026-11-18T20:28:27.472-03:00 I (901) wifi:wifi firmware version: 00ad238
+2026-11-18T20:28:27.474-03:00 I (901) wifi:wifi certification version: v7.0
+2026-11-18T20:28:27.475-03:00 I (901) wifi:config NVS flash: enabled
+2026-11-18T20:28:27.477-03:00 I (901) wifi:config nano formatting: disabled
+2026-11-18T20:28:27.478-03:00 I (911) wifi:Init data frame dynamic rx buffer num: 32
+2026-11-18T20:28:27.480-03:00 I (911) wifi:Init static rx mgmt buffer num: 5
+2026-11-18T20:28:27.481-03:00 I (921) wifi:Init management short buffer num: 32
+2026-11-18T20:28:27.483-03:00 I (921) wifi:Init dynamic tx buffer num: 32
+2026-11-18T20:28:27.484-03:00 I (931) wifi:Init static rx buffer size: 1600
+2026-11-18T20:28:27.486-03:00 I (931) wifi:Init static rx buffer num: 10
+2026-11-18T20:28:27.487-03:00 I (931) wifi:Init dynamic rx buffer num: 32
+2026-11-18T20:28:27.488-03:00 I (941) wifi_init: rx ba win: 6
+2026-11-18T20:28:27.489-03:00 I (941) wifi_init: accept mbox: 6
+2026-11-18T20:28:27.491-03:00 I (941) wifi_init: tcpip mbox: 32
+2026-11-18T20:28:27.492-03:00 I (951) wifi_init: udp mbox: 6
+2026-11-18T20:28:27.493-03:00 I (951) wifi_init: tcp mbox: 6
+2026-11-18T20:28:27.495-03:00 I (951) wifi_init: tcp tx win: 5760
+2026-11-18T20:28:27.496-03:00 I (951) wifi_init: tcp rx win: 5760
+2026-11-18T20:28:27.497-03:00 I (961) wifi_init: tcp mss: 1440
+2026-11-18T20:28:27.498-03:00 I (961) wifi_init: WiFi IRAM OP enabled
+2026-11-18T20:28:27.500-03:00 I (961) wifi_init: WiFi RX IRAM OP enabled
+2026-11-18T20:28:27.552-03:00 I (991) chip[DL]: NVS set: chip-counters/reboot-count = 19 (0x13)
+2026-11-18T20:28:27.554-03:00 I (991) BTDM_INIT: BT controller compile version [e02a38e]
+2026-11-18T20:28:27.556-03:00 I (991) BTDM_INIT: Using main XTAL as clock source
+2026-11-18T20:28:27.557-03:00 I (991) BTDM_INIT: Bluetooth MAC: 7c:87:ce:23:37:b2
+2026-11-18T20:28:27.558-03:00 I (1001) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+2026-11-18T20:28:27.560-03:00 I (1081) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)
+2026-11-18T20:28:27.867-03:00 I (1391) CHIP[DL]: BLE host-controller synced
+2026-11-18T20:28:28.378-03:00 E (1891) chip[DL]: Long dispatch time: 896 ms, for event type 2
+2026-11-18T20:28:28.380-03:00 I (1891) chip[DL]: Starting ESP WiFi layer
+2026-11-18T20:28:28.483-03:00 I (1891) wifi:mode : sta (7c:87:ce:23:37:b0)
+2026-11-18T20:28:28.485-03:00 I (1891) wifi:enable tsf
+2026-11-18T20:28:28.487-03:00 W (1891) wifi:Haven't to connect to a suitable AP now!
+2026-11-18T20:28:28.489-03:00 I (1901) chip[DL]: Attempting to connect WiFi station interface
+2026-11-18T20:28:28.490-03:00 I (1901) chip[DL]: I (1901) chip[DL]: WiFi station state change: NotConnected -> Connecting
+2026-11-18T20:28:28.492-03:00 Posting ESPSystemEvent: Wifi Event with eventId : 43I (1911) chip[DL]: Done driving station state, nothing else to do...
+2026-11-18T20:28:28.493-03:00 I (1921) wifi:new:<2,1>, old:<1,0>, ap:<255,255>, sta:<2,1>, prof:1, snd_ch_cfg:0x0I (1921) chip[SVR]: 
+2026-11-18T20:28:28.495-03:00 Initializing session resumption storage...
+2026-11-18T20:28:28.497-03:00 I (1931) wifi:I (1931) chip[SVR]: state: init -> auth (0xb0)Initializing subscription resumption storage...
+2026-11-18T20:28:28.498-03:00 
+2026-11-18T20:28:28.500-03:00 
+2026-11-18T20:28:28.501-03:00 I (1951) chip[SVR]: Server initializing...
+2026-11-18T20:28:28.503-03:00 I (1951) chip[TS]: Last Known Good Time: 2023-10-14T01:16:48
+2026-11-18T20:28:28.504-03:00 I (1951) wifi:state: auth -> assoc (0x0)
+2026-11-18T20:28:28.505-03:00 I (1951) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 2
+2026-11-18T20:28:28.507-03:00 I (1961) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 43
+2026-11-18T20:28:28.559-03:00 I (1961) chip[FP]: I (1961) wifi:Fabric index 0x1 was retrieved from storage. Compressed FabricId 0x799A1E91DCD7C33A, FabricId 0x0000000000000001, NodeId 0x0000000000007283, VendorId 0xFFF1state: assoc -> run (0x10)
+2026-11-18T20:28:28.561-03:00 
+2026-11-18T20:28:28.563-03:00 I (1991) chip[DMG]: AccessControl: initializing
+2026-11-18T20:28:28.565-03:00 I (1991) chip[DMG]: Examples::AccessControlDelegate::Init
+2026-11-18T20:28:28.566-03:00 I (2001) chip[DMG]: AccessControl: setting
+2026-11-18T20:28:28.568-03:00 I (2001) chip[DMG]: DefaultAclStorage: initializing
+2026-11-18T20:28:28.570-03:00 I (2011) chip[DMG]: DefaultAclStorage: 1 entries loaded
+2026-11-18T20:28:28.571-03:00 I (2011) chip[SVR]: WARNING: mTestEventTriggerDelegate is null
+2026-11-18T20:28:28.573-03:00 I (2021) wifi:connected with SMART_LOCKER_TESTE, aid = 1, channel 2, 40U, bssid = [CAMPO_SENSIVEL_REDACTADO]
+2026-11-18T20:28:28.575-03:00 I (2021) wifi:security: WPA2-PSK, phy: bgn, rssi: -49, cipher(pairwise:0x3, group:0x3), pmf:0
+2026-11-18T20:28:28.576-03:00 I (2041) wifi:pm start, type: 1
+2026-11-18T20:28:28.577-03:00 
+2026-11-18T20:28:28.579-03:00 I (2041) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+2026-11-18T20:28:28.580-03:00 I (2051) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 4
+2026-11-18T20:28:28.582-03:00 I (2051) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 9
+2026-11-18T20:28:28.584-03:00 I (2051) chip[DMG]: AccessControlCluster: initializing
+2026-11-18T20:28:28.585-03:00 I (2061) chip[SVR]: Fabric already commissioned. Disabling BLE advertisement
+2026-11-18T20:28:28.587-03:00 I (2071) chip[IN]: CASE Server enabling CASE session setups
+2026-11-18T20:28:28.588-03:00 I (2071) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+2026-11-18T20:28:28.590-03:00 I (2071) chip[SVR]: Joining Multicast groups
+2026-11-18T20:28:28.592-03:00 I (2091) chip[SVR]: Server Listening...
+2026-11-18T20:28:28.593-03:00 [COMPUTADOR → ESP32] matter esp rf status
+2026-11-18T20:28:28.696-03:00 I (2091) chip[DL]: WIFI_EVENT_STA_START
+2026-11-18T20:28:28.698-03:00 I (2091) rf_adapter: PARTNUM=00 VERSION=14
+2026-11-18T20:28:28.700-03:00 I (2091) chip[DL]: Done driving station state, nothing else to do...
+2026-11-18T20:28:28.702-03:00 I (2101) chip[DL]: WIFI_EVENT_STA_CONNECTED
+2026-11-18T20:28:28.703-03:00 I (2101) chip[DL]: WiFi station state change: Connecting -> Connecting_Succeeded
+2026-11-18T20:28:28.705-03:00 I (2111) chip[DL]: WiFi station state change: Connecting_Succeeded -> Connected
+2026-11-18T20:28:28.706-03:00 I (2121) rf_adapter: MARCSTATE=13
+2026-11-18T20:28:28.708-03:00 I (2121) chip[DL]: WiFi station interface connected
+2026-11-18T20:28:28.709-03:00 mBLE: GAP procedure initiated: stop advertising.
+2026-11-18T20:28:28.711-03:00 
+2026-11-18T20:28:28.712-03:00 I (2151) chip[DL]: BLE deinit successful and memory reclaimed
+2026-11-18T20:28:29.683-03:00 I (3111) esp_netif_handlers: sta ip: 192.168.0.101, mask: 255.255.255.0, gw: 192.168.0.1
+2026-11-18T20:28:29.684-03:00 I (3111) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 0
+2026-11-18T20:28:29.686-03:00 I (3111) chip[DL]: IP_EVENT_STA_GOT_IP
+2026-11-18T20:28:29.688-03:00 > I (3121) chip[DL]: I (3111) main_task: Returned from app_main()
+2026-11-18T20:28:29.689-03:00 IPv4 address changed on WiFi station interface: 192.168.0.101/255.255.255.0 gateway 192.168.0.1
+2026-11-18T20:28:29.691-03:00 I (3131) chip[DL]: IPv4 Internet connectivity ESTABLISHED
+2026-11-18T20:28:29.692-03:00 I (3131) app_main: Interface IP Address Changed
+2026-11-18T20:28:29.694-03:00 I (3151) chip[DIS]: CHIP minimal mDNS started advertising.
+2026-11-18T20:28:29.695-03:00 I (3151) chip[DIS]: Updating services using commissioning mode 0
+2026-11-18T20:28:29.697-03:00 I (3151) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000007283
+2026-11-18T20:28:29.698-03:00 I (3171) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000007283.
+2026-11-18T20:28:29.700-03:00 I (3171) chip[DIS]: mDNS service published: _matter._tcp
+2026-11-18T20:28:30.364-03:00 I (3881) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3
+2026-11-18T20:28:30.366-03:00 I (3881) chip[DL]: IP_EVENT_GOT_IP6
+2026-11-18T20:28:30.368-03:00 I (3881) chip[DL]: IPv6 addr available. Ready on WIFI_STA_DEF interface: fe80:0000:0000:0000:7e87:ceff:fe23:37b0
+2026-11-18T20:28:30.472-03:00 I (3901) app_main: Interface IP Address Changed
+2026-11-18T20:28:30.474-03:00 I (3901) chip[DIS]: CHIP minimal mDNS started advertising.
+2026-11-18T20:28:30.475-03:00 I (3911) chip[DIS]: Updating services using commissioning mode 0
+2026-11-18T20:28:30.477-03:00 I (3921) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000007283
+2026-11-18T20:28:30.479-03:00 I (3921) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000007283.
+2026-11-18T20:28:30.480-03:00 I (3941) chip[DIS]: mDNS service published: _matter._tcp
+2026-11-18T20:28:30.482-03:00 I (3941) chip[DIS]: CHIP minimal mDNS started advertising.
+2026-11-18T20:28:30.484-03:00 I (3951) chip[DIS]: Updating services using commissioning mode 0
+2026-11-18T20:28:30.485-03:00 I (3951) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000007283
+2026-11-18T20:28:30.487-03:00 I (3961) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000007283.
+2026-11-18T20:28:30.489-03:00 I (3971) chip[DIS]: mDNS service published: _matter._tcp
+2026-11-18T20:28:30.490-03:00 I (3981) chip[SVR]: Server initialization complete
+2026-11-18T20:28:30.492-03:00 I (3981) chip[SWU]: Stopping the watchdog timer
+2026-11-18T20:28:30.494-03:00 I (3981) chip[SWU]: Starting the periodic query timer, timeout: 86400 seconds
+2026-11-18T20:28:30.495-03:00 I (4001) chip[IM]: No subscriptions to resume
+2026-11-18T20:28:30.598-03:00 I (4011) chip[DIS]: Lookup started for 799A1E91DCD7C33A-0000000000005164
+2026-11-18T20:28:30.702-03:00 I (4121) wifi:<ba-add>idx:0 (ifx:0, c4:e9:84:54:12:4e), tid:0, ssn:0, winSize:64
+2026-11-18T20:28:30.704-03:00 I (4131) chip[DIS]: UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540: new best score: 7 (for 799A1E91DCD7C33A-0000000000005164)
+2026-11-18T20:28:30.706-03:00 I (4131) chip[DIS]: UDP:192.168.0.102%st1:5540: score has not improved: 2 (for 799A1E91DCD7C33A-0000000000005164)
+2026-11-18T20:28:30.708-03:00 I (4151) chip[DIS]: Checking node lookup status for 799A1E91DCD7C33A-0000000000005164 after 143 ms
+2026-11-18T20:28:30.710-03:00 I (4161) chip[DIS]: Keeping DNSSD lookup active
+2026-11-18T20:28:30.712-03:00 I (4161) chip[DIS]: UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540: score has not improved: 7 (for 799A1E91DCD7C33A-0000000000005164)
+2026-11-18T20:28:30.714-03:00 I (4171) chip[DIS]: UDP:192.168.0.102%st1:5540: score has not improved: 2 (for 799A1E91DCD7C33A-0000000000005164)
+2026-11-18T20:28:30.715-03:00 I (4181) chip[DIS]: Checking node lookup status for 799A1E91DCD7C33A-0000000000005164 after 174 ms
+2026-11-18T20:28:30.717-03:00 I (4191) chip[DIS]: Keeping DNSSD lookup active
+2026-11-18T20:28:30.770-03:00 I (4201) chip[DIS]: Checking node lookup status for 799A1E91DCD7C33A-0000000000005164 after 200 ms
+2026-11-18T20:28:30.772-03:00 I (4211) chip[SC]: Initiating session on local FabricIndex 1 from 0x0000000000007283 -> 0x0000000000005164
+2026-11-18T20:28:30.977-03:00 I (4481) chip[EM]: <<< [E:58574i S:0 M:210468976] (U) Msg TX from 7A0025A56DB1C459 to 0:0000000000000000 [0000] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:30 (SecureChannel:CASE_Sigma1) (B:234)
+2026-11-18T20:28:31.081-03:00 I (4501) chip[EM]: ??1 [E:58574i S:0 M:210468976] (U) Msg Retransmission to 0:0000000000000000 scheduled for 371ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:28:31.084-03:00 I (4521) chip[SC]: Sent Sigma1 msg to <0000000000005164, 1> [II:500ms AI:300ms AT:4000ms]
+2026-11-18T20:28:31.086-03:00 I (4571) chip[EM]: >>> [E:58574i S:0 M:870788 (Ack:210468976)] (U) Msg RX from 0:0000000000000000 [0000] to 7A0025A56DB1C459 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)
+2026-11-18T20:28:31.190-03:00 I (4611) chip[EM]: >>> [E:58574i S:0 M:870789 (Ack:210468976)] (U) Msg RX from 0:0000000000000000 [0000] to 7A0025A56DB1C459 --- Type 0000:33 (SecureChannel:CASE_Sigma2Resume) (B:100)
+2026-11-18T20:28:31.193-03:00 I (4631) chip[EM]: <<< [E:58574i S:0 M:210468977 (Ack:870789)] (U) Msg TX from 7A0025A56DB1C459 to 0:0000000000000000 [0000] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)
+2026-11-18T20:28:31.195-03:00 I (4661) chip[EM]: <<< [E:58574i S:0 M:210468978 (Ack:870789)] (U) Msg TX from 7A0025A56DB1C459 to 0:0000000000000000 [0000] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)
+2026-11-18T20:28:31.198-03:00 I (4681) chip[EM]: ??1 [E:58574i S:0 M:210468978] (U) Msg Retransmission to 0:0000000000000000 scheduled for 381ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:28:31.302-03:00 I (4701) chip[SC]: SecureSession[0x3ffc7180, LSID:12091]: State change 'kEstablishing' --> 'kActive'
+2026-11-18T20:28:31.407-03:00 I (4841) chip[EM]: >>> [E:58574i S:0 M:870790 (Ack:210468978)] (U) Msg RX from 0:0000000000000000 [0000] to 7A0025A56DB1C459 --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)
+2026-11-18T20:33:19.174-03:00 ets Jul 29 2019 12:21:46
+2026-11-18T20:33:19.176-03:00 
+2026-11-18T20:33:19.178-03:00 rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+2026-11-18T20:33:19.180-03:00 configsip: 0, SPIWP:0xee
+2026-11-18T20:33:19.183-03:00 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+2026-11-18T20:33:19.185-03:00 mode:DIO, clock div:2
+2026-11-18T20:33:19.187-03:00 load:0x3fff0040,len:6272
+2026-11-18T20:33:19.189-03:00 load:0x40078000,len:15820
+2026-11-18T20:33:19.191-03:00 load:0x40080400,len:3920
+2026-11-18T20:33:19.193-03:00 entry 0x40080644
+2026-11-18T20:33:19.194-03:00 I (27) boot: ESP-IDF v6.0.2-dirty 2nd stage bootloader
+2026-11-18T20:33:19.196-03:00 I (27) boot: compile time Nov 17 2026 22:33:32
+2026-11-18T20:33:19.198-03:00 I (28) boot: Multicore bootloader
+2026-11-18T20:33:19.199-03:00 I (29) boot: chip revision: v3.0
+2026-11-18T20:33:19.201-03:00 I (32) boot.esp32: SPI Speed      : 40MHz
+2026-11-18T20:33:19.203-03:00 I (36) boot.esp32: SPI Mode       : DIO
+2026-11-18T20:33:19.204-03:00 I (39) boot.esp32: SPI Flash Size : 4MB
+2026-11-18T20:33:19.205-03:00 I (43) boot: Enabling RNG early entropy source...
+2026-11-18T20:33:19.207-03:00 I (47) boot: Partition Table:
+2026-11-18T20:33:19.208-03:00 I (50) boot: ## Label            Usage          Type ST Offset   Length
+2026-11-18T20:33:19.209-03:00 I (56) boot:  0 esp_secure_cert  unknown          3f 06 0000d000 00002000
+2026-11-18T20:33:19.210-03:00 I (63) boot:  1 nvs              WiFi data        01 02 00010000 0000c000
+2026-11-18T20:33:19.212-03:00 I (69) boot:  2 nvs_keys         NVS keys         01 04 0001c000 00001000
+2026-11-18T20:33:19.213-03:00 I (76) boot:  3 otadata          OTA data         01 00 0001d000 00002000
+2026-11-18T20:33:19.265-03:00 I (82) boot:  4 phy_init         RF data          01 01 0001f000 00001000
+2026-11-18T20:33:19.267-03:00 I (89) boot:  5 ota_0            OTA app          00 10 00020000 001e0000
+2026-11-18T20:33:19.268-03:00 I (95) boot:  6 ota_1            OTA app          00 11 00200000 001e0000
+2026-11-18T20:33:19.270-03:00 I (102) boot:  7 fctry            WiFi data        01 02 003e0000 00006000
+2026-11-18T20:33:19.271-03:00 I (109) boot: End of partition table
+2026-11-18T20:33:19.273-03:00 I (112) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=3bf24h (245540) map
+2026-11-18T20:33:19.376-03:00 I (207) esp_image: segment 1: paddr=0005bf4c vaddr=3ffbdb60 size=040cch ( 16588) load
+2026-11-18T20:33:19.378-03:00 I (214) esp_image: segment 2: paddr=00060020 vaddr=400d0020 size=121cf4h (1187060) map
+2026-11-18T20:33:19.788-03:00 I (637) esp_image: segment 3: paddr=00181d1c vaddr=3ffc1c2c size=02168h (  8552) load
+2026-11-18T20:33:19.790-03:00 I (640) esp_image: segment 4: paddr=00183e8c vaddr=40080000 size=1e3b0h (123824) load
+2026-11-18T20:33:19.792-03:00 I (692) esp_image: segment 5: paddr=001a2244 vaddr=50000000 size=00028h (    40) load
+2026-11-18T20:33:19.895-03:00 I (707) boot: Loaded app from partition at offset 0x20000
+2026-11-18T20:33:19.897-03:00 I (707) boot: Disabling RNG early entropy source...
+2026-11-18T20:33:19.899-03:00 I (718) cpu_start: Multicore app
+2026-11-18T20:33:19.901-03:00 I (726) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+2026-11-18T20:33:19.902-03:00 I (726) cpu_start: Pro cpu start user code
+2026-11-18T20:33:19.904-03:00 I (726) cpu_start: cpu freq: 160000000 Hz
+2026-11-18T20:33:19.906-03:00 I (728) app_init: Application information:
+2026-11-18T20:33:19.907-03:00 I (732) app_init: Project name:     light_switch
+2026-11-18T20:33:19.909-03:00 I (736) app_init: App version:      1.0
+2026-11-18T20:33:19.910-03:00 I (740) app_init: Compile time:     Nov 17 2026 22:32:43
+2026-11-18T20:33:19.912-03:00 I (745) app_init: ELF file SHA256:  2ea24693d...
+2026-11-18T20:33:19.913-03:00 I (749) app_init: ESP-IDF:          v6.0.2-dirty
+2026-11-18T20:33:19.915-03:00 I (753) efuse_init: Min chip rev:     v0.0
+2026-11-18T20:33:19.916-03:00 I (757) efuse_init: Max chip rev:     v3.99 
+2026-11-18T20:33:19.918-03:00 I (761) efuse_init: Chip rev:         v3.0
+2026-11-18T20:33:19.919-03:00 I (765) heap_init: Initializing. RAM available for dynamic allocation:
+2026-11-18T20:33:19.921-03:00 I (771) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM
+2026-11-18T20:33:19.973-03:00 I (776) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM
+2026-11-18T20:33:19.974-03:00 I (782) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM
+2026-11-18T20:33:19.976-03:00 I (787) heap_init: At 3FFD58B8 len 0000A748 (41 KiB): DRAM
+2026-11-18T20:33:19.977-03:00 I (792) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+2026-11-18T20:33:19.979-03:00 I (797) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+2026-11-18T20:33:19.981-03:00 I (803) heap_init: At 4009E3B0 len 00001C50 (7 KiB): IRAM
+2026-11-18T20:33:19.982-03:00 I (809) spi_flash: detected chip: generic
+2026-11-18T20:33:19.984-03:00 I (812) spi_flash: flash io: dio
+2026-11-18T20:33:19.985-03:00 I (820) coexist: coex firmware version: 6f3d08c
+2026-11-18T20:33:19.986-03:00 I (821) main_task: Started on CPU0
+2026-11-18T20:33:19.988-03:00 I (821) main_task: Calling app_main()
+2026-11-18T20:33:19.989-03:00 I (871) button: IoT Button Version: 4.2.3
+2026-11-18T20:33:19.991-03:00 I (881) app_main: Switch created with endpoint_id 1
+2026-11-18T20:33:19.992-03:00 I (891) wifi:wifi driver task: 3ffdc20c, prio:23, stack:6656, core=0
+2026-11-18T20:33:20.095-03:00 I (901) wifi:wifi firmware version: 00ad238
+2026-11-18T20:33:20.097-03:00 I (901) wifi:wifi certification version: v7.0
+2026-11-18T20:33:20.099-03:00 I (901) wifi:config NVS flash: enabled
+2026-11-18T20:33:20.100-03:00 I (901) wifi:config nano formatting: disabled
+2026-11-18T20:33:20.102-03:00 I (911) wifi:Init data frame dynamic rx buffer num: 32
+2026-11-18T20:33:20.103-03:00 I (911) wifi:Init static rx mgmt buffer num: 5
+2026-11-18T20:33:20.105-03:00 I (921) wifi:Init management short buffer num: 32
+2026-11-18T20:33:20.106-03:00 I (921) wifi:Init dynamic tx buffer num: 32
+2026-11-18T20:33:20.107-03:00 I (931) wifi:Init static rx buffer size: 1600
+2026-11-18T20:33:20.108-03:00 I (931) wifi:Init static rx buffer num: 10
+2026-11-18T20:33:20.110-03:00 I (931) wifi:Init dynamic rx buffer num: 32
+2026-11-18T20:33:20.111-03:00 I (941) wifi_init: rx ba win: 6
+2026-11-18T20:33:20.112-03:00 I (941) wifi_init: accept mbox: 6
+2026-11-18T20:33:20.114-03:00 I (941) wifi_init: tcpip mbox: 32
+2026-11-18T20:33:20.115-03:00 I (951) wifi_init: udp mbox: 6
+2026-11-18T20:33:20.117-03:00 I (951) wifi_init: tcp mbox: 6
+2026-11-18T20:33:20.118-03:00 I (951) wifi_init: tcp tx win: 5760
+2026-11-18T20:33:20.120-03:00 I (951) wifi_init: tcp rx win: 5760
+2026-11-18T20:33:20.121-03:00 I (961) wifi_init: tcp mss: 1440
+2026-11-18T20:33:20.122-03:00 I (961) wifi_init: WiFi IRAM OP enabled
+2026-11-18T20:33:20.124-03:00 I (961) wifi_init: WiFi RX IRAM OP enabled
+2026-11-18T20:33:20.176-03:00 I (991) chip[DL]: NVS set: chip-counters/reboot-count = 20 (0x14)
+2026-11-18T20:33:20.178-03:00 I (991) BTDM_INIT: BT controller compile version [e02a38e]
+2026-11-18T20:33:20.179-03:00 I (991) BTDM_INIT: Using main XTAL as clock source
+2026-11-18T20:33:20.180-03:00 I (991) BTDM_INIT: Bluetooth MAC: 7c:87:ce:23:37:b2
+2026-11-18T20:33:20.182-03:00 I (1001) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06
+2026-11-18T20:33:20.285-03:00 I (1091) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)
+2026-11-18T20:33:20.592-03:00 I (1411) CHIP[DL]: BLE host-controller synced
+2026-11-18T20:33:21.103-03:00 E (1911) chip[DL]: Long dispatch time: 916 ms, for event type 2
+2026-11-18T20:33:21.105-03:00 I (1911) chip[DL]: Starting ESP WiFi layer
+2026-11-18T20:33:21.107-03:00 I (1911) wifi:mode : sta (7c:87:ce:23:37:b0)
+2026-11-18T20:33:21.109-03:00 I (1911) wifi:enable tsf
+2026-11-18T20:33:21.110-03:00 W (1911) wifi:Haven't to connect to a suitable AP now!
+2026-11-18T20:33:21.112-03:00 I (1921) chip[DL]: Attempting to connect WiFi station interface
+2026-11-18T20:33:21.113-03:00 I (1921) chip[DL]: I (1921) chip[DL]: WiFi station state change: NotConnected -> Connecting
+2026-11-18T20:33:21.115-03:00 Posting ESPSystemEvent: Wifi Event with eventId : 43I (1931) chip[DL]: 
+2026-11-18T20:33:21.116-03:00 Done driving station state, nothing else to do...
+2026-11-18T20:33:21.117-03:00 I (1941) chip[SVR]: Initializing session resumption storage...
+2026-11-18T20:33:21.119-03:00 I (1941) wifi:I (1951) chip[SVR]: new:<2,1>, old:<1,0>, ap:<255,255>, sta:<2,1>, prof:1, snd_ch_cfg:0x0Initializing subscription resumption storage...
+2026-11-18T20:33:21.120-03:00 
+2026-11-18T20:33:21.122-03:00 I (1961) wifi:state: init -> auth (0xb0)
+2026-11-18T20:33:21.124-03:00 I (1961) chip[SVR]: Server initializing...
+2026-11-18T20:33:21.125-03:00 I (1941) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 2
+2026-11-18T20:33:21.127-03:00 I (1971) chip[TS]: Last Known Good Time: 2023-10-14T01:16:48
+2026-11-18T20:33:21.180-03:00 I (1971) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 43
+2026-11-18T20:33:21.182-03:00 I (1981) wifi:state: auth -> assoc (0x0)
+2026-11-18T20:33:21.183-03:00 I (1991) chip[FP]: Fabric index 0x1 was retrieved from storage. Compressed FabricId 0x799A1E91DCD7C33A, FabricId 0x0000000000000001, NodeId 0x0000000000007283, VendorId 0xFFF1
+2026-11-18T20:33:21.185-03:00 I (2001) wifi:state: assoc -> run (0x10)
+2026-11-18T20:33:21.187-03:00 I (2001) chip[DMG]: AccessControl: initializing
+2026-11-18T20:33:21.188-03:00 I (2011) chip[DMG]: Examples::AccessControlDelegate::Init
+2026-11-18T20:33:21.190-03:00 I (2021) chip[DMG]: AccessControl: setting
+2026-11-18T20:33:21.192-03:00 I (2021) chip[DMG]: DefaultAclStorage: initializing
+2026-11-18T20:33:21.193-03:00 I (2031) chip[DMG]: DefaultAclStorage: 1 entries loaded
+2026-11-18T20:33:21.195-03:00 I (2031) chip[SVR]: WARNING: mTestEventTriggerDelegate is null
+2026-11-18T20:33:21.196-03:00 I (2051) wifi:connected with SMART_LOCKER_TESTE, aid = 1, channel 2, 40U, bssid = [CAMPO_SENSIVEL_REDACTADO]
+2026-11-18T20:33:21.198-03:00 I (2061) wifi:security: WPA2-PSK, phy: bgn, rssi: -45, cipher(pairwise:0x3, group:0x3), pmf:0
+2026-11-18T20:33:21.199-03:00 I (2071) wifi:pm start, type: 1
+2026-11-18T20:33:21.201-03:00 
+2026-11-18T20:33:21.202-03:00 I (2071) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+2026-11-18T20:33:21.204-03:00 I (2071) chip[DMG]: AccessControlCluster: initializing
+2026-11-18T20:33:21.205-03:00 [COMPUTADOR → ESP32] matter esp rf status
+2026-11-18T20:33:21.258-03:00 I (2071) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+2026-11-18T20:33:21.259-03:00 I (2081) chip[SVR]: Fabric already commissioned. Disabling BLE advertisement
+2026-11-18T20:33:21.261-03:00 I (2091) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 4
+2026-11-18T20:33:21.263-03:00 I (2091) chip[IN]: CASE Server enabling CASE session setups
+2026-11-18T20:33:21.264-03:00 I (2101) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 9
+2026-11-18T20:33:21.266-03:00 I (2101) chip[SVR]: Joining Multicast groups
+2026-11-18T20:33:21.267-03:00 I (2111) chip[SVR]: Server Listening...
+2026-11-18T20:33:21.269-03:00 I (2121) chip[DL]: WIFI_EVENT_STA_START
+2026-11-18T20:33:21.270-03:00 I (2121) chip[DL]: Done driving station state, nothing else to do...
+2026-11-18T20:33:21.272-03:00 I (2121) rf_adapter: PARTNUM=00 VERSION=14
+2026-11-18T20:33:21.273-03:00 I (2121) chip[DL]: WIFI_EVENT_STA_CONNECTED
+2026-11-18T20:33:21.275-03:00 I (2131) chip[DL]: WiFi station state change: Connecting -> Connecting_Succeeded
+2026-11-18T20:33:21.276-03:00 I (2141) chip[DL]: WiFi station state change: Connecting_Succeeded -> Connected
+2026-11-18T20:33:21.278-03:00 I (2151) rf_adapter: MARCSTATE=13
+2026-11-18T20:33:21.279-03:00 I (2151) chip[DL]: WiFi station interface connected
+2026-11-18T20:33:21.281-03:00 mBLE: GAP procedure initiated: stop advertising.
+2026-11-18T20:33:21.282-03:00 
+2026-11-18T20:33:21.283-03:00 I (2181) chip[DL]: BLE deinit successful and memory reclaimed
+2026-11-18T20:33:22.304-03:00 > I (3141) main_task: Returned from app_main()
+2026-11-18T20:33:22.305-03:00 I (3151) esp_netif_handlers: sta ip: 192.168.0.101, mask: 255.255.255.0, gw: 192.168.0.1
+2026-11-18T20:33:22.307-03:00 I (3151) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 0
+2026-11-18T20:33:22.308-03:00 I (3151) chip[DL]: IP_EVENT_STA_GOT_IP
+2026-11-18T20:33:22.310-03:00 I (3161) chip[DL]: IPv4 address changed on WiFi station interface: 192.168.0.101/255.255.255.0 gateway 192.168.0.1
+2026-11-18T20:33:22.312-03:00 I (3161) chip[DL]: IPv4 Internet connectivity ESTABLISHED
+2026-11-18T20:33:22.313-03:00 I (3181) app_main: Interface IP Address Changed
+2026-11-18T20:33:22.315-03:00 I (3181) chip[DIS]: CHIP minimal mDNS started advertising.
+2026-11-18T20:33:22.316-03:00 I (3181) chip[DIS]: Updating services using commissioning mode 0
+2026-11-18T20:33:22.317-03:00 I (3181) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000007283
+2026-11-18T20:33:22.370-03:00 I (3201) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000007283.
+2026-11-18T20:33:22.371-03:00 I (3211) chip[DIS]: mDNS service published: _matter._tcp
+2026-11-18T20:33:22.985-03:00 I (3881) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3
+2026-11-18T20:33:22.987-03:00 I (3881) chip[DL]: IP_EVENT_GOT_IP6
+2026-11-18T20:33:22.989-03:00 I (3881) chip[DL]: IPv6 addr available. Ready on WIFI_STA_DEF interface: fe80:0000:0000:0000:7e87:ceff:fe23:37b0
+2026-11-18T20:33:23.092-03:00 I (3901) app_main: Interface IP Address Changed
+2026-11-18T20:33:23.094-03:00 I (3901) chip[DIS]: CHIP minimal mDNS started advertising.
+2026-11-18T20:33:23.095-03:00 I (3911) chip[DIS]: Updating services using commissioning mode 0
+2026-11-18T20:33:23.097-03:00 I (3911) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000007283
+2026-11-18T20:33:23.099-03:00 I (3921) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000007283.
+2026-11-18T20:33:23.101-03:00 I (3941) chip[DIS]: mDNS service published: _matter._tcp
+2026-11-18T20:33:23.102-03:00 I (3941) chip[DIS]: CHIP minimal mDNS started advertising.
+2026-11-18T20:33:23.104-03:00 I (3941) chip[DIS]: Updating services using commissioning mode 0
+2026-11-18T20:33:23.105-03:00 I (3951) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000007283
+2026-11-18T20:33:23.107-03:00 I (3951) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000007283.
+2026-11-18T20:33:23.109-03:00 I (3971) chip[DIS]: mDNS service published: _matter._tcp
+2026-11-18T20:33:23.110-03:00 I (3971) chip[SVR]: Server initialization complete
+2026-11-18T20:33:23.112-03:00 I (3981) chip[SWU]: Stopping the watchdog timer
+2026-11-18T20:33:23.113-03:00 I (3981) chip[SWU]: Starting the periodic query timer, timeout: 86400 seconds
+2026-11-18T20:33:23.115-03:00 I (4001) chip[IM]: No subscriptions to resume
+2026-11-18T20:33:23.168-03:00 I (4001) chip[DIS]: Lookup started for 799A1E91DCD7C33A-0000000000005164
+2026-11-18T20:33:23.271-03:00 I (4141) wifi:<ba-add>idx:0 (ifx:0, c4:e9:84:54:12:4e), tid:0, ssn:0, winSize:64
+2026-11-18T20:33:23.273-03:00 I (4151) chip[DIS]: UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540: new best score: 7 (for 799A1E91DCD7C33A-0000000000005164)
+2026-11-18T20:33:23.274-03:00 I (4151) chip[DIS]: UDP:192.168.0.102%st1:5540: score has not improved: 2 (for 799A1E91DCD7C33A-0000000000005164)
+2026-11-18T20:33:23.276-03:00 I (4161) chip[DIS]: Checking node lookup status for 799A1E91DCD7C33A-0000000000005164 after 162 ms
+2026-11-18T20:33:23.278-03:00 I (4181) chip[DIS]: Keeping DNSSD lookup active
+2026-11-18T20:33:23.280-03:00 I (4181) chip[DIS]: UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540: score has not improved: 7 (for 799A1E91DCD7C33A-0000000000005164)
+2026-11-18T20:33:23.282-03:00 I (4191) chip[DIS]: UDP:192.168.0.102%st1:5540: score has not improved: 2 (for 799A1E91DCD7C33A-0000000000005164)
+2026-11-18T20:33:23.386-03:00 I (4191) chip[DIS]: Checking node lookup status for 799A1E91DCD7C33A-0000000000005164 after 193 ms
+2026-11-18T20:33:23.388-03:00 I (4211) chip[DIS]: Keeping DNSSD lookup active
+2026-11-18T20:33:23.390-03:00 I (4211) chip[DIS]: Checking node lookup status for 799A1E91DCD7C33A-0000000000005164 after 207 ms
+2026-11-18T20:33:23.392-03:00 I (4221) chip[SC]: Initiating session on local FabricIndex 1 from 0x0000000000007283 -> 0x0000000000005164
+2026-11-18T20:33:23.699-03:00 I (4491) chip[EM]: <<< [E:45067i S:0 M:153293177] (U) Msg TX from 5D5B8D9C1D285D7E to 0:0000000000000000 [0000] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:30 (SecureChannel:CASE_Sigma1) (B:233)
+2026-11-18T20:33:23.701-03:00 I (4511) chip[EM]: ??1 [E:45067i S:0 M:153293177] (U) Msg Retransmission to 0:0000000000000000 scheduled for 372ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:33:23.704-03:00 I (4521) chip[SC]: Sent Sigma1 msg to <0000000000005164, 1> [II:500ms AI:300ms AT:4000ms]
+2026-11-18T20:33:24.011-03:00 I (4881) chip[EM]: <<1 [E:45067i S:0 M:153293177] (U) Msg Retransmission to 0:0000000000000000
+2026-11-18T20:33:24.014-03:00 I (4881) chip[EM]: ??2 [E:45067i S:0 M:153293177] (U) Msg Retransmission to 0:0000000000000000 scheduled for 670ms from now [State:Idle II:500 AI:300 AT:4000]
+2026-11-18T20:33:24.067-03:00 I (4901) chip[EM]: >>> [E:45067i S:0 M:870791 (Ack:153293177)] (U) Msg RX from 0:0000000000000000 [0000] to 5D5B8D9C1D285D7E --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)
+2026-11-18T20:33:24.069-03:00 I (4931) chip[EM]: >>> [E:45067i S:0 M:870792 (Ack:153293177)] (U) Msg RX from 0:0000000000000000 [0000] to 5D5B8D9C1D285D7E --- Type 0000:33 (SecureChannel:CASE_Sigma2Resume) (B:100)
+2026-11-18T20:33:24.071-03:00 I (4951) chip[EM]: <<< [E:45067i S:0 M:153293178 (Ack:870792)] (U) Msg TX from 5D5B8D9C1D285D7E to 0:0000000000000000 [0000] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)
+2026-11-18T20:33:24.175-03:00 I (4981) chip[EM]: <<< [E:45067i S:0 M:153293179 (Ack:870792)] (U) Msg TX from 5D5B8D9C1D285D7E to 0:0000000000000000 [0000] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:40 (SecureChannel:StatusReport) (B:34)
+2026-11-18T20:33:24.178-03:00 I (5001) chip[EM]: ??1 [E:45067i S:0 M:153293179] (U) Msg Retransmission to 0:0000000000000000 scheduled for 406ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:33:24.180-03:00 I (5021) chip[SC]: SecureSession[0x3ffc7180, LSID:68]: State change 'kEstablishing' --> 'kActive'
+2026-11-18T20:33:24.182-03:00 I (5031) chip[EM]: >>> [E:45067i S:0 M:870793 (Ack:153293177)] (U) Msg RX from 0:0000000000000000 [0000] to 5D5B8D9C1D285D7E --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)
+2026-11-18T20:33:24.491-03:00 I (5351) chip[EM]: >>> [E:45067i S:0 M:870792 (Ack:153293177)] (U) Msg RX from 0:0000000000000000 [0000] to 5D5B8D9C1D285D7E --- Type 0000:33 (SecureChannel:CASE_Sigma2Resume) (B:100)
+2026-11-18T20:33:24.493-03:00 I (5371) chip[EM]: <<< [E:45067i S:0 M:153293180 (Ack:870792)] (U) Msg TX from 5D5B8D9C1D285D7E to 0:0000000000000000 [0000] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)
+2026-11-18T20:33:24.598-03:00 I (5411) chip[EM]: <<1 [E:45067i S:0 M:153293179] (U) Msg Retransmission to 0:0000000000000000
+2026-11-18T20:33:24.601-03:00 I (5411) chip[EM]: ??2 [E:45067i S:0 M:153293179] (U) Msg Retransmission to 0:0000000000000000 scheduled for 380ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:33:24.807-03:00 I (5661) chip[EM]: >>> [E:45067i S:0 M:870794 (Ack:153293179)] (U) Msg RX from 0:0000000000000000 [0000] to 5D5B8D9C1D285D7E --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)
+2026-11-18T20:33:25.115-03:00 I (5921) chip[EM]: >>> [E:45067i S:0 M:870795 (Ack:153293179)] (U) Msg RX from 0:0000000000000000 [0000] to 5D5B8D9C1D285D7E --- Type 0000:10 (SecureChannel:StandaloneAck) (B:26)
+2026-11-18T20:33:41.637-03:00 [COMPUTADOR → ESP32] matter esp rf learn a
+2026-11-18T20:33:41.741-03:00 matter esp rf learn a
+2026-11-18T20:33:41.743-03:00 
+2026-11-18T20:33:41.746-03:00 Done
+2026-11-18T20:33:41.748-03:00 > I (22561) rf_adapter: LEARN,a,timeout=30s
+2026-11-18T20:33:44.708-03:00 I (25591) rf_adapter: PRESS,t_us=24783433,code=14363809
+2026-11-18T20:33:44.711-03:00 I (2559
+2026-11-18T20:34:24.013-03:00 [COMPUTADOR → ESP32] matter esp rf learn b
+2026-11-18T20:34:24.116-03:00 ) rmatter esp rf learn b
+2026-11-18T20:34:24.118-03:00 
+2026-11-18T20:34:24.120-03:00 Done
+2026-11-18T20:34:24.122-03:00 > I (64961) rf_adapter: LEARN,b,timeout=30s
+2026-11-18T20:34:26.213-03:00 I (67091) rf_adapter: PRESS,t_us=66290895,code=14363810
+2026-11-18T20:34:26.215-03:00 I (67101) rf_adapter: LEARN_SAVED,b,14363810
+2026-11-18T20:34:26.319-03:00 [COMPUTADOR → ESP32] matter esp rf status
+2026-11-18T20:34:26.423-03:00 matter esp rf status
+2026-11-18T20:34:26.425-03:00 
+2026-11-18T20:34:26.426-03:00 Done
+2026-11-18T20:34:26.427-03:00 > I (67261) rf_adapter: STATUS,a=14363809,b=14363810,frames=7,dispatches=0,lost_edges=0
+2026-11-18T20:34:26.429-03:00 I (67261) rf_adapter: MEM,free=116228,minimum=51548,queued_edges=13
+2026-11-18T20:34:50.903-03:00 [COMPUTADOR → ESP32] matter esp rf status
+2026-11-18T20:34:51.007-03:00 matter esp rf status
+2026-11-18T20:34:51.008-03:00 
+2026-11-18T20:34:51.010-03:00 Done
+2026-11-18T20:34:51.011-03:00 > I (91821) rf_adapter: STATUS,a=14363809,b=14363810,frames=7,dispatches=0,lost_edges=0
+2026-11-18T20:34:51.012-03:00 I (91821) rf_adapter: MEM,free=116228,minimum=51548,queued_edges=0
+2026-11-18T20:34:53.663-03:00 [COMPUTADOR → ESP32] matter esp rf action on
+2026-11-18T20:34:53.767-03:00 matter esp rf action on
+2026-11-18T20:34:53.768-03:00 
+2026-11-18T20:34:53.770-03:00 Done
+2026-11-18T20:34:53.771-03:00 > I (94621) chip[DIS]: Found an existing secure session to [1:0000000000005164]!
+2026-11-18T20:34:53.773-03:00 I (94631) chip[EM]: <<< [E:45068i S:68 M:103764368] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)
+2026-11-18T20:34:53.774-03:00 I (94641) chip[EM]: ??1 [E:45068i S:68 M:103764368] (S) Msg Retransmission to 1:0000000000005164 scheduled for 684ms from now [State:Idle II:500 AI:300 AT:4000]
+2026-11-18T20:34:53.776-03:00 I (94661) rf_adapter: DISPATCH,t_us=93855835,action=on,queue_result=ESP_OK
+2026-11-18T20:34:53.981-03:00 I (94851) chip[EM]: >>> [E:45068i S:68 M:217999103 (Ack:103764368)] (S) Msg RX from 1:0000000000005164 [C33A] to 0000000000007283 --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)
+2026-11-18T20:34:53.983-03:00 I (94861) chip[DMG]: Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+2026-11-18T20:34:53.984-03:00 I (94871) app_driver: Send command success
+2026-11-18T20:34:53.986-03:00 I (94881) chip[EM]: <<< [E:45068i S:68 M:103764369 (Ack:217999103)] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)
+2026-11-18T20:34:55.773-03:00 [COMPUTADOR → ESP32] matter esp rf action off
+2026-11-18T20:34:55.877-03:00 matter esp rf action off
+2026-11-18T20:34:55.879-03:00 
+2026-11-18T20:34:55.881-03:00 Done
+2026-11-18T20:34:55.883-03:00 > I (96731) chip[DIS]: Found an existing secure session to [1:0000000000005164]!
+2026-11-18T20:34:55.885-03:00 I (96731) chip[EM]: <<< [E:45069i S:68 M:103764370] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)
+2026-11-18T20:34:55.887-03:00 I (96751) chip[EM]: ??1 [E:45069i S:68 M:103764370] (S) Msg Retransmission to 1:0000000000005164 scheduled for 334ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:34:55.888-03:00 I (96771) rf_adapter: DISPATCH,t_us=95963394,action=off,queue_result=ESP_OK
+2026-11-18T20:34:55.992-03:00 I (96881) chip[EM]: >>> [E:45069i S:68 M:217999104 (Ack:103764370)] (S) Msg RX from 1:0000000000005164 [C33A] to 0000000000007283 --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)
+2026-11-18T20:34:56.096-03:00 I (96901) chip[DMG]: Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+2026-11-18T20:34:56.099-03:00 I (96901) app_driver: Send command success
+2026-11-18T20:34:56.101-03:00 I (96921) chip[EM]: <<< [E:45069i S:68 M:103764371 (Ack:217999104)] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)
+2026-11-18T20:34:58.907-03:00 n=on,queue_result=ESP_OK
+2026-11-18T20:34:58.910-03:00 _adapter: DISPATCH,t_us=98941236,actio[) c1:0000000000005164]!
+2026-11-18T20:34:58.912-03:00 I (99711) chip[EM]: <<< [E:45070i S:68 M:103764372] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)
+2026-11-18T20:34:58.914-03:00 I (99731) chip[EM]: ??n=on,queue_result=ESP_OK
+2026-11-18T20:34:59.119-03:00 I (99931) chip[EM]: >>> [E:45070i S:68 M:217999105 (Ack:103764372)] (S) Msg RX from 1:0000000000005164 [C33A] to 0000000000007283 --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)
+2026-11-18T20:34:59.121-03:00 I (99941) chip[DMG]: Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+2026-11-18T20:34:59.124-03:00 I (99941) app_driver: Send command success
+2026-11-18T20:34:59.126-03:00 I (99961) chip[EM]: <<< [E:45070i S:68 M:103764373 (Ack:217999105)] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)
+2026-11-18T20:35:00.607-03:00 I (101501) rf_adapter: PRESS,t_us=100696747,code=14363810
+2026-11-18T20:35:00.610-03:00 I (101501) chip[DIS]: Found an existing secure session to [1:0000000000005164]!
+2026-11-18T20:35:00.714-03:00 I (101511) chip[EM]: <<< [E:45071i S:68 M:103764374] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)
+2026-11-18T20:35:00.716-03:00 I (101531) chip[EM]: ??1 [E:45071i S:68 M:103764374] (S) Msg Retransmission to 1:0000000000005164 scheduled for 405ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:35:00.719-03:00 I (101541) rf_adapter: DISPATCH,t_us=100738673,action=off,queue_result=ESP_OK
+2026-11-18T20:35:00.823-03:00 I (101691) chip[EM]: >>> [E:45071i S:68 M:217999106 (Ack:103764374)] (S) Msg RX from 1:0000000000005164 [C33A] to 0000000000007283 --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)
+2026-11-18T20:35:00.825-03:00 I (101711) chip[DMG]: Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+2026-11-18T20:35:00.827-03:00 I (101711) app_driver: Send command success
+2026-11-18T20:35:00.881-03:00 I (101721) chip[EM]: <<< [E:45071i S:68 M:103764375 (Ack:217999106)] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)
+2026-11-18T20:35:02.005-03:00 I (102881) rf_adapter: PRESS,t_us=102077453,code=14363809
+2026-11-18T20:35:02.008-03:00 I (102881) chip[DIS]: Found an existing secure session to [1:0000000000005164]!
+2026-11-18T20:35:02.010-03:00 I (102891) chip[EM]: <<< [E:45072i S:68 M:103764376] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)
+2026-11-18T20:35:02.115-03:00 I (102911) chip[EM]: ??1 [E:45072i S:68 M:103764376] (S) Msg Retransmission to 1:0000000000005164 scheduled for 366ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:35:02.117-03:00 I (102921) rf_adapter: DISPATCH,t_us=102119482,action=on,queue_result=ESP_OK
+2026-11-18T20:35:02.324-03:00 I (103121) chip[EM]: >>> [E:45072i S:68 M:217999107 (Ack:103764376)] (S) Msg RX from 1:0000000000005164 [C33A] to 0000000000007283 --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)
+2026-11-18T20:35:02.327-03:00 I (103141) chip[DMG]: Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+2026-11-18T20:35:02.329-03:00 I (103141) app_driver: Send command success
+2026-11-18T20:35:02.332-03:00 I (103161) chip[EM]: <<< [E:45072i S:68 M:103764377 (Ack:217999107)] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)
+2026-11-18T20:35:04.323-03:00 I (105131) rf_adapter: PRESS,t_us=104323593,code=14363810
+2026-11-18T20:35:04.325-03:00 I (105131) chip[DIS]: Found an existing secure session to [1:0000000000005164]!
+2026-11-18T20:35:04.328-03:00 I (105131) chip[EM]: <<< [E:45073i S:68 M:103764378] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)
+2026-11-18T20:35:04.330-03:00 I (105151) chip[EM]: ??1 [E:45073i S:68 M:103764378] (S) Msg Retransmission to 1:0000000000005164 scheduled for 330ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:35:04.332-03:00 I (105171) rf_adapter: DISPATCH,t_us=104365761,action=off,queue_result=ESP_OK
+2026-11-18T20:35:04.641-03:00 I (105481) chip[EM]: >>> [E:45073i S:68 M:217999108 (Ack:103764378)] (S) Msg RX from 1:0000000000005164 [C33A] to 0000000000007283 --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)
+2026-11-18T20:35:04.644-03:00 I (105491) chip[DMG]: Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+2026-11-18T20:35:04.646-03:00 I (105501) app_driver: Send command success
+2026-11-18T20:35:04.649-03:00 I (105511) chip[EM]: <<< [E:45073i S:68 M:103764379 (Ack:217999108)] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)
+2026-11-18T20:35:09.547-03:00 action=off,queue_result=ESP_OK
+2026-11-18T20:35:09.550-03:00 dapter: DISPATCH,t_us=109570978,t331o [1:0000000000005164]!
+2026-11-18T20:35:09.552-03:00 I (110341) chip[EM]: <<< [E:45074i S:68 M:103764380] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)
+2026-11-18T20:35:09.554-03:00 I (110361) chip[EMaction=off,queue_result=ESP_OK
+2026-11-18T20:35:09.607-03:00 I (110491) chip[EM]: >>> [E:45074i S:68 M:217999109 (Ack:103764380)] (S) Msg RX from 1:0000000000005164 [C33A] to 0000000000007283 --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)
+2026-11-18T20:35:09.610-03:00 I (110511) chip[DMG]: Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+2026-11-18T20:35:09.612-03:00 I (110511) app_driver: Send command success
+2026-11-18T20:35:09.615-03:00 I (110521) chip[EM]: <<< [E:45074i S:68 M:103764381 (Ack:217999109)] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)
+2026-11-18T20:35:11.045-03:00 I (111891) rf_adapter: PRESS,t_us=111083073,code=14363810
+2026-11-18T20:35:11.047-03:00 I (111891) chip[DIS]: Found an existing secure session to [1:0000000000005164]!
+2026-11-18T20:35:11.050-03:00 I (111891) chip[EM]: <<< [E:45075i S:68 M:103764382] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)
+2026-11-18T20:35:11.052-03:00 I (111911) chip[EM]: ??1 [E:45075i S:68 M:103764382] (S) Msg Retransmission to 1:0000000000005164 scheduled for 361ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:35:11.055-03:00 I (111931) rf_adapter: DISPATCH,t_us=111125837,action=off,queue_result=ESP_OK
+2026-11-18T20:35:11.209-03:00 I (112131) chip[EM]: >>> [E:45075i S:68 M:217999110 (Ack:103764382)] (S) Msg RX from 1:0000000000005164 [C33A] to 0000000000007283 --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)
+2026-11-18T20:35:11.314-03:00 I (112141) chip[DMG]: Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0000 Status=0x0
+2026-11-18T20:35:11.316-03:00 I (112141) app_driver: Send command success
+2026-11-18T20:35:11.319-03:00 I (112161) chip[EM]: <<< [E:45075i S:68 M:103764383 (Ack:217999110)] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)
+2026-11-18T20:35:13.718-03:00 I (114561) rf_adapter: PRESS,t_us=113761752,code=14363809
+2026-11-18T20:35:13.721-03:00 I (114571) chip[DIS]: Found an existing secure session to [1:0000000000005164]!
+2026-11-18T20:35:13.723-03:00 I (114581) chip[EM]: <<< [E:45076i S:68 M:103764384] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)
+2026-11-18T20:35:13.725-03:00 I (114591) chip[EM]: ??1 [E:45076i S:68 M:103764384] (S) Msg Retransmission to 1:0000000000005164 scheduled for 398ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:35:13.727-03:00 I (114611) rf_adapter: DISPATCH,t_us=113807317,action=on,queue_result=ESP_OK
+2026-11-18T20:35:14.036-03:00 I (114901) chip[EM]: >>> [E:45076i S:68 M:217999111 (Ack:103764384)] (S) Msg RX from 1:0000000000005164 [C33A] to 0000000000007283 --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)
+2026-11-18T20:35:14.038-03:00 I (114921) chip[DMG]: Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+2026-11-18T20:35:14.041-03:00 I (114921) app_driver: Send command success
+2026-11-18T20:35:14.043-03:00 I (114931) chip[EM]: <<< [E:45076i S:68 M:103764385 (Ack:217999111)] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)
+2026-11-18T20:35:15.065-03:00 I (115941) rf_adapter: PRESS,t_us=115139520,code=14363809
+2026-11-18T20:35:15.119-03:00 I (115941) chip[DIS]: Found an existing secure session to [1:0000000000005164]!
+2026-11-18T20:35:15.122-03:00 I (115951) chip[EM]: <<< [E:45077i S:68 M:103764386] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)
+2026-11-18T20:35:15.124-03:00 I (115971) chip[EM]: ??1 [E:45077i S:68 M:103764386] (S) Msg Retransmission to 1:0000000000005164 scheduled for 407ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:35:15.126-03:00 I (115981) rf_adapter: DISPATCH,t_us=115181457,action=on,queue_result=ESP_OK
+2026-11-18T20:35:15.230-03:00 I (116121) chip[EM]: >>> [E:45077i S:68 M:217999112 (Ack:103764386)] (S) Msg RX from 1:0000000000005164 [C33A] to 0000000000007283 --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)
+2026-11-18T20:35:15.233-03:00 I (116131) chip[DMG]: Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+2026-11-18T20:35:15.235-03:00 I (116141) app_driver: Send command success
+2026-11-18T20:35:15.340-03:00 I (116151) chip[EM]: <<< [E:45077i S:68 M:103764387 (Ack:217999112)] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)
+2026-11-18T20:35:16.260-03:00 I (117131) rf_adapter: PRESS,t_us=116328764,code=14363809
+2026-11-18T20:35:16.263-03:00 I (117131) chip[DIS]: Found an existing secure session to [1:0000000000005164]!
+2026-11-18T20:35:16.367-03:00 I (117141) chip[EM]: <<< [E:45078i S:68 M:103764388] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0001:08 (IM:InvokeCommandRequest) (B:59)
+2026-11-18T20:35:16.370-03:00 I (117161) chip[EM]: ??1 [E:45078i S:68 M:103764388] (S) Msg Retransmission to 1:0000000000005164 scheduled for 390ms from now [State:Active II:500 AI:300 AT:4000]
+2026-11-18T20:35:16.372-03:00 I (117171) rf_adapter: DISPATCH,t_us=116370972,action=on,queue_result=ESP_OK
+2026-11-18T20:35:16.629-03:00 I (117451) chip[EM]: >>> [E:45078i S:68 M:217999113 (Ack:103764388)] (S) Msg RX from 1:0000000000005164 [C33A] to 0000000000007283 --- Type 0001:09 (IM:InvokeCommandResponse) (B:67)
+2026-11-18T20:35:16.632-03:00 I (117461) chip[DMG]: Received Command Response Status for Endpoint=1 Cluster=0x0000_0006 Command=0x0000_0001 Status=0x0
+2026-11-18T20:35:16.634-03:00 I (117471) app_driver: Send command success
+2026-11-18T20:35:16.637-03:00 I (117481) chip[EM]: <<< [E:45078i S:68 M:103764389 (Ack:217999113)] (S) Msg TX from 0000000000007283 to 1:0000000000005164 [C33A] [UDP:[fe80::96b5:55ff:fef8:9c38%st1]:5540] --- Type 0000:10 (SecureChannel:StandaloneAck) (B:34)

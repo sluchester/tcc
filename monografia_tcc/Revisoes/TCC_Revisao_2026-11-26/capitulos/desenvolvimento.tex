@@ -1,0 +1,57 @@
+\chapter{Desenvolvimento do protótipo}\label{cap:desenvolvimento}
+
+\section{Montagem e verificação isolada}
+
+O gateway foi montado com uma placa baseada em ESP32-WROOM-32 e um módulo CC1101. O enlace SPI permite configurar e consultar o rádio; a saída GDO2 entrega ao ESP32 as transições do sinal demodulado. A verificação separada de SPI e recepção antecedeu a integração com Matter. O diagnóstico inicial utilizou rc-switch e a biblioteca SmartRC-CC1101 na etapa Arduino de bancada; o adaptador final de recepção foi escrito para ESP-IDF e não depende da execução dessas bibliotecas \cite{RCSwitch264,SmartRC257,TexasCC1101}.
+
+No diagnóstico SPI isolado, o programa configura modo 0 a 100~kHz, espera a disponibilidade do rádio por até 10~ms e identifica o componente por PARTNUM e VERSION. Em seguida, alterna 0x5A e 0xA5 no registrador de endereço 0x09 e compara cada leitura com a escrita, num total programado de 1000 operações. A captura preservada mostra as dez primeiras comparações e o resumo final; o resultado é apresentado no Capítulo~\ref{cap:resultados}. Na integração, o adaptador nativo passa a usar SPI2, também em modo 0, mas a 1~MHz. Assim, o teste de 1000 operações não é uma medição equivalente do barramento integrado.
+
+O diagnóstico RF separado utilizou Arduino, SmartRC-CC1101 2.5.7 e rc-switch 2.6.4. Ele gravou dois códigos em posições temporárias A/B e produziu um registro dos 47 registradores de configuração. A ferramenta \texttt{profile\_from\_log.py} transforma esse registro e as linhas \texttt{SAVED} em um cabeçalho para a revisão ESP-IDF, após verificar 24 bits, protocolo 1, códigos diferentes e parâmetros do perfil OOK. Sua frequência calculada pressupõe cristal de 26~MHz; ela não substitui uma medição da portadora transmitida pelo controle. Os comandos \texttt{txa}/\texttt{txb} presentes no diagnóstico Arduino não fazem parte do fluxo integrado.
+
+\section{Recepção, decodificação e filtro de repetições}
+
+O decodificador nativo foi delimitado ao perfil observado no controle de ensaio: mensagens de 24 bits, polaridade não invertida, símbolo 0 com alto de $1T$ e baixo de $3T$, símbolo 1 com alto de $3T$ e baixo de $1T$, e sincronismo com alto de $1T$ e baixo de $31T$. O perfil recuperado fixa $T=333~\mu$s e os valores iniciais 14363809 para A e 14363810 para B. O parser admite tolerância de 40\% nos símbolos e 25\% no intervalo longo de sincronismo. Esses números são parâmetros do código e da captura documental, não uma distribuição estatística medida de pulsos. O cadastro altera os valores aceitos, mas não muda automaticamente o perfil do parser nem os parâmetros do receptor. Portanto, o programa não reconhece genericamente todos os protocolos de código fixo.
+
+O adaptador configura 47 registradores, calibra o CC1101 e o coloca em recepção; os registros de execução indicam PARTNUM 0x00, VERSION 0x14 e MARCSTATE 0x13. Uma interrupção nas duas bordas de GDO2 encaminha duração, nível, instante e sequência a uma fila de 512 bordas. Uma tarefa separada reconstrói os intervalos; há ainda uma fila de oito controles. O filtro requer dois quadros iguais em menos de 300~ms para aceitar uma pressão e utiliza silêncio de pelo menos 300~ms para rearmar o mesmo código. Amostras com atraso superior a 500~ms são descartadas; uma lacuna na sequência da fila reinicia parser e filtro. Esses limiares são decisões do firmware autoral. O contador \texttt{lost\_edges} representa inserções malsucedidas na fila, não o total de quadros RF perdidos.
+
+\section{Cadastro local e armazenamento persistente}
+
+O cadastro mantém dois códigos, A e B, associados respectivamente a On e Off. O operador abre uma janela de aprendizagem de 30~s e aciona o botão correspondente. Depois de aceitar mensagens compatíveis, o firmware grava o valor na chave \texttt{a} ou \texttt{b} do namespace \texttt{rf\_map} da NVS do ESP-IDF e confirma a operação com \texttt{nvs\_commit} antes de emitir \texttt{LEARN\_SAVED} \cite{EspressifNVS}. O programa recusa código zero e a atribuição do mesmo valor aos dois botões. Na ausência de valores armazenados, emprega os dois valores iniciais do perfil. O comando de exclusão grava zeros e confirma a alteração; não apaga fisicamente os dados da flash nem remove as chaves da NVS.
+
+O console local permite cadastrar, consultar e desabilitar as associações sem recompilar o firmware. Um configurador USB adicional, desenvolvido em Python com Tkinter e pySerial, envia os mesmos comandos textuais \cite{PythonTkinter,PySerial35}. A leitura serial ocorre em uma thread separada da interface. O protocolo só apresenta cadastro como confirmado depois de receber \texttt{LEARN\_SAVED} e consultar novamente o estado; a resposta genérica do console não é tomada como prova de gravação. Para a exclusão, a confirmação requer uma leitura com A e B iguais a zero. Há uma sessão preservada de uso com o dispositivo, mas as telas e todos os percursos da GUI não foram documentados integralmente.
+
+\section{Configuração Matter da bancada}
+
+O alvo com LED e o gateway foram conectados ao Wi-Fi e comissionados \textit{on-network} pelo \textit{chip-tool}. Nos registros descritos pelo mapeamento, o gateway recebeu Node ID \texttt{0x7283} e o alvo \texttt{0x5164}; o cliente e o servidor OnOff utilizaram o endpoint 1 e o cluster \texttt{0x0006}. São identificadores do ensaio, não valores universais do protocolo. A ACL foi configurada no alvo para autorizar o gateway, e o binding no gateway indicou o nó e o endpoint de destino \cite{MatterAccessControl,EspressifLightSwitch,EspressifMatterFAQ}.
+
+O exemplo oficial \textit{light\_switch} orientou a interação cliente-servidor. A configuração administrativa é distinta do cadastro RF: um código aprendido não cria endpoint nem altera a fabric. Após a preparação, o gateway envia solicitações diretamente ao alvo pela rede local, sem requerer o \textit{chip-tool} a cada pressão. A verificação por console permitiu testar On/Off independentemente da recepção RF antes da integração.
+
+O gateway cria um endpoint \textit{on\_off\_light\_switch} e só inicializa o adaptador RF após o início bem-sucedido da pilha Matter. A rotina de despacho constrói um caminho de comando e solicita On ou Off ao cliente Matter, que resolve o destino pelo binding. O driver de envio e o mecanismo de binding provêm do exemplo e do SDK; o adaptador RF, o parser, o perfil e o cadastro são o núcleo autoral da integração. No alvo, a revisão baseada no exemplo \textit{on\_off\_light} aplica o atributo OnOff ao GPIO21 durante o callback e reaplica o valor lido após a inicialização. A existência dessa rotina no fonte deve ser distinguida dos registros de sua execução e da observação visual do LED.
+
+Na trajetória até a revisão funcional, o preparador do alvo foi ajustado para preservar o manifesto de componentes ao recriar a pasta principal; os registros históricos mostram uma falha anterior de dependência e posterior construção e gravação bem-sucedidas. No gateway, a construção explícita de \texttt{CommandPathParams} no adaptador substituiu uma forma anterior incompatível com a API disponível. O backup do adaptador ainda contém a forma anterior; a revisão principal recuperada contém a correção. Essas ocorrências explicam a passagem dos testes isolados para a integração sem atribuir ao protótipo modificações não demonstradas no SDK.
+
+\section{Integração do fluxo RF→Matter}
+
+O fluxo inicia na pressão do controle. O CC1101 recebe o sinal e o ESP32 interpreta as transições. Após o filtro de repetições, um código que corresponda a A solicita On; um código que corresponda a B solicita Off. Códigos não cadastrados não iniciam uma ação no alvo durante a operação normal. A Figura~\ref{fig:fluxo-rf-matter} separa a decisão local, a resposta Matter e a observação do LED.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.23cm, every node/.style={font=\small}, etapa/.style={draw, rounded corners, align=center, text width=8.3cm, minimum height=0.5cm, inner sep=2pt}, decisao/.style={draw, diamond, aspect=3.5, align=center, inner sep=1pt}, fluxo/.style={-{Latex[length=2mm]}, thick}]
+\node[etapa] (a) {Pressão do controle → recepção no CC1101};
+\node[etapa, below=of a] (b) {Decodificar e aplicar filtro de repetições};
+\node[decisao, below=of b] (c) {Código A ou B cadastrado?};
+\node[etapa, below=of c] (d) {A/B cadastrado: solicitar On ou Off ao alvo};
+\node[etapa, below=of d] (e) {Registrar resposta da interação Matter};
+\node[etapa, below=of e] (f) {Observar o estado do LED};
+\node[etapa, right=1.1cm of c, text width=2cm] (x) {Outro código:\\descartar};
+\draw[fluxo] (a)--(b); \draw[fluxo] (b)--(c); \draw[fluxo] (c)--(d); \draw[fluxo] (d)--(e); \draw[fluxo] (e)--(f); \draw[fluxo] (c)--(x);
+\end{tikzpicture}
+\caption{Fluxo implementado da entrada RF à observação no alvo}\label{fig:fluxo-rf-matter}
+\fonteproprioautor
+\end{figure}
+
+Uma confirmação local de enfileiramento não prova execução no destino. O status de resposta Matter indica o resultado da interação no nível da aplicação; o registro \texttt{ACTUATE} documenta a passagem pela rotina do alvo; a observação visual do LED é outra evidência, informada pelo autor. O gateway não lê o estado anterior do LED para decidir se deve suprimir uma solicitação. Pressões repetidas de A ou B podem originar novas solicitações sem produzir nova transição visual porque os comandos On e Off definem estados, ao contrário de Toggle \cite{MatterOnOff2022}.
+
+\section{Limites da implementação}
+
+O protótipo não cria endpoints \textit{bridged} para controles RF e não oferece o fluxo Matter→RF integrado. O transceptor possui capacidade de transmissão, mas isso não constitui evidência de que a função inversa foi implementada. A entrada RF de código fixo continua suscetível à reprodução de comandos; comissionamento e ACL protegem outra parte da comunicação e não removem essa limitação. O ensaio com LED não estabelece adequação a controle de acesso ou outras aplicações críticas \cite{Ghanem2022}.

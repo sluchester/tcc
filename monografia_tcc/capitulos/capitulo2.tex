@@ -1,291 +1,62 @@
-\chapter{Fundamentação teórica}
-\label{cap:fundamentacao}
+\chapter{Fundamentação teórica}\label{cap:fundamentacao}
 
-Este capítulo apresenta os conceitos necessários para compreender a solução proposta neste trabalho. Inicialmente, são
-discutidos o contexto regulatório do espectro de radiofrequências e as características da operação na região de 433 MHz. Em 
-seguida, são apresentadas as técnicas de modulação ASK e OOK e o princípio de funcionamento dos sistemas baseados em código 
-fixo, incluindo suas limitações de segurança. Por fim, são abordados o problema da interoperabilidade em automação residencial, 
-o protocolo Matter, o conceito de ponte Matter e a utilização da plataforma esp-matter como base para a integração desenvolvida.
+\section{Radiofrequência e contexto regulatório}
 
-\section{Espectro de radiofrequência e contexto regulatório}
-\label{o_espectro_frequencia}
+O espectro de radiofrequências é compartilhado e sua utilização está sujeita a regras de coexistência. No Brasil, a Anatel estabelece condições para equipamentos de radiocomunicação de radiação restrita por meio da Resolução nº 680/2017 e dos requisitos técnicos aplicáveis \cite{Anatel2017,Anatel2018}. A discussão regulatória contextualiza o projeto; não constitui ensaio de conformidade nem comprovação de homologação da montagem.
 
-O espectro de radiofrequências corresponde à parcela do espectro eletromagnético empregada em sistemas de radiocomunicação. Por constituir um recurso compartilhado, sua utilização deve ser organizada de modo a possibilitar a coexistência entre diferentes serviços e reduzir a ocorrência de interferências prejudiciais.
+Controles remotos e outros dispositivos de baixa potência utilizam a região de 433 MHz \cite{DavidAlandeOliveiraFerreira2018}. A frequência de sintonia configurada no CC1101 e a frequência de portadora efetivamente medida em um transmissor são grandezas distintas. Este trabalho caracteriza digitalmente o controle utilizado e não calcula alcance máximo ou potência transmitida a partir de modelos teóricos sem os parâmetros de medição necessários.
 
-No Brasil, a administração do espectro de radiofrequências é responsabilidade da Agência Nacional de Telecomunicações (Anatel). Além da atribuição e destinação das faixas de frequência, a Agência estabelece condições técnicas de utilização, requisitos para equipamentos e procedimentos relacionados à avaliação da conformidade e à homologação de produtos de telecomunicações.
+\section{Modulação e recepção dos comandos RF}
 
-Para aplicações de baixa potência e curto alcance, uma categoria importante é a dos equipamentos de radiocomunicação de radiação restrita. Esses equipamentos podem operar sem que cada usuário obtenha individualmente uma autorização para uso da radiofrequência, desde que sejam atendidas as condições técnicas e os limites estabelecidos pela regulamentação aplicável \cite{Anatel2017, Anatel2018}.
+Na modulação por chaveamento de amplitude (ASK), símbolos digitais são representados por amplitudes diferentes da portadora. A modulação liga-desliga (OOK) é um caso particular no qual a portadora é alternadamente transmitida e suprimida. Na recepção, o CC1101 pode disponibilizar o sinal demodulado em uma saída digital no modo serial assíncrono; cabe ao ESP32 medir intervalos, interpretar o perfil temporal e reconhecer os códigos \cite{TexasCC1101,TexasDN022}.
 
-\subsection{Operação na região de 433 MHz}
-\label{operacao_433mhz}
+A orientação das antenas, os obstáculos, a interferência e a configuração do receptor influenciam a recepção. Por isso, resultados funcionais a distâncias específicas descrevem apenas as condições ensaiadas; não fornecem, por si, sensibilidade calibrada, perda de quadros ou alcance máximo.
 
-A região próxima de 433 MHz é empregada por diferentes dispositivos de baixa potência, incluindo controles remotos, sensores, sistemas de alarme e equipamentos de automação. No Brasil, sua utilização por equipamentos de radiação restrita deve observar os requisitos técnicos estabelecidos pela Anatel.
+\section{Código fixo, identificação e segurança}\label{codigo_fixo}
 
-O Ato nº 14.448, de 4 de dezembro de 2017, estabelece condições de operação para equipamentos de radiação restrita e contempla a operação entre 433 MHz e 435 MHz, sujeita aos limites de emissão definidos pela regulamentação \cite{Anatel2018}. Dessa forma, a utilização dessa região do espectro no presente trabalho não deve ser interpretada simplesmente como consequência de uma classificação internacional de banda ISM, mas como uma aplicação de radiofrequência submetida às condições regulatórias brasileiras para equipamentos de baixa potência.
+A modulação define como a informação é transportada; código fixo designa um padrão lógico reproduzível entre acionamentos equivalentes. A repetibilidade permite cadastrar um comando e reconhecê-lo em recepções posteriores mesmo quando durações medidas apresentam pequenas variações. Neste trabalho, essa propriedade associa os botões do controle às ações do alvo Matter. A interpretação do formato é previamente delimitada no firmware; cadastrar novos valores não equivale a descobrir automaticamente outros protocolos.
 
-A frequência de 433,92 MHz aparece com frequência em equipamentos comerciais destinados a aplicações de curto alcance. Entretanto, a frequência efetivamente observada em um equipamento real pode apresentar pequenos desvios em relação ao valor nominal em função das características do transmissor, do oscilador utilizado e das tolerâncias de fabricação. A caracterização experimental desse comportamento constitui, portanto, parte relevante da avaliação de um sistema destinado a receber e retransmitir sinais de dispositivos comerciais.
+Uma transmissão reproduzível também pode ser capturada e reutilizada sem autorização. Os mecanismos de segurança da comunicação Matter não acrescentam autenticação criptográfica à entrada RF legada \cite{Ghanem2022}. Sistemas de código rolante modificam os valores transmitidos entre acionamentos; sua implementação não integra o protótipo e permanece como tema de trabalho futuro.
 
-\section{Sistemas de radiofrequência em 433 MHz aplicados à automação residencial}
-\label{sistemas_433mhz_automacao}
+\section{Interoperabilidade e protocolo Matter}
 
-Sistemas de comunicação na região de 433 MHz são utilizados em aplicações nas quais pequenas quantidades de informação precisam ser transmitidas sem fio com baixa complexidade de hardware. \cite{DavidAlandeOliveiraFerreira2018} avaliaram módulos de RF em 433 MHz empregados em um protótipo de monitoramento residencial, considerando aspectos como transmissão, perdas de sinal e viabilidade de utilização em dispositivos relacionados à Internet das Coisas. \cite{Ouldzira2019} também demonstraram a utilização de comunicação em 433 MHz em um sistema de monitoramento remoto baseado em dispositivos embarcados.
+Equipamentos residenciais de diferentes gerações podem utilizar interfaces incompatíveis entre si \cite{Belli2024,Mota2024}. O Matter oferece um modelo de aplicação comum sobre IP. Nesse modelo, um nó contém endpoints, que agrupam clusters, atributos, comandos e eventos. O cluster OnOff define comandos para solicitar os estados ligado e desligado, além do atributo que representa esse estado \cite{MatterSpecification2024,MatterOnOff2022}.
 
-Em aplicações residenciais, a informação transmitida geralmente corresponde a eventos ou estados relativamente simples, como o acionamento de um botão, a abertura de um sensor ou a solicitação de mudança de estado de um atuador. Essa característica possibilita a utilização de taxas de transmissão reduzidas e de técnicas de modulação relativamente simples.
+Um cliente de cluster inicia uma solicitação; um servidor a processa. Isso distingue o comando enviado pelo gateway, a resposta da interação Matter e a atuação física do alvo. Uma resposta de sucesso não mede o instante de mudança do LED. Neste protótipo, o gateway é cliente OnOff e o segundo ESP32 é servidor; o LED permite observar a ação solicitada.
 
-O alcance efetivamente obtido por um sistema de 433 MHz, entretanto, não depende apenas da frequência utilizada. Potência transmitida, sensibilidade do receptor, ganho e orientação das antenas, obstáculos, interferências, largura de banda e características construtivas do ambiente influenciam diretamente o enlace. Dessa forma, valores de alcance encontrados na literatura ou especificados por fabricantes não devem ser tratados como propriedades universais da faixa de 433 MHz, sendo necessária a caracterização das condições específicas de cada aplicação \cite{DavidAlandeOliveiraFerreira2018}.
+O Matter utiliza IPv6 e pode operar sobre Wi-Fi, Ethernet e Thread \cite{MatterSpecification2024}. O Bluetooth Low Energy pode ser empregado em determinadas formas de comissionamento, mas não foi a via usada para inserir os dois nós desta bancada na rede operacional.
 
-Outra característica relevante dos dispositivos legados é que muitos deles foram projetados para executar uma função específica entre um transmissor e um receptor, sem a preocupação de integrar-se a uma rede doméstica IP. Consequentemente, mesmo quando continuam funcionais, esses equipamentos não possuem mecanismos nativos para serem descobertos ou controlados por plataformas modernas de automação residencial.
+\subsection{Comissionamento e operação dos nós Matter}
 
+O commissioner inclui administrativamente um dispositivo em uma \textit{fabric}. O processo envolve autenticação inicial, atestação e instalação de credenciais operacionais; sessões operacionais autenticadas são tratadas pela pilha Matter \cite{MatterSpecification2024}. O ensaio funcional deste trabalho não auditou esses mecanismos criptográficos.
 
-\section{Modulação digital em sistemas de baixa potência}
-\label{modulacao_digital_baixa_potencia}
+Na bancada, os dois ESP32 já estavam conectados ao Wi-Fi antes do comissionamento \textit{on-network} por IP com o \textit{chip-tool} \cite{EspressifMatterFAQ}. Depois da inclusão na mesma fabric, uma lista de controle de acesso (ACL) no alvo autorizou o gateway a invocar OnOff, enquanto um binding no gateway identificou o nó e o endpoint de destino \cite{MatterAccessControl,EspressifLightSwitch}. Essas configurações são distintas do cadastro dos códigos RF. Durante a operação, o \textit{chip-tool} não precisa intermediar cada pressão do controle.
 
-A modulação é o processo pelo qual uma característica de uma onda portadora é alterada de acordo com a informação a ser transmitida. Em sistemas digitais de baixa complexidade, técnicas baseadas na variação da amplitude são comuns devido à simplicidade do transmissor e do receptor.
+A Tabela~\ref{tab:preparacao-matter} separa preparação, operação e verificação, evitando atribuir ao cadastro RF a função de comissionamento.
 
-Entre essas técnicas encontram-se o \textit{Amplitude Shift Keying} (ASK) e o \textit{On-Off Keying} (OOK), utilizados em diferentes aplicações de radiofrequência na região de 433 MHz \cite{DavidAlandeOliveiraFerreira2018,Li2015}.
+\begin{table}[htbp]
+\centering\small
+\caption{Etapas de preparação e operação da bancada Matter}\label{tab:preparacao-matter}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} X X}
+\hline
+Etapa & Finalidade & Aplicação na bancada \\
+\hline
+Modelo & Definir cliente e servidor do cluster & Gateway cliente OnOff; alvo servidor com LED \\
+Rede e fabric & Conectar e comissionar os nós & Wi-Fi e \textit{chip-tool} \textit{on-network} \\
+ACL e binding & Autorizar e indicar destino & ACL no alvo; binding no gateway \\
+Cadastro RF & Associar entradas a funções & A→On e B→Off em NVS \\
+Operação & Solicitar ação ao alvo & Gateway envia On ou Off pela rede local \\
+Verificação & Distinguir os resultados & Registros da interação e observação do LED \\
+\hline
+\end{tabularx}
+\fonteproprioautor
+\end{table}
 
+\subsection{Gateway de comandos e distinção em relação à Matter Bridge}
 
-\subsection{Amplitude Shift Keying (ASK)}
-\label{ask}
-
-No chaveamento por deslocamento de amplitude, ou ASK, diferentes valores de amplitude da portadora são empregados para representar símbolos digitais. A frequência nominal da portadora permanece essencialmente constante durante a transmissão, enquanto sua amplitude é modificada de acordo com a informação transmitida.
-
-A simplicidade dessa abordagem permite a construção de transmissores de baixo custo e baixa complexidade. Entretanto, como a informação está associada à amplitude recebida, variações provocadas pelo canal, por interferência ou por ruído também podem influenciar o processo de detecção.
-
-Em aplicações como as estudadas neste trabalho, a importância da ASK está principalmente em constituir a família de modulações à qual pertence a OOK, técnica particularmente comum em transmissores simples de baixa potência.
-
-\subsection{On-Off Keying (OOK)}
-\label{ook}
-
-A modulação OOK pode ser compreendida como um caso particular de ASK no qual os símbolos são representados pela presença ou ausência da portadora. Assim, durante determinados intervalos a portadora é transmitida e, durante outros, sua transmissão é interrompida ou significativamente reduzida.
-
-Essa característica simplifica a implementação do transmissor e pode reduzir o consumo energético, razão pela qual a técnica é utilizada em diferentes aplicações alimentadas por bateria. \cite{Li2015}, por exemplo, apresentam um transmissor de baixa potência em 433 MHz baseado em OOK destinado a um sistema de monitoramento de pressão de pneus.
-
-Para a recepção de comandos digitais, a informação relevante pode ser obtida a partir da sequência temporal de intervalos em que a portadora está presente e ausente. Diferentes durações de pulsos e espaços podem representar símbolos distintos, sincronização, preâmbulos ou separação entre quadros.
-
-Esse comportamento é particularmente relevante para o gateway desenvolvido neste trabalho, pois permite que o sinal demodulado seja analisado no domínio do tempo, possibilitando o reconhecimento de sequências previamente cadastradas sem que seja necessário reproduzir toda a cadeia analógica utilizada originalmente pelo controle remoto.
-
-\section{Código fixo em sistemas RF legados}
-\label{codigo_fixo}
-
-A modulação determina como os símbolos são transportados pela onda de radiofrequência, mas não define, por si só, o significado do conteúdo transmitido. Sobre a modulação existe uma estrutura lógica que estabelece os padrões correspondentes a identificadores, funções e comandos.
-
-Nos sistemas denominados de código fixo, uma determinada função é associada a um padrão lógico que permanece invariável entre acionamentos equivalentes. Dessa forma, quando o mesmo comando é solicitado repetidamente, o receptor espera reconhecer novamente o mesmo código ou uma representação logicamente equivalente dele.
-
-\cite{Ghanem2022}, ao analisar sistemas de acionamento remoto, descreve uma geração de controles baseada em código fixo na qual o transmissor envia um código previamente definido e o receptor executa a operação quando reconhece esse valor. Em implementações desse tipo, a ausência de um elemento variável associado a cada nova transmissão permite que uma mensagem válida seja observada e posteriormente reproduzida.
-
-\subsection{Repetibilidade e identificação dos comandos}
-\label{repetibilidade_identificacao_comandos}
-
-Para a proposta deste trabalho, a repetibilidade é uma característica fundamental. Um gateway pode observar uma transmissão durante uma etapa de configuração, armazenar sua representação e associá-la a uma determinada função, por exemplo, ligar ou desligar um equipamento.
-
-Posteriormente, uma nova transmissão recebida pode ser comparada com os padrões previamente cadastrados. Se houver correspondência, o gateway pode relacionar o sinal recebido ao dispositivo e à função configurados pelo usuário.
-
-No fluxo inverso, a existência de um comando reproduzível possibilita que o gateway gere novamente a sequência correspondente quando uma ação for solicitada pelo ecossistema Matter. Essa propriedade permite investigar, no mesmo protótipo, tanto a integração no sentido RF–Matter quanto no sentido Matter–RF.
-
-A expressão “código fixo” não implica necessariamente que todas as amostras analógicas capturadas sejam numericamente idênticas. Pequenas variações temporais, ruído e tolerâncias dos componentes podem estar presentes. O caráter fixo refere-se à informação ou ao padrão lógico associado ao comando, que deve permanecer suficientemente estável para que o receptor o reconheça de forma repetitiva.
-
-\subsection{Limitações de segurança do código fixo}
-\label{limitacoes_seguranca_codigo_fixo}
-
-A mesma característica que facilita a identificação e a reprodução de comandos também constitui uma limitação de segurança. Se uma transmissão válida puder ser capturada por um terceiro e reutilizada posteriormente, o sistema torna-se suscetível a ataques de repetição, ou replay attacks \cite{Ghanem2022}.
-
-Por essa razão, o objetivo deste trabalho não é aumentar a segurança criptográfica de dispositivos baseados em código fixo. O foco consiste em investigar sua interoperabilidade com plataformas modernas de automação. A utilização da solução em funções que envolvam controle de acesso ou outros requisitos elevados de segurança deve considerar essa limitação inerente à tecnologia utilizada pelo dispositivo legado.
-
-Essa distinção é importante porque a integração de um dispositivo antigo ao Matter não modifica automaticamente as propriedades de segurança de sua interface de radiofrequência. A comunicação no lado Matter pode empregar mecanismos modernos de autenticação e criptografia, enquanto o enlace legado em 433 MHz continua sujeito às características do protocolo original.
-
-
-\subsection{Código rolante como abordagem alternativa}
-\label{codigo_rolante_alternativa}
-
-Sistemas de código rolante, ou rolling code, surgem como alternativa à repetibilidade do código fixo. Nesse tipo de sistema, a informação transmitida é modificada entre acionamentos sucessivos e o receptor mantém mecanismos que permitem verificar se o código recebido pertence a uma sequência válida.
-
-\cite{Ghanem2022} descreve sistemas nos quais transmissor e receptor mantêm informações de estado relacionadas à geração e à validação dos códigos. A alteração da transmissão a cada acionamento dificulta um ataque de repetição simples, pois uma mensagem anteriormente válida não deve ser aceita indefinidamente pelo receptor.
-
-Entretanto, código rolante não corresponde a um único protocolo universal. Diferentes fabricantes e famílias de dispositivos podem utilizar algoritmos, estruturas de quadro e mecanismos de sincronização distintos. Consequentemente, implementar transmissão compatível com esses sistemas pode exigir conhecimento específico do protocolo, do algoritmo utilizado e do estado mantido entre transmissor e receptor.
-
-Por esse motivo, embora o código rolante seja relevante no contexto dos sistemas RF em 433 MHz e deva ser considerado ao discutir segurança, sua implementação não integra o escopo deste trabalho. A investigação de diferentes tecnologias de código rolante e de possibilidades para sua integração em ambientes residenciais é reservada para trabalhos futuros.
-
-
-\section{Interoperabilidade na automação residencial}
-\label{interoperabilidade_automacao_residencial}
-
-A expansão da automação residencial ocorreu por meio de diferentes fabricantes, tecnologias de comunicação e ecossistemas de software. Como consequência, dispositivos que desempenham funções semelhantes podem empregar protocolos e interfaces incompatíveis entre si.
-
-\cite{Belli2024} identificam a interoperabilidade como uma das questões centrais tratadas pelo Matter. \cite{Mota2024} também destacam que a diversidade de fabricantes, protocolos e ecossistemas constitui uma barreira à experiência integrada em casas inteligentes.
-
-Esse problema é particularmente evidente no caso dos dispositivos legados. Um controle ou sensor RF pode continuar executando corretamente sua função original, porém sua interface foi desenvolvida para comunicação com um receptor específico e não para participar diretamente de uma rede IP ou de um modelo comum de dispositivos.
-
-Uma possível abordagem para tratar essa incompatibilidade é utilizar um elemento intermediário que conheça as duas interfaces. No lado legado, esse elemento recebe e transmite os sinais utilizados pelo dispositivo original. No lado moderno, apresenta essas funcionalidades segundo um protocolo padronizado. É nesse contexto que se insere o gateway proposto neste trabalho.
-
-
-\section{Protocolo Matter}
-\label{protocolo_matter}
-
-O Matter é um padrão de conectividade desenvolvido pela Connectivity Standards Alliance com o objetivo de aumentar a interoperabilidade entre dispositivos de automação residencial pertencentes a diferentes fabricantes e ecossistemas. O padrão estabelece uma camada de aplicação comum e um modelo padronizado para representar funcionalidades dos dispositivos \cite{Belli2024}.
-
-A utilização de uma arquitetura baseada em IP permite que o Matter opere sobre diferentes tecnologias de conectividade mantendo uma camada de aplicação comum. Essa característica diferencia o problema tratado pelo Matter da simples escolha de uma tecnologia física de comunicação: seu objetivo é estabelecer uma forma comum de descoberta, configuração e interação entre dispositivos compatíveis.
-
-\subsection{Modelo de dados}
-\label{modelo_dados}
-
-No Matter, as funcionalidades de um dispositivo são organizadas segundo um modelo de dados estruturado. Um dispositivo é representado por pontos de extremidade, ou endpoints, aos quais são associados tipos de dispositivo e clusters.
-
-Os clusters agrupam atributos, comandos e eventos relacionados a uma determinada funcionalidade. Um dispositivo de iluminação, por exemplo, pode apresentar funcionalidades relacionadas ao estado de ligar e desligar, enquanto outros tipos de dispositivos empregam conjuntos diferentes de clusters.
-
-Esse modelo permite que controladores compatíveis com Matter interpretem dispositivos de diferentes fabricantes utilizando uma representação comum, reduzindo a necessidade de interfaces proprietárias específicas para cada equipamento \cite{Belli2024, Mota2024}.
-
-
-\subsection{Tecnologias de rede utilizadas pelo Matter}
-\label{tecnologias_rede_matter}
-
-O Matter utiliza IPv6 como base de sua comunicação em rede e pode operar sobre tecnologias IP como Wi-Fi, Ethernet e Thread. Essas tecnologias atendem a requisitos diferentes de conectividade.
-
-O Wi-Fi é adequado a dispositivos que já dispõem de alimentação suficiente e conectividade com uma rede local sem fio. A Ethernet fornece comunicação IP por meio cabeado. O Thread, por sua vez, utiliza IEEE 802.15.4 e foi projetado para redes em malha de baixa potência, sendo adequado a dispositivos com restrições energéticas \cite{Belli2024}.
-
-O Bluetooth Low Energy também participa do ecossistema Matter, especialmente no processo de comissionamento de determinados dispositivos, mas não constitui o transporte IP principal utilizado por esses equipamentos durante sua operação normal.
-
-A coexistência dessas tecnologias é possível porque a interoperabilidade do Matter ocorre acima das camadas física e de enlace. Assim, dois dispositivos Matter podem compartilhar um mesmo modelo de aplicação mesmo utilizando formas distintas de acesso à rede.
-
-\subsection{Ponte Matter}
-\label{ponte_matter}
-
-A existência de um modelo padronizado não significa que dispositivos desenvolvidos anteriormente possam executar Matter diretamente. Equipamentos baseados em protocolos externos ao padrão necessitam de um elemento de integração.
-
-O conceito de ponte Matter, ou \textit{Matter Bridge}, permite representar dispositivos que utilizam outras tecnologias dentro de um ecossistema Matter. A ponte constitui um nó Matter conectado à rede IP e mantém, simultaneamente, uma interface com os dispositivos pertencentes ao protocolo legado.
-
-Em vez de transformar fisicamente cada dispositivo legado em um novo nó Matter independente, a ponte os representa por meio de pontos de extremidade associados aos tipos de dispositivo e clusters apropriados. Dessa forma, um controlador Matter pode interagir com as funcionalidades expostas pela ponte utilizando o modelo padronizado do protocolo, enquanto a conversão para a tecnologia legada é realizada internamente pelo gateway \cite{Belli2024,Mota2024}.
-
-Essa arquitetura apresenta correspondência direta com o problema deste trabalho. O gateway permanece conectado à rede doméstica como um dispositivo Matter e, no lado de radiofrequência, recebe e transmite os comandos utilizados pelos equipamentos de código fixo em 433 MHz.
-
+Uma \textit{Matter Bridge} representa dispositivos de outra tecnologia por endpoints do próprio nó de ponte \cite{EspressifMatterBridge}. O protótipo deste trabalho adota outro arranjo: o controle RF fornece uma entrada para um cliente OnOff que solicita ações a um servidor Matter remoto. O cadastro dos botões não cria dispositivos \textit{bridged} nem transforma o controle em nó Matter independente.
 
 \section{Plataforma esp-matter}
-\label{plataforma_esp-matter}
 
-A Espressif Systems disponibiliza a plataforma esp-matter para o desenvolvimento de dispositivos Matter utilizando microcontroladores de sua família. O framework é integrado ao ESP-IDF e construído sobre a implementação aberta do Matter, fornecendo APIs, exemplos e recursos destinados ao desenvolvimento de dispositivos e pontes compatíveis com o padrão.
-
-\cite{Mota2024} demonstram experimentalmente a implementação de um dispositivo Matter utilizando uma plataforma ESP32 e as ferramentas da Espressif, evidenciando a aplicação prática desse ecossistema no desenvolvimento de dispositivos para automação residencial.
-
-A plataforma esp-matter oferece mecanismos para criação do modelo de dados, definição de pontos de extremidade e clusters, comissionamento e integração com a conectividade IP do microcontrolador. A documentação da Espressif também disponibiliza exemplos específicos de pontes destinadas à integração de tecnologias não Matter.
-
-A disponibilidade desse ecossistema de desenvolvimento constitui um dos elementos que tornam a família ESP32 adequada para a implementação da solução proposta. Entretanto, a escolha específica do microcontrolador utilizado no protótipo, assim como sua comparação com alternativas e a justificativa da seleção do transceptor CC1101, são apresentadas no capítulo de metodologia e desenvolvimento, no qual podem ser avaliadas segundo os requisitos de engenharia estabelecidos para o projeto.
-
-
-
-% \section{Quadros}\label{sec:quadros}
-
-
-% Um quadro é formado por linhas horizontais e verticais, sendo fechado em todas as suas extremidades e, geralmente, é utilizado para expressar dados qualitativos. Verifique um exemplo de utilização no \autoref{quadro:exemplo}.
-
-
-% \begin{quadro}[htb]
-% \caption{Exemplo de quadro}\label{quadro:exemplo}
-% \begin{tabular}{|l|r|r|r|}
-%     \hline
-%     \textbf{Pessoa} & \textbf{Idade} & \textbf{Peso} & \textbf{Altura} \\ \hline
-%     Marcos & 26    & 68   & 178    \\ \hline
-%     Ivone  & 22    & 57   & 162    \\ \hline
-%     ...    & ...   & ...  & ...    \\ \hline
-%     Sueli  & 40    & 65   & 153    \\ \hline
-% \end{tabular}
-% \fonteproprioautor
-% \end{quadro}
-
-% No \autoref{quadro:docentes} são listados os docentes do curso.
-
-% \begin{quadro}[htb]
-%     \centering
-%     \caption{Listagem dos docentes do curso}\label{quadro:docentes}
-%     \footnotesize
-%     \begin{tabular}{|l|l|l|}
-%     \hline
-%     \textbf{Docente} & \textbf{Formação acadêmica}    & \textbf{UCs}                               \\ \hline
-%     Fulano de tal    & Engenharia de Telecomunicações & Antenas, Radiotransmissão, Circuitos de RF \\ \hline
-%     Nononono         & Ciências da Computação         & Programação, Sistemas Distribuídos         \\ \hline
-%     Sicrano          & Engenharia Elétrica            & Análise de Circuitos, Sinais e Sistemas    \\ \hline
-%     \end{tabular}
-%     \fonteproprioautor
-% \end{quadro}
-
-
-% \section{Tabelas}\label{sec:tabelas}
-
-% De acordo com \citeonline{ibge1993}, tabelas são ilustrações com dados estatísticos numéricos. A moldura de uma tabela não deve ter traços verticais que a delimitem à esquerda e à direita. Quando houver necessidade de se destacar parte do cabeçalho ou parte dos dados numéricos estes devem ser estruturados com um ou mais traços verticais paralelos adicionais. Linhas horizontais só se admitem no cabeçalho e no rodapé.
-
-% Tabelas não devem figurar dados em branco. Assim, em um tabela:
-
-% \begin{itemize}
-%     \item Traço indica dado inexistente;
-%     \item Reticências indicam dado desconhecido;
-%     \item Zero deve ser usado quando o dado for menor que a metade da unidade adotada para a expressão do dado.
-% \end{itemize}
-
-% As tabelas devem ser citadas no texto, inseridas o mais próximo possível do trecho a que se referem e padronizadas segundo as Normas de Apresentação Tabular do IBGE. Os números sempre devem ser alinhados à direita, veja um exemplo na \autoref{tab:publicacoes}.
-
-% \begin{table}[htb]
-%     \ABNTEXfontereduzida
-%     \centering
-%     \caption{Produção dos docentes do curso}
-%     \label{tab:publicacoes}
-%     \begin{tabular}{p{3.3cm} r r R{2cm}}\toprule
-%         Produto científico & \multicolumn{2}{c}{Período} &  \\ \cmidrule{2-3}
-%                    & 2000-2010 & 2010-2020 & Total \\ \midrule
-%         Artigo nacional & 10 & 20 & 30 \\
-%         Artigo internacional & 5 & 5 & 10 \\
-%         Orientações de TCC & 30 & 40 & 70 \\ \midrule
-%         Total & 45 & 65 & 110 \\
-
-%         \bottomrule
-%     \end{tabular}
-%     \fonteproprioautor
-% \end{table}
-
-
-
-% \section{Figuras}\label{sec:figuras}
-
-% As figuras são bastante úteis para ajudar expressar o funcionamento, modelo, etc. de alguma parte de seu trabalho. O \textit{Inkscape}\footnote{\url{https://inkscape.org/pt-br}.} é um \textit{software} livre para criação de desenhos vetoriais e que permite exportar os desenhos para os formatos PDF, PNG etc. O \textit{site} \url{https://diagrams.net} também uma boa opção para criar figuras.
-
-% A inclusão de figuras no texto necessita que algumas regras sejam atendidas. São essas:
-
-% \begin{itemize}
-% 	\item As figuras deverão ser de alta qualidade;
-% 	\begin{itemize}
-% 		\item Evite colocar fotos e outras figuras complexas;
-% 		\item Opte por figuras simples e que realmente expressem algo, mesmo quando impressas em preto e branco;
-% 	\end{itemize}
-% 	\item Em \LaTeX~as figuras deverão estar nos formatos: \texttt{PDF}, \texttt{JPG} ou \texttt{PNG};
-% 	\item Toda figura deverá possuir uma legenda;
-% 	\item Toda figura deverá ser referenciada em alguma parte do texto.
-% \end{itemize}
-
-% A \autoref{fig:escrita} foi inserida no texto para mostrar como fazer tal inserção em \LaTeX. Vale lembrar que toda figura inserida deverá ser, em algum momento, referenciada no texto.
-
-% \begin{figure}[ht]
-% 	\centering
-% 	\caption{Uma pessoa escrevendo sua monografia}\label{fig:escrita}
-% 	\includegraphics[width=5cm]{figuras/man}
-%     \fonte{\citeonline{openclipart}}
-% \end{figure}
-
-
-% \subsection{Mascotes}\label{sec:mascotes}
-
-
-% A \autoref{fig:mascotes} ilustra uma forma de incluir duas figuras, lado a lado, usando o pacote \texttt{subcaption}. A \autoref{fig:mascote1} ilustra o mascote do \LaTeX~estudando. Já na \autoref{fig:mascote2} o mascote aparece apresentando algum assunto.
-
-% \begin{figure}[ht]
-% 	\centering
-% 	\caption{O mascote do~\LaTeX~em diferentes poses}\label{fig:mascotes}
-
-% 	\begin{subfigure}[t]{.4\textwidth}
-%         \centering
-%         \includegraphics[width=\textwidth]{figuras/lion.pdf}
-%         \caption{O mascote estudando}\label{fig:mascote1}
-%     \end{subfigure}
-%     \begin{subfigure}[t]{.4\textwidth}
-%         \centering
-%         \includegraphics[width=\textwidth]{figuras/latex_lion.pdf}
-%         \caption{O mascote ensinando}\label{fig:mascote2}
-%     \end{subfigure}
-% \end{figure}
+A plataforma esp-matter integra a implementação aberta do Matter às ferramentas do ESP-IDF \cite{EspressifMatterIntro}. O exemplo oficial \textit{light\_switch} serviu de referência para a interação do cliente OnOff com o alvo vinculado \cite{EspressifLightSwitch}.

@@ -1,0 +1,12 @@
+Command: ninja all
+[1/9] Performing build step for 'bootloader'
+[1/1] cd /home/luan.barros/esp/esp-matter/examples/rf_target_led/build/bootloader && /home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python /home/luan.barros/esp-idf/components/partition_table/check_sizes.py --offset 0xc000 bootloader 0x1000 /home/luan.barros/esp/esp-matter/examples/rf_target_led/build/bootloader/bootloader.bin
+Bootloader binary size 0x65f0 bytes. 0x4a10 bytes (42%) free.
+[2/9] No install step for 'bootloader'
+[3/9] Completed 'bootloader'
+[4/9] Performing build step for 'chip_gn'
+ninja: no work to do.
+[5/7] No install step for 'chip_gn'
+[6/7] Completed 'chip_gn'
+[7/7] cd /home/luan.barros/esp/esp-matter/examples/rf_target_led/build && /home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python /home/luan.barros/esp-idf/components/partition_table/check_sizes.py --offset 0xc000 partition --type app /home/luan.barros/esp/esp-matter/examples/rf_target_led/build/partition_table/partition-table.bin /home/luan.barros/esp/esp-matter/examples/rf_target_led/build/light_switch.bin
+light_switch.bin binary size 0x16bcb0 bytes. Smallest app partition is 0x3e0000 bytes. 0x274350 bytes (63%) free.

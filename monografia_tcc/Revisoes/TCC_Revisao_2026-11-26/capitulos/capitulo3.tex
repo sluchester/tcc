@@ -1,0 +1,105 @@
+\chapter{Metodologia}\label{cap:metodologia}
+
+O desenvolvimento foi organizado em etapas incrementais para permitir a verificação isolada dos subsistemas. A comunicação SPI e a recepção RF foram examinadas antes da integração com o cliente Matter. No domínio Matter, o alvo com LED foi comissionado e comandado independentemente da entrada RF. Em seguida, foram configurados binding e permissões de acesso, testados os comandos locais do gateway e integrado o reconhecimento do controle. A Figura~\ref{fig:fluxo-metodologia} sintetiza essa sequência.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=0.22cm, every node/.style={font=\small}, etapa/.style={draw, rounded corners, align=center, text width=10.5cm, minimum height=0.52cm, inner sep=3pt}, fluxo/.style={-{Latex[length=2mm]}, thick}]
+\node[etapa] (a) {Definir requisitos e montar ESP32 e CC1101};
+\node[etapa, below=of a] (b) {Verificar SPI, recepção RF e códigos do controle};
+\node[etapa, below=of b] (c) {Implementar decodificação e cadastro persistente};
+\node[etapa, below=of c] (d) {Comissionar alvo; configurar ACL e binding};
+\node[etapa, below=of d] (e) {Testar Matter isoladamente e integrar RF→Matter};
+\node[etapa, below=of e] (f) {Verificar LED e registrar ensaios por distância};
+\draw[fluxo] (a)--(b); \draw[fluxo] (b)--(c); \draw[fluxo] (c)--(d); \draw[fluxo] (d)--(e); \draw[fluxo] (e)--(f);
+\end{tikzpicture}
+\caption{Etapas do desenvolvimento e da verificação funcional}\label{fig:fluxo-metodologia}
+\fonteproprioautor
+\end{figure}
+
+A avaliação distingue o reconhecimento de uma pressão válida pelo gateway, o resultado da interação Matter e o estado físico observado no LED do alvo. Uma resposta de software não é tratada como medida do instante de atuação física. Também foram considerados cadastro, exclusão e recuperação dos valores após reinicialização, conforme os registros disponíveis. Esses procedimentos não medem perda de quadros RF nem latência física ponta a ponta.
+
+As conclusões foram classificadas conforme sua origem: o fonte recuperado descreve a lógica implementada; registros de console e capturas mostram eventos de execução; a observação visual do LED e as contagens por distância foram informadas pelo autor. Um trecho de código, por si, não comprova sua execução em cada tentativa. Os registros históricos não receberam um identificador comum que permita parear automaticamente pressão RF, interação Matter e estado do LED. Os arquivos de evidência citados no texto são identificados na matriz de rastreabilidade entregue junto desta revisão.
+
+Nos ensaios informados pelo autor, o controle ficou a 1, 3 e 5 m do gateway. Em cada distância foram realizadas 50 tentativas. Uma tentativa foi classificada como sucesso funcional quando o estado observado do LED correspondeu à função solicitada. A taxa observada por distância é a razão entre sucessos e tentativas nessa condição. Pressões sucessivas do mesmo botão foram examinadas separadamente como verificação qualitativa da manutenção do estado comandado. A distribuição entre A e B e as condições ambientais desses ensaios ainda precisam ser documentadas para permitir reprodução completa.
+
+\section{Requisitos e critérios de projeto}
+
+Os componentes foram escolhidos para receber o controle na região de 433 MHz, interpretar os dados demodulados, manter dois códigos cadastrados e solicitar ações a um alvo Matter. A Tabela~\ref{tab:requisitos-hardware} associa essas necessidades aos componentes e às fontes técnicas. As características do rádio e do módulo constam das fichas dos fabricantes; o cadastro, o alvo e a validação são partes da implementação deste trabalho \cite{TexasCC1101,TexasDN022,EspressifWroom32,EspressifNVS,EspressifLightSwitch}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Requisitos usados na seleção dos componentes}\label{tab:requisitos-hardware}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} X X}
+\hline
+Requisito & Aplicação no protótipo & Suporte \\
+\hline
+Rede IP e Matter & Solicitar On/Off ao alvo & ESP32 e esp-matter \\
+SPI & Configurar e consultar o rádio & ESP32 e CC1101 \\
+Recepção em 433 MHz & Receber o controle selecionado & CC1101 \\
+ASK/OOK e saída digital & Observar o sinal demodulado & CC1101 e nota DN022 \\
+Temporização & Capturar transições para decodificação & GPIO e firmware autoral \\
+Persistência & Manter A/B após reinicialização & NVS do ESP-IDF \\
+Cadastro local & Alterar os códigos sem recompilar & Console; configurador USB adicional \\
+Alvo observável & Verificar a ação solicitada & Segundo ESP32 com LED \\
+\hline
+\end{tabularx}
+\fonteproprioautor
+\end{table}
+
+\section{Componentes e controle selecionado}
+
+\subsection{Placa com ESP32-WROOM-32}
+
+O gateway utiliza uma placa de desenvolvimento com módulo ESP32-WROOM-32. O módulo disponibiliza processamento, Wi-Fi, SPI e GPIOs empregados respectivamente na lógica do gateway, na comunicação Matter, na configuração do CC1101 e na captura das transições digitais \cite{EspressifWroom32}. A ficha técnica descreve o módulo, não identifica por si só o modelo comercial da placa montada.
+
+\subsection{Transceptor CC1101}
+
+O CC1101 foi selecionado por permitir recepção na região do controle, configuração de ASK/OOK e acesso digital ao sinal demodulado por uma saída GDO no modo serial assíncrono \cite{TexasCC1101,TexasDN022}. Embora o componente também possa transmitir, o fluxo integrado deste trabalho utiliza somente a recepção. A configuração é realizada por SPI; a interpretação temporal do sinal e a decisão de comando pertencem ao firmware do ESP32. Não foram apresentados resultados calibrados de RSSI, sensibilidade ou potência transmitida.
+
+\subsection{Escolha do controle da família EV1527}
+
+A frequência de 433~MHz, por si, não define a codificação de um controle: transmissores na mesma faixa podem diferir na representação dos símbolos, na temporização, na sincronização e na organização de endereço e comando. Para delimitar um primeiro ensaio reproduzível, foram consideradas as famílias EV1527 e PT2262, ambas citadas entre os circuitos compatíveis com a biblioteca rc-switch \cite{RCSwitch264}. A ficha do EV1527 descreve um identificador de 20 bits e até quatro entradas de dados, enquanto a do PT2262 descreve posições de endereço trivalentes e até seis entradas de dados \cite{SilvanEV1527,PrincetonPT2262}. Trata-se de formatos distintos; a expressão \textit{learning code} associada ao EV1527 indica que o receptor pode aprender um identificador estável, não que o transmissor implemente código rolante.
+
+A escolha da família EV1527 combinou adequação ao experimento e disponibilidade documental. Um controle de dois botões permite associar duas mensagens diferentes a On e Off sem introduzir outras funções na avaliação. Na amostra de documentação brasileira consultada, o manual do sensor de porta e janela SPJRF da NovaDigital declara 433~MHz/EV1527, e o manual do receptor TRX-200 da TEM declara compatibilidade com EV1527 entre os formatos aceitos \cite{NovaDigitalSPJRF,TEMTRX200}. Esses exemplos mostram que a família aparece em mais de uma categoria de produto, além do controle remoto. O catálogo da Vida de Silício também apresenta um conjunto SC2262/2272 como alternativa, mas informa que sua versão pode variar entre 315 e 433,92~MHz conforme o estoque \cite{VidaSilicio2262}. Essa amostra de catálogos e manuais orientou a seleção da bancada; não mede participação de mercado, volume de vendas ou abrangência nacional comparativa entre as famílias. A compatibilidade declarada de um receptor tampouco identifica o circuito integrado usado internamente nele.
+
+Foi utilizado um controle de dois botões comercializado como EV1527. O diagnóstico do exemplar ensaiado registrou mensagens de 24 bits, códigos diferentes para A e B e classificação como protocolo 1 pela rc-switch. Essa classificação identifica o perfil reconhecido pelo programa e não comprova qual circuito está fisicamente encapsulado no controle. O perfil capturado guiou o parser restrito da revisão ESP-IDF; o suporte da rc-switch a outras famílias não torna o gateway automaticamente compatível com elas. A frequência configurada no receptor não é uma medição independente da portadora do controle.
+
+\subsection{Alvo de ensaio}
+
+O alvo funcional é um segundo ESP32 com LED. Os nós foram conectados à mesma rede local e comissionados na fabric usada no ensaio. A observação do LED fornece um critério físico para a ação solicitada, distinto dos registros de recepção RF e da resposta Matter.
+
+O mapeamento lógico recuperado do firmware liga o CC1101 ao gateway por SCLK/GPIO18, SO/GPIO19, SI/GPIO23 e CSN/GPIO27. GDO2 chega ao GPIO25 para recepção; GDO0/GPIO26 permanece como entrada na revisão integrada. A alimentação prevista é 3,3~V e GND. No alvo, o programa aciona GPIO21. Esses dados reproduzem a configuração de software, mas a orientação física do módulo, a antena e a ligação efetiva do LED ainda dependem de fotografia e conferência da montagem. O resistor de 330~$\Omega$ citado no planejamento não foi confirmado fisicamente.
+
+\section{Arquitetura adotada}\label{sec:arquitetura}
+
+A arquitetura contém um controle transmissor, o CC1101 receptor, o ESP32 gateway e um ESP32 alvo com LED. O firmware reconhece A ou B e envia a solicitação On ou Off ao alvo. A Figura~\ref{fig:arquitetura-gateway} distingue o caminho de acionamento dos caminhos de configuração. A seta RF tem apenas o sentido do controle para o gateway; não há emissão RF no fluxo integrado.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=1cm, every node/.style={font=\footnotesize}, bloco/.style={draw, rounded corners, align=center, text width=2.35cm, minimum height=1.1cm, inner sep=2pt}, fluxo/.style={-{Latex[length=2mm]}, thick}]
+\node[bloco] (rf) {Controle RF\\botões A/B};
+\node[bloco, right=of rf] (cc) {CC1101\\recepção};
+\node[bloco, right=of cc] (esp) {ESP32 gateway\\cliente OnOff};
+\node[bloco, right=of esp] (alvo) {ESP32 alvo\\servidor e LED};
+\node[bloco, below=0.8cm of esp] (usb) {Console/USB\\cadastro};
+\node[bloco, below=0.8cm of alvo] (chip) {\textit{chip-tool}\\comissionamento};
+\draw[fluxo] (rf)--node[above] {RF} (cc);
+\draw[fluxo] (cc.north east) to[bend left=18] node[above] {GDO2} (esp.north west);
+\draw[fluxo] (esp.south west) to[bend left=18] node[below] {SPI} (cc.south east);
+\draw[fluxo] (esp)--(alvo);
+\draw[-{Latex[length=2mm]}, dashed] (usb)--(esp);
+\draw[-{Latex[length=2mm]}, dashed] (chip)--(alvo);
+\end{tikzpicture}
+\caption{Arquitetura operacional e caminhos de configuração}\label{fig:arquitetura-gateway}
+\fonteproprioautor
+\end{figure}
+
+No desenho, GDO2 fornece transições para captura, enquanto a interface SPI configura o transceptor; a seta do gateway para o alvo representa a solicitação Matter pela rede IP. O console USB permite cadastrar códigos. O \textit{chip-tool} prepara os nós e suas permissões, sem participar de cada pressão durante a operação normal.
+
+\section{Critérios de validação}
+
+O fluxo funcional é considerado bem-sucedido quando a função solicitada por uma tentativa corresponde ao estado observado no LED. O resultado de cada interação Matter e o registro da pressão reconhecida são evidências complementares. Um código desconhecido deve deixar de produzir solicitação On/Off na operação normal. A repetição do mesmo botão não precisa causar uma nova transição visível quando o LED já se encontra no estado solicitado; por isso, a observação A/A ou B/B é relatada qualitativamente, sem inferir perda ou supressão de mensagens.
+
+O procedimento de persistência compreende aprender e consultar os códigos, reiniciar e consultar novamente; depois, excluir, reiniciar e confirmar o desabilitamento, seguido de recadastro. A sequência efetivamente registrada e a versão do firmware devem ser arquivadas com os resultados. A instrumentação de latência ainda não produziu medidas físicas apresentadas nesta monografia.

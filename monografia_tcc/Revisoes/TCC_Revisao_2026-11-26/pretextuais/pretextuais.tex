@@ -1,0 +1,137 @@
+%-----------------------------------------------%
+% Folha de rosto
+% (o * indica que haverá a ficha bibliográfica)
+%-----------------------------------------------%
+% \imprimirfolhaderosto*
+\imprimirfolhaderosto
+%-----------------------------------------------%
+
+%-----------------------------------------------%
+% ficha bibliográfica
+%
+% Pegue com a Biblioteca do IFSC um PDF com a
+% ficha correta, salve o arquivo no diretório
+% deste projeto e descomente as linhas abaixo
+% \begin{fichacatalografica}
+%     \includepdf{ficha-catalografica.pdf}
+% \end{fichacatalografica}
+%-----------------------------------------------%
+
+%-----------------------------------------------%
+
+
+%-----------------------------------------------%
+% folha de aprovação
+%-----------------------------------------------%
+% \begin{folhadeaprovacao}
+
+%     \begin{center}
+%         {\ABNTEXchapterfont\large\imprimirautor}
+
+%         \vspace*{\fill}\vspace*{\fill}
+%         \begin{center}
+%             \ABNTEXchapterfont\Large\imprimirtitulo
+%         \end{center}
+%         \vspace*{\fill}
+
+%         \imprimirtextoaprovacao
+
+%         \vspace*{1cm}
+
+%         \imprimirlocal, 8 de agosto de 2024:
+
+%         \vspace*{\fill}
+%     \end{center}
+
+%     % Alterando o espaço para assinatura de 0.7cm para 1.5cm
+%     \setlength{\ABNTEXsignskip}{1.5cm}
+
+%     \assinatura{\textbf{\imprimirorientador} \\ Orientador\\Instituto Federal de Santa Catarina}
+%     \assinatura{\textbf{Professor Fulano, Dr.} \\ Instituto Federal de Santa Catarina }
+%     \assinatura{\textbf{Professora Fulana, Dra. } \\ Instituto Federal de Santa Catarina}
+%     % \assinatura{\textbf{Professor Beltrano, Dr.} \\ Instituto Z}
+
+%     \vspace*{1cm}
+
+% \end{folhadeaprovacao}
+%-----------------------------------------------%
+
+
+%-----------------------------------------------%
+% Dedicatória
+%-----------------------------------------------%
+% \begin{dedicatoria}
+%     \vspace*{\fill}
+%     \begin{flushright}
+%     \noindent
+%     \textit{ Este trabalho é dedicado às crianças adultas que,\\
+%     quando pequenas, sonharam em se tornar cientistas.}\vspace*{2cm}
+%     \end{flushright}
+%  \end{dedicatoria}
+
+%-----------------------------------------------%
+
+
+%-----------------------------------------------%
+% Agradecimentos
+%-----------------------------------------------%
+% \begin{agradecimentos}
+%     Os agradecimentos principais são direcionados à Gerald Weber, Miguel Frasson,
+%     Leslie H. Watter, Bruno Parente Lima, Flávio de Vasconcellos Corrêa, Otavio Real
+%     Salvador, Renato Machnievscz\footnote{Os nomes dos integrantes do primeiro
+%     projeto abn\TeX\ foram extraídos de
+%     \url{http://codigolivre.org.br/projects/abntex/}} e todos aqueles que
+%     contribuíram para que a produção de trabalhos acadêmicos conforme
+%     as normas ABNT com \LaTeX\ fosse possível.
+
+%     Agradecimentos especiais são direcionados ao Centro de Pesquisa em Arquitetura
+%     da Informação\footnote{\url{http://www.cpai.unb.br/}} da Universidade de
+%     Brasília (CPAI), ao grupo de usuários
+%     \emph{latex-br}\footnote{\url{http://groups.google.com/group/latex-br}} e aos
+%     novos voluntários do grupo
+%     \emph{\abnTeX}\footnote{\url{http://groups.google.com/group/abntex2} e
+%     \url{http://www.abntex.net.br/}}~que contribuíram e que ainda
+%     contribuirão para a evolução do \abnTeX.
+% \end{agradecimentos}
+%-----------------------------------------------%
+
+
+%-----------------------------------------------%
+% Epígrafe
+%-----------------------------------------------%
+% \begin{epigrafe}
+%     \vspace*{\fill}
+%     \begin{flushright}
+%         \textit{Sempre que te perguntarem se podes fazer um trabalho,\\
+%         respondas que sim e te ponhas em seguida a aprender como se faz.\\
+%         T. Roosevelt}
+%     \end{flushright}
+% \end{epigrafe}
+%-----------------------------------------------%
+
+
+%-----------------------------------------------%
+% Resumo e abstract
+%-----------------------------------------------%
+% ajusta o espaçamento dos parágrafos do resumo
+\setlength{\absparsep}{18pt}
+\begin{resumo}
+    
+    Este trabalho apresenta o desenvolvimento de um gateway que utiliza comandos de um controle remoto de código fixo na região de 433 MHz para acionar um dispositivo Matter na rede local. Um ESP32 e um CC1101 recebem o sinal de radiofrequência e reconhecem dois códigos cadastrados, associados às funções de ligar e desligar. Por meio da pilha esp-matter, o gateway solicita comandos OnOff a um segundo ESP32, cujo LED permite observar a atuação. O cadastro local pode ser alterado sem recompilar o firmware e utiliza armazenamento não volátil. O desenvolvimento compreendeu a verificação isolada de SPI, recepção RF e comunicação Matter, seguida da integração dos subsistemas. Segundo as contagens informadas pelo autor, as 50 tentativas realizadas em cada distância de 1, 3 e 5 m atenderam ao critério funcional observado, totalizando 150 sucessos em 150 tentativas; pressões sucessivas do mesmo botão mantiveram o estado comandado. O resultado restringe-se ao controle, à montagem e às condições ensaiadas. O fluxo implementado é RF→Matter.
+
+    \textbf{Palavras-chave}: Matter. Automação residencial. Radiofrequência. Código fixo. Gateway.
+\end{resumo}
+
+%-----------------------------------------------%
+\begin{resumo}[Abstract]
+\begin{otherlanguage*}{english}
+
+    This work presents the development of a gateway that uses commands from a fixed-code remote control operating in the 433 MHz region to actuate a Matter device on a local network. An ESP32 and a CC1101 receive the radio-frequency signal and recognize two registered codes assigned to predefined on and off functions. Using the esp-matter stack, the gateway sends OnOff requests to a second ESP32 whose LED provides an observable output. Local registration can be changed without recompiling the firmware and uses non-volatile storage. Development included isolated checks of SPI, RF reception, and Matter communication before subsystem integration. According to the counts reported by the author, all 50 attempts at each distance of 1, 3, and 5 m met the observed functional criterion, totaling 150 successes in 150 attempts; successive presses of the same button preserved the commanded state. The result is limited to the tested remote, assembly, and conditions. The implemented direction is RF-to-Matter.
+
+\vspace{\onelineskip}
+
+\noindent
+\textbf{Keywords}: Matter. Home automation. Radio frequency. Fixed code. Gateway.
+\end{otherlanguage*}
+\end{resumo}
+%-----------------------------------------------%

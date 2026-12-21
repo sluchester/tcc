@@ -1,0 +1,78 @@
+\chapter{Resultados e discussão}\label{cap:resultados}
+
+\section{Verificação isolada da interface SPI}
+
+A captura de tela N4 registra PARTNUM 0x00, VERSION 0x14 e o resumo \texttt{SPI\_TEST,attempts=1000,failures=0} do diagnóstico independente. As dez primeiras comparações individuais aparecem na imagem; as demais são representadas apenas pela contagem final emitida pelo programa. O código local configura SPI a 100~kHz, ao passo que a revisão integrada usa 1~MHz. O resultado sustenta a comunicação digital observada no diagnóstico, sem constituir teste de recepção RF ou de 1000 operações na configuração integrada. O relógio visível indica 3 de novembro às 15h39; ano e fuso do ensaio não são certificados pela imagem.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.87\textwidth]{evidencias/figura1-confirmacao-comunicacao-spi-cc1101.png}
+\caption{Captura do diagnóstico SPI: identificação, dez comparações visíveis e resumo de 1000 tentativas}\label{fig:spi-diagnostico}
+\par\smallskip\footnotesize Fonte: captura N4 preservada na base consolidada.
+\end{figure}
+
+\section{Caracterização digital do controle}
+
+O registro R1 do diagnóstico contém o código 14363809 para A e 14363810 para B, além do dump de 47 registradores. As mensagens têm 24 bits, foram classificadas como protocolo 1 pela biblioteca rc-switch e usam tempo-base de 333~$\mu$s na captura preservada \cite{RCSwitch264}. Essa classificação informa o perfil reconhecido pelo programa, sem confirmar o circuito integrado físico da unidade nem caracterizar todos os controles vendidos sob o mesmo nome. A captura RX original completa e a distribuição dos tempos de pulso não foram recuperadas.
+
+\section{Verificações Matter independentes da entrada RF}
+
+O log N3 do alvo contém quatro registros \texttt{ACTUATE}, na sequência On, Off, On e Off, após chamadas da aplicação ao GPIO21. As solicitações correspondentes partiram do commissioner \texttt{0x1B669}; portanto, são uma verificação isolada do alvo, não quatro pressões do controle RF. O log não mede eletricamente o pino nem opticamente o LED. Na fase de teste isolado do cliente Matter, o registro L3 documenta sete interações On/Off bem-sucedidas e um erro local, sem constituir uma campanha estatística.
+
+Na fase integrada, L4 contém 46 pares de solicitação e resposta com status de aplicação \texttt{0x0}. Todos reaparecem no log N1, de modo que não devem ser somados como execuções adicionais. A origem pode ser reconhecida como console em seis casos e como pressão RF completa em 13; nos 27 restantes, a origem não pode ser classificada com a mesma segurança. O conjunto mostra interações Matter concluídas na sessão histórica, mas não constitui 46 tentativas físicas independentes nem a série de 150 ensaios por distância. Duas pressões A documentadas em L4 originaram novas solicitações On; a manutenção do LED ligado é coerente com a semântica de On, sem demonstrar supressão da segunda pressão.
+
+\section{Integração funcional RF→Matter}
+
+Nos ensaios de validação informados pelo autor em 24/11/2026, foram realizadas 50 tentativas em cada distância de 1, 3 e 5 m entre controle e gateway. Todas atenderam ao critério funcional relatado: o estado observado do LED correspondeu à função solicitada. A Tabela~\ref{tab:resultado-distancias} apresenta as contagens informadas e os percentuais calculados por $100\times\text{sucessos}/\text{tentativas}$. O total de 150 tentativas é descritivo e não pressupõe amostragem aleatória ou independência estatística.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Resultados agregados da validação funcional por distância}\label{tab:resultado-distancias}
+\begin{tabular}{lrrrr}
+\hline
+Distância & Tentativas & Sucessos & Falhas relatadas & Taxa observada \\
+\hline
+1 m & 50 & 50 & 0 & 100\% \\
+3 m & 50 & 50 & 0 & 100\% \\
+5 m & 50 & 50 & 0 & 100\% \\
+\hline
+Total descritivo & 150 & 150 & 0 & 100\% \\
+\hline
+\end{tabular}
+\par\smallskip\raggedright\footnotesize Fonte: elaboração do autor com base nas contagens informadas em 24/11/2026; totais e percentuais calculados.
+\end{table}
+
+Os resultados mostram sucesso funcional nas distâncias ensaiadas, segundo o critério visual declarado. Não representam taxa de perda de quadros RF ou pacotes IP, latência, alcance máximo ou garantia de funcionamento em outras condições. Ainda faltam os registros individuais, a distribuição A/B e as condições completas de cada tentativa para uma análise de reprodutibilidade.
+
+\section{Pressões repetidas e estado do alvo}
+
+O autor relatou que pressões sucessivas de A mantiveram o LED ligado e pressões sucessivas de B mantiveram o LED desligado, sem alternância indevida. Esse comportamento é compatível com comandos On e Off, que solicitam estados definidos, em vez de Toggle \cite{MatterOnOff2022}. Uma nova pressão pode gerar uma nova solicitação mesmo quando não ocorre mudança visível. A observação do LED, isoladamente, não permite concluir se o gateway suprimiu mensagens RF repetidas ou comparou previamente o estado remoto. O número de repetições A/A e B/B não foi informado; o achado permanece qualitativo.
+
+\section{Cadastro e verificações complementares}
+
+Conforme o relato de validação do autor, a exclusão desabilitou os códigos A e B e o recadastro restaurou as associações. O log N1 contém um comando de exclusão, posterior reinicialização e confirmações \texttt{LEARN\_SAVED} para A e B; faltam consultas com zeros antes e depois do reinício e um código aprendido diferente do valor inicial para fechar a demonstração de persistência. A sequência aprender→consultar→reiniciar→consultar e excluir→reiniciar→confirmar desabilitação→recadastrar deve ser arquivada como ensaio específico.
+
+Há uma sessão N2, datada de 18/11/2026, com formato de registro compatível com o configurador USB. Nela constam confirmação de aprendizagem de B com o valor 14363810, leitura posterior dos códigos e solicitações On/Off com respostas Matter. A linha referente à gravação de A está truncada; tampouco há captura visual da interface ou sequência completa de exclusão pela GUI. A evidência demonstra uso parcial com o dispositivo, sem validar todos os percursos da interface.
+
+A Tabela~\ref{tab:evidencias-funcionais} resume o alcance das demais observações. Os registros Matter disponíveis apoiam a explicação do fluxo, mas não foram identificados como logs individuais das 150 tentativas da Tabela~\ref{tab:resultado-distancias}.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\caption{Observações funcionais e limites da evidência disponível}\label{tab:evidencias-funcionais}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.6cm} X X}
+\hline
+Verificação & Observação relatada & Registro ainda necessário \\
+\hline
+Comandos A/B & 46 interações Matter em L4/N1; 13 com origem RF completa identificável & Logs pareados para as 150 tentativas \\
+Pressões A/A e B/B & Manutenção do estado comandado & Quantidade e logs das novas pressões \\
+Exclusão e recadastro & Exclusão, reinício e \texttt{LEARN\_SAVED} A/B em N1 & Consultas antes/depois do reinício \\
+Configurador USB & Uso parcial documentado em N2; B confirmado & Telas e todos os percursos da GUI \\
+\hline
+\end{tabularx}
+\fonteproprioautor
+\end{table}
+
+\section{Limitações dos resultados}
+
+Não foram apresentados tempos de resposta medidos, logs individuais de todas as tentativas, condições ambientais completas ou uma avaliação calibrada de perdas RF. A instrumentação adicional de desempenho está preservada como revisão separada, sem hooks na revisão funcional recuperada e sem compilação e execução física confirmadas. Portanto, seus contadores e tempos não são resultados deste ensaio. Esses limites impedem comparar latência, estimar alcance máximo ou atribuir confiabilidade universal ao protótipo.

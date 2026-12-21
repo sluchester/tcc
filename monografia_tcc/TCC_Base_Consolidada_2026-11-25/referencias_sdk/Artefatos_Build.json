@@ -1,0 +1,44 @@
+[
+  {
+    "projeto": "light_switch",
+    "app_desc_offset": 32,
+    "version": "1.0",
+    "project_name": "light_switch",
+    "time": "14:52:38",
+    "date": "Nov 12 2026",
+    "idf_ver": "v6.0.2-dirty",
+    "app_elf_sha256": "a4304e382e446e57770e43b4a3cb980f81edfa6c0192a4a169030d1f1532ba9c",
+    "elf_sha256": "a4304e382e446e57770e43b4a3cb980f81edfa6c0192a4a169030d1f1532ba9c",
+    "elf_bytes": 100984696,
+    "bin_sha256": "154ab6e65df3560ede84f6154ba7b3a066a5ba6b6eaa05a9243b09a11081ffe5",
+    "bin_bytes": 1556240
+  },
+  {
+    "projeto": "rf_target_led",
+    "app_desc_offset": 32,
+    "version": "1.0",
+    "project_name": "light_switch",
+    "time": "17:15:35",
+    "date": "Nov 17 2026",
+    "idf_ver": "v6.0.2-dirty",
+    "app_elf_sha256": "cded949ea153d944ce22f5f32c0c478f67ae748d4d7771770053c68bf5fcb6e2",
+    "elf_sha256": "cded949ea153d944ce22f5f32c0c478f67ae748d4d7771770053c68bf5fcb6e2",
+    "elf_bytes": 97987056,
+    "bin_sha256": "cc6f5fd81baaf8e102c683ca4cd36b7d0060af4dcc197cb43cbd9292b206d6cf",
+    "bin_bytes": 1490096
+  },
+  {
+    "projeto": "rf_matter_switch",
+    "app_desc_offset": 32,
+    "version": "1.0",
+    "project_name": "light_switch",
+    "time": "22:32:43",
+    "date": "Nov 17 2026",
+    "idf_ver": "v6.0.2-dirty",
+    "app_elf_sha256": "2ea24693d95d0a29d635d6e15b052dcf1bd02249399a29bc09cedd1f818d46ab",
+    "elf_sha256": "2ea24693d95d0a29d635d6e15b052dcf1bd02249399a29bc09cedd1f818d46ab",
+    "elf_bytes": 101396980,
+    "bin_sha256": "73834e02ad385cd3d5e56d3839e829b4d6edd9c02e5bce9366b2a518541ddc2a",
+    "bin_bytes": 1581712
+  }
+]

@@ -1,0 +1,405 @@
+[
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp-idf",
+      "rev-parse",
+      "HEAD"
+    ],
+    "codigo_saida": 0,
+    "saida": "7101770dc6db2667b3c477cc31365dd1acd6db4e\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp-idf",
+      "describe",
+      "--tags",
+      "--always",
+      "--dirty"
+    ],
+    "codigo_saida": 0,
+    "saida": "v6.0.2-dirty\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp-idf",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=normal"
+    ],
+    "codigo_saida": 0,
+    "saida": " M export.sh\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp-idf",
+      "diff",
+      "--stat"
+    ],
+    "codigo_saida": 0,
+    "saida": " export.sh | 19 +++++++++----------\n 1 file changed, 9 insertions(+), 10 deletions(-)\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp-idf",
+      "log",
+      "-5",
+      "--format=%H %cI %s"
+    ],
+    "codigo_saida": 0,
+    "saida": "7101770dc6db2667b3c477cc31365dd1acd6db4e 2026-06-19T12:18:37+05:50 change(version): Update version to 6.0.2\nf82a0593e076e08b3a0a71f08f16d77680460da8 2026-06-19T11:51:09+05:30 Merge branch 'fix/secure_boot_bootloader_ecdsa_range_gate_v6.0' into 'release/v6.0'\n5ed711bc06f3e0eb6bbfe64c95b09f8ff05fed36 2026-06-18T19:41:56+05:30 fix(esp_common/esp_fault): make ESP_FAULT_ASSERT survive optimization\nc285367cf0f838b6b0dd2dd5b72751098e4e638d 2026-06-18T17:20:41+08:00 Merge branch 'change/ble_update_lib_20260612_v6.0' into 'release/v6.0'\ne32bf619244530e79cc15fcd0f9f0b89e4f1c976 2026-06-18T12:36:20+05:30 Merge branch 'fix/esp_tee_bbp_v6.0' into 'release/v6.0'\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter",
+      "rev-parse",
+      "HEAD"
+    ],
+    "codigo_saida": 0,
+    "saida": "b43e5a8808f6c3cafa33fd5bfa1576bf74dc2fb7\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter",
+      "describe",
+      "--tags",
+      "--always",
+      "--dirty"
+    ],
+    "codigo_saida": 0,
+    "saida": "b43e5a88-dirty\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=normal"
+    ],
+    "codigo_saida": 0,
+    "saida": " M connectedhomeip/connectedhomeip\n?? examples/rf_matter_switch/\n?? examples/rf_target_led/\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter",
+      "diff",
+      "--stat"
+    ],
+    "codigo_saida": 0,
+    "saida": " connectedhomeip/connectedhomeip | 0\n 1 file changed, 0 insertions(+), 0 deletions(-)\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter",
+      "log",
+      "-5",
+      "--format=%H %cI %s"
+    ],
+    "codigo_saida": 0,
+    "saida": "b43e5a8808f6c3cafa33fd5bfa1576bf74dc2fb7 2026-10-27T08:38:10Z Merge branch 'fix-conflict' into 'main'\n87515b04a0fc75ba69ac28b8bd810b881f0d706c 2026-10-27T08:37:57Z Merge branch 'fix/mode-select-find-cluster' into 'main'\n7eaefbba4fd687309cf8fc37bdfefacfcdd33d19 2026-10-27T12:53:26+05:30 components/esp_matter: fix mode_select integration\n1bb3aacd0110546243721db2a8d118709aea102a 2026-10-27T12:35:33+05:30 components/esp_matter: run regen script to fix the fix the conflict\n9b3da6d2eb044fcb06ddd5c7218f4d9d0824bb33 2026-10-26T23:24:46+08:00 Merge branch 'fix/doorbell-device-creation' into 'main'\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip",
+      "rev-parse",
+      "HEAD"
+    ],
+    "codigo_saida": 0,
+    "saida": "99a81bd32986c5292b0b1c9245c8e247c2ad717d\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip",
+      "describe",
+      "--tags",
+      "--always",
+      "--dirty"
+    ],
+    "codigo_saida": 0,
+    "saida": "99a81bd3-dirty\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=normal"
+    ],
+    "codigo_saida": 0,
+    "saida": " M examples/common/m5stack-tft/repo\n M scripts/setup/constraints.txt\n M third_party/amazon-kinesis-video-streams-webrtc-sdk-c/repo\n M third_party/nlassert/repo\n M third_party/nlio/repo\n?? scripts/setup/constraints.txt.bak\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip",
+      "diff",
+      "--stat"
+    ],
+    "codigo_saida": 0,
+    "saida": " examples/common/m5stack-tft/repo                           | 0\n scripts/setup/constraints.txt                              | 2 +-\n third_party/amazon-kinesis-video-streams-webrtc-sdk-c/repo | 0\n third_party/nlassert/repo                                  | 0\n third_party/nlio/repo                                      | 0\n 5 files changed, 1 insertion(+), 1 deletion(-)\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip",
+      "log",
+      "-5",
+      "--format=%H %cI %s"
+    ],
+    "codigo_saida": 0,
+    "saida": "99a81bd32986c5292b0b1c9245c8e247c2ad717d 2026-09-16T12:48:04+12:00 TC_CNET_4_29: ConnectNetwork test with PDC (#74170)\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp-idf",
+      "diff",
+      "--",
+      "export.sh"
+    ],
+    "codigo_saida": 0,
+    "saida": "diff --git a/export.sh b/export.sh\nindex 40bad17d385..e61c7b17cff 100644\n--- a/export.sh\n+++ b/export.sh\n@@ -10,31 +10,31 @@ then\n fi\n \n # Attempt to identify the ESP-IDF directory\n-idf_path=\".\"\n+set idf_path \".\"\n \n-shell_type=\"detect\"\n+set shell_type=\"detect\"\n \n # shellcheck disable=SC2128,SC2169,SC2039,SC3054,SC3028 # ignore array expansion warning\n if [ -n \"${BASH_SOURCE-}\" ]\n then\n     # shellcheck disable=SC3028,SC3054 # unreachable with 'dash'\n-    idf_path=$(dirname \"${BASH_SOURCE[0]}\")\n-    shell_type=\"bash\"\n+    set idf_path=$(dirname \"${BASH_SOURCE[0]}\")\n+    set shell_type=\"bash\"\n elif [ -n \"${ZSH_VERSION-}\" ]\n then\n     # shellcheck disable=SC2296  # ignore parameter starts with '{' because it's zsh\n-    idf_path=$(dirname \"${(%):-%x}\")\n-    shell_type=\"zsh\"\n+    set idf_path=$(dirname \"${(%):-%x}\")\n+    set shell_type=\"zsh\"\n elif [ -n \"${IDF_PATH-}\" ]\n then\n     if [ -f \"/.dockerenv\" ]\n     then\n         echo \"Using the IDF_PATH found in the environment as docker environment detected.\"\n-        idf_path=$IDF_PATH\n+        set idf_path=$IDF_PATH\n     elif [ -n \"${IDF_PATH_FORCE-}\" ]\n     then\n         echo \"Using the forced IDF_PATH found in the environment.\"\n-        idf_path=$IDF_PATH\n+        set idf_path=$IDF_PATH\n     fi\n fi\n \n@@ -46,7 +46,6 @@ then\n     echo \". ./export.sh\"\n     if [ -n \"${IDF_PATH-}\" ]\n     then\n-        echo\n         echo \"To use the IDF_PATH set in the environment, you can enforce it by setting 'export IDF_PATH_FORCE=1'\"\n     fi\n     unset idf_path\n@@ -56,7 +55,7 @@ fi\n . \"${idf_path}/tools/detect_python.sh\"\n \n # Evaluate the ESP-IDF environment set up by the activate.py script.\n-idf_exports=$(\"$ESP_PYTHON\" \"${idf_path}/tools/activate.py\" --export --shell $shell_type)\n+set idf_exports=$(\"$ESP_PYTHON\" \"${idf_path}/tools/activate.py\" --export --shell $shell_type)\n eval \"${idf_exports}\"\n unset idf_path\n return 0\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip",
+      "diff",
+      "--",
+      "scripts/setup/constraints.txt"
+    ],
+    "codigo_saida": 0,
+    "saida": "diff --git a/scripts/setup/constraints.txt b/scripts/setup/constraints.txt\nindex ec1c45db..082ba0c7 100644\n--- a/scripts/setup/constraints.txt\n+++ b/scripts/setup/constraints.txt\n@@ -210,7 +210,7 @@ traitlets==5.9.0\n     #   matplotlib-inline\n types-pyyaml==6.0.12.20250915\n     # via -r ../tests/requirements.txt\n-typing-extensions==4.8.0\n+typing-extensions>=4.8,<5\n     # via\n     #   mypy\n     #   pyventus\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip/third_party/nlassert/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "codigo_saida": 0,
+    "saida": "c5892c5ae43830f939ed660ff8ac5f1b91d336d3\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip/third_party/nlassert/repo",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=normal"
+    ],
+    "codigo_saida": 0,
+    "saida": "D  .default-version\nD  .gitignore\nD  .travis.yml\nD  CHANGES\nD  CONTRIBUTING.md\nD  LICENSE\nD  Makefile-bootstrap\nD  Makefile.am\nD  Makefile.in\nD  README.md\nD  aclocal.m4\nD  bootstrap\nD  bootstrap-configure\nD  configure\nD  configure.ac\nD  doc/Doxyfile.in\nD  doc/Makefile.am\nD  doc/Makefile.in\nD  include/Makefile.am\nD  include/Makefile.in\nD  include/nlassert-config.h.in\nD  include/nlassert-internal.h\nD  include/nlassert-nonproduction.h\nD  include/nlassert-production.h\nD  include/nlassert.h\nD  include/stdc/assert.h\nD  repos.conf\nD  tests/Makefile.am\nD  tests/Makefile.in\nD  tests/nlassert-static-test-cxx.cpp\nD  tests/nlassert-static-test.c\nD  tests/nlassert-test-config.h\nD  tests/nlassert-test.c\nD  third_party/Makefile.am\nD  third_party/Makefile.in\nD  third_party/nlbuild-autotools/repo/.default-version\nD  third_party/nlbuild-autotools/repo/.gitignore\nD  third_party/nlbuild-autotools/repo/.travis.yml\nD  third_party/nlbuild-autotools/repo/AUTHORS.md\nD  third_party/nlbuild-autotools/repo/CHANGES\nD  third_party/nlbuild-autotools/repo/CONTRIBUTING.md\nD  third_party/nlbuild-autotools/repo/Common.mak\nD  third_party/nlbuild-autotools/repo/LICENSE\nD  third_party/nlbuild-autotools/repo/MANIFEST\nD  third_party/nlbuild-autotools/repo/Makefile\nD  third_party/nlbuild-autotools/repo/README.md\nD  third_party/nlbuild-autotools/repo/autoconf/m4/ax_check_compiler.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/ax_check_file.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/ax_check_preprocessor.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_coverage.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_coverage_reporting.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_debug.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_docs.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_optimization.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_tests.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_werror.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_filtered_canonical.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_prog_lndir.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_werror.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_with_package.m4\nD  third_party/nlbuild-autotools/repo/automake/post.am\nD  third_party/nlbuild-autotools/repo/automake/post/rules.am\nD  third_party/nlbuild-autotools/repo/automake/post/rules/coverage.am\nD  third_party/nlbuild-autotools/repo/automake/post/rules/foreigndeps.am\nD  third_party/nlbuild-autotools/repo/automake/post/rules/headers.am\nD  third_party/nlbuild-autotools/repo/automake/post/rules/pretty.am\nD  third_party/nlbuild-autotools/repo/automake/pre.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/constants.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/coverage.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/foreigndeps.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/paths.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/pretty.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/subdirs.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/verbosity.am\nD  third_party/nlbuild-autotools/repo/etc/lcov.config\nD  third_party/nlbuild-autotools/repo/examples/Doxyfile.in\nD  third_party/nlbuild-autotools/repo/examples/Makefile-bootstrap\nD  third_party/nlbuild-autotools/repo/examples/Makefile-doc.am\nD  third_party/nlbuild-autotools/repo/examples/Makefile-src.am\nD  third_party/nlbuild-autotools/repo/examples/Makefile-tests.am\nD  third_party/nlbuild-autotools/repo/examples/Makefile-third_party.am\nD  third_party/nlbuild-autotools/repo/examples/Makefile-toplevel.am\nD  third_party/nlbuild-autotools/repo/examples/bootstrap\nD  third_party/nlbuild-autotools/repo/examples/configure.ac\nD  third_party/nlbuild-autotools/repo/examples/repos.conf\nD  third_party/nlbuild-autotools/repo/make/host/tools.mak\nD  third_party/nlbuild-autotools/repo/make/host/tools/bootstrap.mak\nD  third_party/nlbuild-autotools/repo/make/host/tools/tools.mak\nD  third_party/nlbuild-autotools/repo/make/post.mak\nD  third_party/nlbuild-autotools/repo/make/post/rules.mak\nD  third_party/nlbuild-autotools/repo/make/post/rules/bootstrap.mak\nD  third_party/nlbuild-autotools/repo/make/post/rules/help.mak\nD  third_party/nlbuild-autotools/repo/make/post/rules/repos.mak\nD  third_party/nlbuild-autotools/repo/make/pre.mak\nD  third_party/nlbuild-autotools/repo/make/pre/macros.mak\nD  third_party/nlbuild-autotools/repo/make/pre/macros/git.mak\nD  third_party/nlbuild-autotools/repo/make/pre/macros/repos.mak\nD  third_party/nlbuild-autotools/repo/make/pre/macros/verbosity.mak\nD  third_party/nlbuild-autotools/repo/make/pre/tools.mak\nD  third_party/nlbuild-autotools/repo/scripts/bootstrap\nD  third_party/nlbuild-autotools/repo/scripts/bootstrap-configure\nD  third_party/nlbuild-autotools/repo/scripts/mkskeleton\nD  third_party/nlbuild-autotools/repo/scripts/mkversion\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/ar-lib\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/compile\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/config.guess\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/config.sub\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/depcomp\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/install-sh\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/ltmain.sh\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_compare_version.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_cxx_compile_stdcxx.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_cxx_compile_stdcxx_0x.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_cxx_compile_stdcxx_11.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_cxx_compile_stdcxx_14.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_jni_include_dir.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_prog_doxygen.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_pthread.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/libtool.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ltoptions.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ltsugar.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ltversion.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/lt~obsolete.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/pkg.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/missing\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/mkinstalldirs\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/py-compile\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/test-driver\nD  third_party/nlbuild-autotools/repo/tools/Makefile\nD  third_party/nlbuild-autotools/repo/tools/packages/autoconf/autoconf.url\nD  third_party/nlbuild-autotools/repo/tools/packages/autoconf/autoconf.version\nD  third_party/nlbuild-autotools/repo/tools/packages/automake/automake.patches/automake-00.description\nD  third_party/nlbuild-autotools/repo/tools/packages/automake/automake.patches/automake-00.patch\nD  third_party/nlbuild-autotools/repo/tools/packages/automake/automake.url\nD  third_party/nlbuild-autotools/repo/tools/packages/automake/automake.version\nD  third_party/nlbuild-autotools/repo/tools/packages/build\nD  third_party/nlbuild-autotools/repo/tools/packages/coreutils/coreutils.url\nD  third_party/nlbuild-autotools/repo/tools/packages/coreutils/coreutils.version\nD  third_party/nlbuild-autotools/repo/tools/packages/libtool/libtool.url\nD  third_party/nlbuild-autotools/repo/tools/packages/libtool/libtool.version\nD  third_party/nlbuild-autotools/repo/tools/packages/m4/m4.url\nD  third_party/nlbuild-autotools/repo/tools/packages/m4/m4.version\nD  third_party/nlbuild-autotools/repo/tools/packages/make/make.patches/make-00.patch\nD  third_party/nlbuild-autotools/repo/tools/packages/make/make.patches/make-00.url\nD  third_party/nlbuild-autotools/repo/tools/packages/make/make.url\nD  third_party/nlbuild-autotools/repo/tools/packages/make/make.version\nD  third_party/nlbuild-autotools/repo/tools/packages/packages\n?? include/\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip/third_party/nlassert/repo",
+      "diff",
+      "--cached",
+      "--stat"
+    ],
+    "codigo_saida": 0,
+    "saida": " .default-version                                   |     1 -\n .gitignore                                         |     1 -\n .travis.yml                                        |    38 -\n CHANGES                                            |    43 -\n CONTRIBUTING.md                                    |    27 -\n LICENSE                                            |   202 -\n Makefile-bootstrap                                 |   116 -\n Makefile.am                                        |   175 -\n Makefile.in                                        |  1088 -\n README.md                                          |    76 -\n aclocal.m4                                         |  1201 -\n bootstrap                                          |    34 -\n bootstrap-configure                                |     1 -\n configure                                          | 22404 -------------------\n configure.ac                                       |   468 -\n doc/Doxyfile.in                                    |  2353 --\n doc/Makefile.am                                    |    96 -\n doc/Makefile.in                                    |   575 -\n include/Makefile.am                                |    51 -\n include/Makefile.in                                |   696 -\n include/nlassert-config.h.in                       |   131 -\n include/nlassert-internal.h                        |   489 -\n include/nlassert-nonproduction.h                   |  2143 --\n include/nlassert-production.h                      |   713 -\n include/nlassert.h                                 |  1728 --\n include/stdc/assert.h                              |    81 -\n repos.conf                                         |     5 -\n tests/Makefile.am                                  |   303 -\n tests/Makefile.in                                  |  2242 --\n tests/nlassert-static-test-cxx.cpp                 |    76 -\n tests/nlassert-static-test.c                       |    76 -\n tests/nlassert-test-config.h                       |   117 -\n tests/nlassert-test.c                              |  1622 --\n third_party/Makefile.am                            |    44 -\n third_party/Makefile.in                            |   705 -\n .../nlbuild-autotools/repo/.default-version        |     1 -\n third_party/nlbuild-autotools/repo/.gitignore      |     2 -\n third_party/nlbuild-autotools/repo/.travis.yml     |    36 -\n third_party/nlbuild-autotools/repo/AUTHORS.md      |    26 -\n third_party/nlbuild-autotools/repo/CHANGES         |   329 -\n third_party/nlbuild-autotools/repo/CONTRIBUTING.md |    27 -\n third_party/nlbuild-autotools/repo/Common.mak      |   129 -\n third_party/nlbuild-autotools/repo/LICENSE         |   202 -\n third_party/nlbuild-autotools/repo/MANIFEST        |   106 -\n third_party/nlbuild-autotools/repo/Makefile        |   241 -\n third_party/nlbuild-autotools/repo/README.md       |   340 -\n .../repo/autoconf/m4/ax_check_compiler.m4          |   108 -\n .../repo/autoconf/m4/ax_check_file.m4              |    42 -\n .../repo/autoconf/m4/ax_check_preprocessor.m4      |   116 -\n .../repo/autoconf/m4/nl_enable_coverage.m4         |   111 -\n .../autoconf/m4/nl_enable_coverage_reporting.m4    |   149 -\n .../repo/autoconf/m4/nl_enable_debug.m4            |    81 -\n .../repo/autoconf/m4/nl_enable_docs.m4             |   117 -\n .../repo/autoconf/m4/nl_enable_optimization.m4     |    94 -\n .../repo/autoconf/m4/nl_enable_tests.m4            |    71 -\n .../repo/autoconf/m4/nl_enable_werror.m4           |    78 -\n .../repo/autoconf/m4/nl_filtered_canonical.m4      |   153 -\n .../repo/autoconf/m4/nl_prog_lndir.m4              |    76 -\n .../repo/autoconf/m4/nl_werror.m4                  |   110 -\n .../repo/autoconf/m4/nl_with_package.m4            |   755 -\n .../nlbuild-autotools/repo/automake/post.am        |    25 -\n .../nlbuild-autotools/repo/automake/post/rules.am  |    26 -\n .../repo/automake/post/rules/coverage.am           |    71 -\n .../repo/automake/post/rules/foreigndeps.am        |   295 -\n .../repo/automake/post/rules/headers.am            |    45 -\n .../repo/automake/post/rules/pretty.am             |    79 -\n third_party/nlbuild-autotools/repo/automake/pre.am |    25 -\n .../nlbuild-autotools/repo/automake/pre/macros.am  |    79 -\n .../repo/automake/pre/macros/constants.am          |    30 -\n .../repo/automake/pre/macros/coverage.am           |    92 -\n .../repo/automake/pre/macros/foreigndeps.am        |    49 -\n .../repo/automake/pre/macros/paths.am              |    42 -\n .../repo/automake/pre/macros/pretty.am             |    52 -\n .../repo/automake/pre/macros/subdirs.am            |    78 -\n .../repo/automake/pre/macros/verbosity.am          |    35 -\n third_party/nlbuild-autotools/repo/etc/lcov.config |   148 -\n .../nlbuild-autotools/repo/examples/Doxyfile.in    |  2371 --\n .../repo/examples/Makefile-bootstrap               |   116 -\n .../repo/examples/Makefile-doc.am                  |   111 -\n .../repo/examples/Makefile-src.am                  |    42 -\n .../repo/examples/Makefile-tests.am                |   120 -\n .../repo/examples/Makefile-third_party.am          |    52 -\n .../repo/examples/Makefile-toplevel.am             |   193 -\n .../nlbuild-autotools/repo/examples/bootstrap      |    34 -\n .../nlbuild-autotools/repo/examples/configure.ac   |   461 -\n .../nlbuild-autotools/repo/examples/repos.conf     |    31 -\n .../nlbuild-autotools/repo/make/host/tools.mak     |    24 -\n .../repo/make/host/tools/bootstrap.mak             |    23 -\n .../repo/make/host/tools/tools.mak                 |   153 -\n third_party/nlbuild-autotools/repo/make/post.mak   |    23 -\n .../nlbuild-autotools/repo/make/post/rules.mak     |    24 -\n .../repo/make/post/rules/bootstrap.mak             |   133 -\n .../repo/make/post/rules/help.mak                  |    39 -\n .../repo/make/post/rules/repos.mak                 |   227 -\n third_party/nlbuild-autotools/repo/make/pre.mak    |    24 -\n .../nlbuild-autotools/repo/make/pre/macros.mak     |    25 -\n .../nlbuild-autotools/repo/make/pre/macros/git.mak |    83 -\n .../repo/make/pre/macros/repos.mak                 |    34 -\n .../repo/make/pre/macros/verbosity.mak             |   101 -\n .../nlbuild-autotools/repo/make/pre/tools.mak      |    25 -\n .../nlbuild-autotools/repo/scripts/bootstrap       |   430 -\n .../repo/scripts/bootstrap-configure               |    41 -\n .../nlbuild-autotools/repo/scripts/mkskeleton      |   239 -\n .../nlbuild-autotools/repo/scripts/mkversion       |   245 -\n .../repo/third_party/autoconf/ar-lib               |   270 -\n .../repo/third_party/autoconf/compile              |   310 -\n .../repo/third_party/autoconf/config.guess         |  1530 --\n .../repo/third_party/autoconf/config.sub           |  1773 --\n .../repo/third_party/autoconf/depcomp              |   791 -\n .../repo/third_party/autoconf/install-sh           |   527 -\n .../repo/third_party/autoconf/ltmain.sh            |  9655 --------\n .../third_party/autoconf/m4/ax_compare_version.m4  |   177 -\n .../autoconf/m4/ax_cxx_compile_stdcxx.m4           |   562 -\n .../autoconf/m4/ax_cxx_compile_stdcxx_0x.m4        |   111 -\n .../autoconf/m4/ax_cxx_compile_stdcxx_11.m4        |    39 -\n .../autoconf/m4/ax_cxx_compile_stdcxx_14.m4        |    34 -\n .../third_party/autoconf/m4/ax_jni_include_dir.m4  |   133 -\n .../third_party/autoconf/m4/ax_prog_doxygen.m4     |   532 -\n .../repo/third_party/autoconf/m4/ax_pthread.m4     |   485 -\n .../repo/third_party/autoconf/m4/libtool.m4        |  7982 -------\n .../repo/third_party/autoconf/m4/ltoptions.m4      |   384 -\n .../repo/third_party/autoconf/m4/ltsugar.m4        |   123 -\n .../repo/third_party/autoconf/m4/ltversion.m4      |    23 -\n .../repo/third_party/autoconf/m4/lt~obsolete.m4    |    98 -\n .../repo/third_party/autoconf/m4/pkg.m4            |   159 -\n .../repo/third_party/autoconf/missing              |   215 -\n .../repo/third_party/autoconf/mkinstalldirs        |   162 -\n .../repo/third_party/autoconf/py-compile           |   170 -\n .../repo/third_party/autoconf/test-driver          |   139 -\n third_party/nlbuild-autotools/repo/tools/Makefile  |   139 -\n .../repo/tools/packages/autoconf/autoconf.url      |     1 -\n .../repo/tools/packages/autoconf/autoconf.version  |     1 -\n .../automake.patches/automake-00.description       |    10 -\n .../automake/automake.patches/automake-00.patch    |    12 -\n .../repo/tools/packages/automake/automake.url      |     1 -\n .../repo/tools/packages/automake/automake.version  |     1 -\n .../nlbuild-autotools/repo/tools/packages/build    |   606 -\n .../repo/tools/packages/coreutils/coreutils.url    |     1 -\n .../tools/packages/coreutils/coreutils.version     |     1 -\n .../repo/tools/packages/libtool/libtool.url        |     1 -\n .../repo/tools/packages/libtool/libtool.version    |     1 -\n .../repo/tools/packages/m4/m4.url                  |     1 -\n .../repo/tools/packages/m4/m4.version              |     1 -\n .../tools/packages/make/make.patches/make-00.patch |   442 -\n .../tools/packages/make/make.patches/make-00.url   |     1 -\n .../repo/tools/packages/make/make.url              |     1 -\n .../repo/tools/packages/make/make.version          |     1 -\n .../nlbuild-autotools/repo/tools/packages/packages |     6 -\n 148 files changed, 77828 deletions(-)\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip/third_party/nlassert/repo",
+      "ls-tree",
+      "HEAD",
+      "include"
+    ],
+    "codigo_saida": 0,
+    "saida": "040000 tree 0bbfdd3939c4ad9db3839af6790b044f333dfc83\tinclude\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip/third_party/nlio/repo",
+      "rev-parse",
+      "HEAD"
+    ],
+    "codigo_saida": 0,
+    "saida": "0e725502c2b17bb0a0c22ddd4bcaee9090c8fb5c\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip/third_party/nlio/repo",
+      "status",
+      "--porcelain=v1",
+      "--untracked-files=normal"
+    ],
+    "codigo_saida": 0,
+    "saida": "D  .default-version\nD  .gitignore\nD  .travis.yml\nD  CHANGES\nD  CONTRIBUTING.md\nD  LICENSE\nD  Makefile-bootstrap\nD  Makefile.am\nD  Makefile.in\nD  README.md\nD  aclocal.m4\nD  bootstrap\nD  bootstrap-configure\nD  configure\nD  configure.ac\nD  doc/Doxyfile.in\nD  doc/Makefile.am\nD  doc/Makefile.in\nD  include/Makefile.am\nD  include/Makefile.in\nD  include/nlbyteorder-big.h\nD  include/nlbyteorder-little.h\nD  include/nlbyteorder.h\nD  include/nlbyteorder.hpp\nD  include/nlio-base.h\nD  include/nlio-base.hpp\nD  include/nlio-byteorder-big.h\nD  include/nlio-byteorder-big.hpp\nD  include/nlio-byteorder-little.h\nD  include/nlio-byteorder-little.hpp\nD  include/nlio-byteorder.h\nD  include/nlio-byteorder.hpp\nD  include/nlio-config.h.in\nD  include/nlio-private.h\nD  include/nlio.h\nD  include/nlio.hpp\nD  repos.conf\nD  tests/Makefile.am\nD  tests/Makefile.in\nD  tests/nlbyteorder-test-cxx.cpp\nD  tests/nlbyteorder-test.c\nD  tests/nlbyteorder-test.h\nD  tests/nlio-byteorder-test-cxx.cpp\nD  tests/nlio-byteorder-test.c\nD  tests/nlio-byteorder-test.h\nD  tests/nlio-test-cxx.cpp\nD  tests/nlio-test.c\nD  tests/nlio-test.h\nD  third_party/Makefile.am\nD  third_party/Makefile.in\nD  third_party/nlbuild-autotools/repo/.default-version\nD  third_party/nlbuild-autotools/repo/.gitignore\nD  third_party/nlbuild-autotools/repo/.travis.yml\nD  third_party/nlbuild-autotools/repo/AUTHORS.md\nD  third_party/nlbuild-autotools/repo/CHANGES\nD  third_party/nlbuild-autotools/repo/CONTRIBUTING.md\nD  third_party/nlbuild-autotools/repo/Common.mak\nD  third_party/nlbuild-autotools/repo/LICENSE\nD  third_party/nlbuild-autotools/repo/MANIFEST\nD  third_party/nlbuild-autotools/repo/Makefile\nD  third_party/nlbuild-autotools/repo/README.md\nD  third_party/nlbuild-autotools/repo/autoconf/m4/ax_check_compiler.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/ax_check_file.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/ax_check_preprocessor.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_coverage.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_coverage_reporting.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_debug.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_docs.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_optimization.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_tests.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_enable_werror.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_filtered_canonical.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_prog_lndir.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_werror.m4\nD  third_party/nlbuild-autotools/repo/autoconf/m4/nl_with_package.m4\nD  third_party/nlbuild-autotools/repo/automake/post.am\nD  third_party/nlbuild-autotools/repo/automake/post/rules.am\nD  third_party/nlbuild-autotools/repo/automake/post/rules/coverage.am\nD  third_party/nlbuild-autotools/repo/automake/post/rules/foreigndeps.am\nD  third_party/nlbuild-autotools/repo/automake/post/rules/headers.am\nD  third_party/nlbuild-autotools/repo/automake/post/rules/pretty.am\nD  third_party/nlbuild-autotools/repo/automake/pre.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/constants.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/coverage.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/foreigndeps.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/paths.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/pretty.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/subdirs.am\nD  third_party/nlbuild-autotools/repo/automake/pre/macros/verbosity.am\nD  third_party/nlbuild-autotools/repo/etc/lcov.config\nD  third_party/nlbuild-autotools/repo/examples/Doxyfile.in\nD  third_party/nlbuild-autotools/repo/examples/Makefile-bootstrap\nD  third_party/nlbuild-autotools/repo/examples/Makefile-doc.am\nD  third_party/nlbuild-autotools/repo/examples/Makefile-src.am\nD  third_party/nlbuild-autotools/repo/examples/Makefile-tests.am\nD  third_party/nlbuild-autotools/repo/examples/Makefile-third_party.am\nD  third_party/nlbuild-autotools/repo/examples/Makefile-toplevel.am\nD  third_party/nlbuild-autotools/repo/examples/bootstrap\nD  third_party/nlbuild-autotools/repo/examples/configure.ac\nD  third_party/nlbuild-autotools/repo/examples/repos.conf\nD  third_party/nlbuild-autotools/repo/make/host/tools.mak\nD  third_party/nlbuild-autotools/repo/make/host/tools/bootstrap.mak\nD  third_party/nlbuild-autotools/repo/make/host/tools/tools.mak\nD  third_party/nlbuild-autotools/repo/make/post.mak\nD  third_party/nlbuild-autotools/repo/make/post/rules.mak\nD  third_party/nlbuild-autotools/repo/make/post/rules/bootstrap.mak\nD  third_party/nlbuild-autotools/repo/make/post/rules/help.mak\nD  third_party/nlbuild-autotools/repo/make/post/rules/repos.mak\nD  third_party/nlbuild-autotools/repo/make/pre.mak\nD  third_party/nlbuild-autotools/repo/make/pre/macros.mak\nD  third_party/nlbuild-autotools/repo/make/pre/macros/git.mak\nD  third_party/nlbuild-autotools/repo/make/pre/macros/repos.mak\nD  third_party/nlbuild-autotools/repo/make/pre/macros/verbosity.mak\nD  third_party/nlbuild-autotools/repo/make/pre/tools.mak\nD  third_party/nlbuild-autotools/repo/scripts/bootstrap\nD  third_party/nlbuild-autotools/repo/scripts/bootstrap-configure\nD  third_party/nlbuild-autotools/repo/scripts/mkskeleton\nD  third_party/nlbuild-autotools/repo/scripts/mkversion\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/ar-lib\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/compile\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/config.guess\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/config.sub\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/depcomp\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/install-sh\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/ltmain.sh\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_compare_version.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_cxx_compile_stdcxx.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_cxx_compile_stdcxx_0x.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_cxx_compile_stdcxx_11.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_cxx_compile_stdcxx_14.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_jni_include_dir.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_prog_doxygen.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ax_pthread.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/libtool.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ltoptions.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ltsugar.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/ltversion.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/lt~obsolete.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/m4/pkg.m4\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/missing\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/mkinstalldirs\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/py-compile\nD  third_party/nlbuild-autotools/repo/third_party/autoconf/test-driver\nD  third_party/nlbuild-autotools/repo/tools/Makefile\nD  third_party/nlbuild-autotools/repo/tools/packages/autoconf/autoconf.url\nD  third_party/nlbuild-autotools/repo/tools/packages/autoconf/autoconf.version\nD  third_party/nlbuild-autotools/repo/tools/packages/automake/automake.patches/automake-00.description\nD  third_party/nlbuild-autotools/repo/tools/packages/automake/automake.patches/automake-00.patch\nD  third_party/nlbuild-autotools/repo/tools/packages/automake/automake.url\nD  third_party/nlbuild-autotools/repo/tools/packages/automake/automake.version\nD  third_party/nlbuild-autotools/repo/tools/packages/build\nD  third_party/nlbuild-autotools/repo/tools/packages/coreutils/coreutils.url\nD  third_party/nlbuild-autotools/repo/tools/packages/coreutils/coreutils.version\nD  third_party/nlbuild-autotools/repo/tools/packages/libtool/libtool.url\nD  third_party/nlbuild-autotools/repo/tools/packages/libtool/libtool.version\nD  third_party/nlbuild-autotools/repo/tools/packages/m4/m4.url\nD  third_party/nlbuild-autotools/repo/tools/packages/m4/m4.version\nD  third_party/nlbuild-autotools/repo/tools/packages/make/make.patches/make-00.patch\nD  third_party/nlbuild-autotools/repo/tools/packages/make/make.patches/make-00.url\nD  third_party/nlbuild-autotools/repo/tools/packages/make/make.url\nD  third_party/nlbuild-autotools/repo/tools/packages/make/make.version\nD  third_party/nlbuild-autotools/repo/tools/packages/packages\n?? include/\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip/third_party/nlio/repo",
+      "diff",
+      "--cached",
+      "--stat"
+    ],
+    "codigo_saida": 0,
+    "saida": " .default-version                                   |     1 -\n .gitignore                                         |     1 -\n .travis.yml                                        |    38 -\n CHANGES                                            |    54 -\n CONTRIBUTING.md                                    |    27 -\n LICENSE                                            |   202 -\n Makefile-bootstrap                                 |   116 -\n Makefile.am                                        |   174 -\n Makefile.in                                        |  1085 -\n README.md                                          |    45 -\n aclocal.m4                                         |  1200 -\n bootstrap                                          |    34 -\n bootstrap-configure                                |     1 -\n configure                                          | 22423 -------------------\n configure.ac                                       |   458 -\n doc/Doxyfile.in                                    |  2372 --\n doc/Makefile.am                                    |   102 -\n doc/Makefile.in                                    |   579 -\n include/Makefile.am                                |    45 -\n include/Makefile.in                                |   664 -\n include/nlbyteorder-big.h                          |   247 -\n include/nlbyteorder-little.h                       |   246 -\n include/nlbyteorder.h                              |   329 -\n include/nlbyteorder.hpp                            |   378 -\n include/nlio-base.h                                |  1108 -\n include/nlio-base.hpp                              |  1025 -\n include/nlio-byteorder-big.h                       |   915 -\n include/nlio-byteorder-big.hpp                     |   922 -\n include/nlio-byteorder-little.h                    |   915 -\n include/nlio-byteorder-little.hpp                  |   922 -\n include/nlio-byteorder.h                           |    33 -\n include/nlio-byteorder.hpp                         |    33 -\n include/nlio-config.h.in                           |   133 -\n include/nlio-private.h                             |    50 -\n include/nlio.h                                     |    38 -\n include/nlio.hpp                                   |    38 -\n repos.conf                                         |     5 -\n tests/Makefile.am                                  |   133 -\n tests/Makefile.in                                  |  1264 --\n tests/nlbyteorder-test-cxx.cpp                     |   196 -\n tests/nlbyteorder-test.c                           |   194 -\n tests/nlbyteorder-test.h                           |    37 -\n tests/nlio-byteorder-test-cxx.cpp                  |  1881 --\n tests/nlio-byteorder-test.c                        |  1877 --\n tests/nlio-byteorder-test.h                        |    45 -\n tests/nlio-test-cxx.cpp                            |  1643 --\n tests/nlio-test.c                                  |  1600 --\n tests/nlio-test.h                                  |    44 -\n third_party/Makefile.am                            |    44 -\n third_party/Makefile.in                            |   703 -\n .../nlbuild-autotools/repo/.default-version        |     1 -\n third_party/nlbuild-autotools/repo/.gitignore      |     2 -\n third_party/nlbuild-autotools/repo/.travis.yml     |    36 -\n third_party/nlbuild-autotools/repo/AUTHORS.md      |    26 -\n third_party/nlbuild-autotools/repo/CHANGES         |   329 -\n third_party/nlbuild-autotools/repo/CONTRIBUTING.md |    27 -\n third_party/nlbuild-autotools/repo/Common.mak      |   129 -\n third_party/nlbuild-autotools/repo/LICENSE         |   202 -\n third_party/nlbuild-autotools/repo/MANIFEST        |   106 -\n third_party/nlbuild-autotools/repo/Makefile        |   241 -\n third_party/nlbuild-autotools/repo/README.md       |   340 -\n .../repo/autoconf/m4/ax_check_compiler.m4          |   108 -\n .../repo/autoconf/m4/ax_check_file.m4              |    42 -\n .../repo/autoconf/m4/ax_check_preprocessor.m4      |   116 -\n .../repo/autoconf/m4/nl_enable_coverage.m4         |   111 -\n .../autoconf/m4/nl_enable_coverage_reporting.m4    |   149 -\n .../repo/autoconf/m4/nl_enable_debug.m4            |    81 -\n .../repo/autoconf/m4/nl_enable_docs.m4             |   117 -\n .../repo/autoconf/m4/nl_enable_optimization.m4     |    94 -\n .../repo/autoconf/m4/nl_enable_tests.m4            |    71 -\n .../repo/autoconf/m4/nl_enable_werror.m4           |    78 -\n .../repo/autoconf/m4/nl_filtered_canonical.m4      |   153 -\n .../repo/autoconf/m4/nl_prog_lndir.m4              |    76 -\n .../repo/autoconf/m4/nl_werror.m4                  |   110 -\n .../repo/autoconf/m4/nl_with_package.m4            |   755 -\n .../nlbuild-autotools/repo/automake/post.am        |    25 -\n .../nlbuild-autotools/repo/automake/post/rules.am  |    26 -\n .../repo/automake/post/rules/coverage.am           |    71 -\n .../repo/automake/post/rules/foreigndeps.am        |   295 -\n .../repo/automake/post/rules/headers.am            |    45 -\n .../repo/automake/post/rules/pretty.am             |    79 -\n third_party/nlbuild-autotools/repo/automake/pre.am |    25 -\n .../nlbuild-autotools/repo/automake/pre/macros.am  |    79 -\n .../repo/automake/pre/macros/constants.am          |    30 -\n .../repo/automake/pre/macros/coverage.am           |    92 -\n .../repo/automake/pre/macros/foreigndeps.am        |    49 -\n .../repo/automake/pre/macros/paths.am              |    42 -\n .../repo/automake/pre/macros/pretty.am             |    52 -\n .../repo/automake/pre/macros/subdirs.am            |    78 -\n .../repo/automake/pre/macros/verbosity.am          |    35 -\n third_party/nlbuild-autotools/repo/etc/lcov.config |   148 -\n .../nlbuild-autotools/repo/examples/Doxyfile.in    |  2371 --\n .../repo/examples/Makefile-bootstrap               |   116 -\n .../repo/examples/Makefile-doc.am                  |   111 -\n .../repo/examples/Makefile-src.am                  |    42 -\n .../repo/examples/Makefile-tests.am                |   120 -\n .../repo/examples/Makefile-third_party.am          |    52 -\n .../repo/examples/Makefile-toplevel.am             |   193 -\n .../nlbuild-autotools/repo/examples/bootstrap      |    34 -\n .../nlbuild-autotools/repo/examples/configure.ac   |   461 -\n .../nlbuild-autotools/repo/examples/repos.conf     |    31 -\n .../nlbuild-autotools/repo/make/host/tools.mak     |    24 -\n .../repo/make/host/tools/bootstrap.mak             |    23 -\n .../repo/make/host/tools/tools.mak                 |   153 -\n third_party/nlbuild-autotools/repo/make/post.mak   |    23 -\n .../nlbuild-autotools/repo/make/post/rules.mak     |    24 -\n .../repo/make/post/rules/bootstrap.mak             |   133 -\n .../repo/make/post/rules/help.mak                  |    39 -\n .../repo/make/post/rules/repos.mak                 |   227 -\n third_party/nlbuild-autotools/repo/make/pre.mak    |    24 -\n .../nlbuild-autotools/repo/make/pre/macros.mak     |    25 -\n .../nlbuild-autotools/repo/make/pre/macros/git.mak |    83 -\n .../repo/make/pre/macros/repos.mak                 |    34 -\n .../repo/make/pre/macros/verbosity.mak             |   101 -\n .../nlbuild-autotools/repo/make/pre/tools.mak      |    25 -\n .../nlbuild-autotools/repo/scripts/bootstrap       |   430 -\n .../repo/scripts/bootstrap-configure               |    41 -\n .../nlbuild-autotools/repo/scripts/mkskeleton      |   239 -\n .../nlbuild-autotools/repo/scripts/mkversion       |   245 -\n .../repo/third_party/autoconf/ar-lib               |   270 -\n .../repo/third_party/autoconf/compile              |   310 -\n .../repo/third_party/autoconf/config.guess         |  1530 --\n .../repo/third_party/autoconf/config.sub           |  1773 --\n .../repo/third_party/autoconf/depcomp              |   791 -\n .../repo/third_party/autoconf/install-sh           |   527 -\n .../repo/third_party/autoconf/ltmain.sh            |  9655 --------\n .../third_party/autoconf/m4/ax_compare_version.m4  |   177 -\n .../autoconf/m4/ax_cxx_compile_stdcxx.m4           |   562 -\n .../autoconf/m4/ax_cxx_compile_stdcxx_0x.m4        |   111 -\n .../autoconf/m4/ax_cxx_compile_stdcxx_11.m4        |    39 -\n .../autoconf/m4/ax_cxx_compile_stdcxx_14.m4        |    34 -\n .../third_party/autoconf/m4/ax_jni_include_dir.m4  |   133 -\n .../third_party/autoconf/m4/ax_prog_doxygen.m4     |   532 -\n .../repo/third_party/autoconf/m4/ax_pthread.m4     |   485 -\n .../repo/third_party/autoconf/m4/libtool.m4        |  7982 -------\n .../repo/third_party/autoconf/m4/ltoptions.m4      |   384 -\n .../repo/third_party/autoconf/m4/ltsugar.m4        |   123 -\n .../repo/third_party/autoconf/m4/ltversion.m4      |    23 -\n .../repo/third_party/autoconf/m4/lt~obsolete.m4    |    98 -\n .../repo/third_party/autoconf/m4/pkg.m4            |   159 -\n .../repo/third_party/autoconf/missing              |   215 -\n .../repo/third_party/autoconf/mkinstalldirs        |   162 -\n .../repo/third_party/autoconf/py-compile           |   170 -\n .../repo/third_party/autoconf/test-driver          |   139 -\n third_party/nlbuild-autotools/repo/tools/Makefile  |   139 -\n .../repo/tools/packages/autoconf/autoconf.url      |     1 -\n .../repo/tools/packages/autoconf/autoconf.version  |     1 -\n .../automake.patches/automake-00.description       |    10 -\n .../automake/automake.patches/automake-00.patch    |    12 -\n .../repo/tools/packages/automake/automake.url      |     1 -\n .../repo/tools/packages/automake/automake.version  |     1 -\n .../nlbuild-autotools/repo/tools/packages/build    |   606 -\n .../repo/tools/packages/coreutils/coreutils.url    |     1 -\n .../tools/packages/coreutils/coreutils.version     |     1 -\n .../repo/tools/packages/libtool/libtool.url        |     1 -\n .../repo/tools/packages/libtool/libtool.version    |     1 -\n .../repo/tools/packages/m4/m4.url                  |     1 -\n .../repo/tools/packages/m4/m4.version              |     1 -\n .../tools/packages/make/make.patches/make-00.patch |   442 -\n .../tools/packages/make/make.patches/make-00.url   |     1 -\n .../repo/tools/packages/make/make.url              |     1 -\n .../repo/tools/packages/make/make.version          |     1 -\n .../nlbuild-autotools/repo/tools/packages/packages |     6 -\n 163 files changed, 84326 deletions(-)\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip/third_party/nlio/repo",
+      "ls-tree",
+      "HEAD",
+      "include"
+    ],
+    "codigo_saida": 0,
+    "saida": "040000 tree 552496acc64c085114eb85e29e80f9ddb5c975ab\tinclude\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter",
+      "submodule",
+      "status",
+      "--",
+      "connectedhomeip/connectedhomeip"
+    ],
+    "codigo_saida": 0,
+    "saida": " 99a81bd32986c5292b0b1c9245c8e247c2ad717d connectedhomeip/connectedhomeip (99a81bd3)\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip",
+      "submodule",
+      "status",
+      "--",
+      "third_party/nlassert/repo"
+    ],
+    "codigo_saida": 0,
+    "saida": " c5892c5ae43830f939ed660ff8ac5f1b91d336d3 third_party/nlassert/repo (heads/master)\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip",
+      "submodule",
+      "status",
+      "--",
+      "third_party/nlio/repo"
+    ],
+    "codigo_saida": 0,
+    "saida": " 0e725502c2b17bb0a0c22ddd4bcaee9090c8fb5c third_party/nlio/repo (heads/master)\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter",
+      "show",
+      "HEAD:examples/light_switch/main/app_driver.cpp"
+    ],
+    "codigo_saida": 0,
+    "saida": "/*\n   This example code is in the Public Domain (or CC0 licensed, at your option.)\n\n   Unless required by applicable law or agreed to in writing, this\n   software is distributed on an \"AS IS\" BASIS, WITHOUT WARRANTIES OR\n   CONDITIONS OF ANY KIND, either express or implied.\n*/\n\n#include \"esp_matter_client.h\"\n#include <cstddef>\n#include <cstdio>\n#include <esp_log.h>\n#include <stdlib.h>\n#include <string.h>\n\n#include <esp_matter.h>\n#include <esp_matter_console.h>\n#include \"bsp/esp-bsp.h\"\n\n#include <app_priv.h>\n#include <app_reset.h>\n\n#include <app/server/Server.h>\n#include <lib/core/Optional.h>\n\n#ifdef CONFIG_SUBSCRIBE_TO_ON_OFF_SERVER_AFTER_BINDING\n#include <app/AttributePathParams.h>\n#include <app/ConcreteAttributePath.h>\n#include <lib/core/TLVReader.h>\n#endif\n\nusing chip::kInvalidClusterId;\nstatic constexpr chip::CommandId kInvalidCommandId = 0xFFFF'FFFF;\n\nusing namespace chip::app::Clusters;\nusing namespace esp_matter;\nusing namespace esp_matter::cluster;\n\nstatic const char *TAG = \"app_driver\";\nextern uint16_t switch_endpoint_id;\n\n#ifdef CONFIG_SUBSCRIBE_TO_ON_OFF_SERVER_AFTER_BINDING\nclass MyReadClientCallback : public chip::app::ReadClient::Callback {\npublic:\n    void OnAttributeData(const chip::app::ConcreteDataAttributePath &aPath,\n                         chip::TLV::TLVReader *aReader,\n                         const chip::app::StatusIB &aStatus) override\n    {\n        // Handle the attribute data\n        if (aPath.mClusterId == chip::app::Clusters::OnOff::Id) {\n            if (aPath.mAttributeId == chip::app::Clusters::OnOff::Attributes::OnOff::Id) {\n                ESP_LOGI(TAG, \"Received OnOff attribute\");\n            }\n        }\n    }\n\n    void OnEventData(const chip::app::EventHeader &aEventHeader, chip::TLV::TLVReader * apData,\n                     const chip::app::StatusIB *aStatus) override\n    {\n        // Handle event data\n    }\n\n    void OnError(CHIP_ERROR aError) override\n    {\n        // Handle the error\n        ESP_LOGI(TAG, \"ReadClient Error: %s\", ErrorStr(aError));\n    }\n\n    void OnDone(chip::app::ReadClient * apReadClient) override\n    {\n        // Cleanup after done\n        ESP_LOGI(TAG, \"ReadClient Done\");\n    }\n};\nMyReadClientCallback readClientCb;\n\nvoid app_client_subscribe_command_callback(client::peer_device_t *peer_device, client::request_handle_t *req_handle,\n                                           void *priv_data)\n{\n    uint16_t min_interval = 5;\n    uint16_t max_interval = 10;\n    bool keep_subscription = true;\n    bool auto_resubscribe = true;\n    chip::Platform::ScopedMemoryBufferWithSize<chip::app::AttributePathParams> attrb_path;\n    attrb_path.Alloc(1);\n    client::interaction::subscribe::send_request(peer_device, &req_handle->attribute_path, attrb_path.AllocatedSize(),\n                                                 &req_handle->event_path, 0, min_interval, max_interval, keep_subscription,\n                                                 auto_resubscribe, readClientCb);\n}\n\n#endif\n\n#if CONFIG_ENABLE_CHIP_SHELL\nstatic char console_buffer[101] = {0};\nstatic esp_err_t app_driver_bound_console_handler(int argc, char **argv)\n{\n    if (argc == 1 && strncmp(argv[0], \"help\", sizeof(\"help\")) == 0) {\n        printf(\"Bound commands:\\n\"\n               \"\\thelp: Print help\\n\"\n               \"\\tinvoke: <local_endpoint_id> <cluster_id> <command_id> parameters ... \\n\"\n               \"\\t\\tExample: matter esp bound invoke 0x0001 0x0003 0x0000 0x78.\\n\");\n    } else if (argc >= 4 && strncmp(argv[0], \"invoke\", sizeof(\"invoke\")) == 0) {\n        client::request_handle_t req_handle;\n        req_handle.type = esp_matter::client::INVOKE_CMD;\n        uint16_t local_endpoint_id = strtoul((const char *)&argv[1][2], NULL, 16);\n        req_handle.command_path.mClusterId = strtoul((const char *)&argv[2][2], NULL, 16);\n        req_handle.command_path.mCommandId = strtoul((const char *)&argv[3][2], NULL, 16);\n\n        if (argc > 4) {\n            console_buffer[0] = argc - 4;\n            for (int i = 0; i < (argc - 4); i++) {\n                if ((argv[4 + i][0] != '0') || (argv[4 + i][1] != 'x') ||\n                        (strlen((const char *)&argv[4 + i][2]) > 10)) {\n                    ESP_LOGE(TAG, \"Incorrect arguments. Check help for more details.\");\n                    return ESP_ERR_INVALID_ARG;\n                }\n                strcpy((console_buffer + 1 + 10 * i), &argv[4 + i][2]);\n            }\n\n            req_handle.request_data = console_buffer;\n        }\n\n        client::cluster_update(local_endpoint_id, &req_handle);\n    } else {\n        ESP_LOGE(TAG, \"Incorrect arguments. Check help for more details.\");\n        return ESP_ERR_INVALID_ARG;\n    }\n\n    return ESP_OK;\n}\n\nstatic esp_err_t app_driver_client_console_handler(int argc, char **argv)\n{\n    if (argc == 1 && strncmp(argv[0], \"help\", sizeof(\"help\")) == 0) {\n        printf(\"Client commands:\\n\"\n               \"\\thelp: Print help\\n\"\n               \"\\tinvoke: <fabric_index> <remote_node_id> <remote_endpoint_id> <cluster_id> <command_id> parameters \"\n               \"... \\n\"\n               \"\\t\\tExample: matter esp client invoke 0x0001 0xBC5C01 0x0001 0x0003 0x0000 0x78.\\n\"\n               \"\\tinvoke-group: <fabric_index> <group_id> <cluster_id> <command_id> parameters ... \\n\"\n               \"\\t\\tExample: matter esp client invoke-group 0x0001 0x257 0x0003 0x0000 0x78.\\n\");\n    } else if (argc >= 6 && strncmp(argv[0], \"invoke\", sizeof(\"invoke\")) == 0) {\n        client::request_handle_t req_handle;\n        req_handle.type = esp_matter::client::INVOKE_CMD;\n        uint8_t fabric_index = strtoul((const char *)&argv[1][2], NULL, 16);\n        uint64_t node_id = strtoull((const char *)&argv[2][2], NULL, 16);\n        req_handle.command_path = {(chip::EndpointId)strtoul((const char *)&argv[3][2], NULL, 16) /* EndpointId */,\n                                   0 /* GroupId */, strtoul((const char *)&argv[4][2], NULL, 16) /* ClusterId */,\n                                   strtoul((const char *)&argv[5][2], NULL, 16) /* CommandId */,\n                                   chip::app::CommandPathFlags::kEndpointIdValid\n                                  };\n\n        if (argc > 6) {\n            console_buffer[0] = argc - 6;\n            for (int i = 0; i < (argc - 6); i++) {\n                if ((argv[6 + i][0] != '0') || (argv[6 + i][1] != 'x') ||\n                        (strlen((const char *)&argv[6 + i][2]) > 10)) {\n                    ESP_LOGE(TAG, \"Incorrect arguments. Check help for more details.\");\n                    return ESP_ERR_INVALID_ARG;\n                }\n                strcpy((console_buffer + 1 + 10 * i), &argv[6 + i][2]);\n            }\n\n            req_handle.request_data = console_buffer;\n        }\n        auto &server = chip::Server::GetInstance();\n        client::connect(server.GetCASESessionManager(), fabric_index, node_id, &req_handle);\n    } else if (argc >= 5 && strncmp(argv[0], \"invoke-group\", sizeof(\"invoke-group\")) == 0) {\n        client::request_handle_t req_handle;\n        req_handle.type = esp_matter::client::INVOKE_CMD;\n        uint8_t fabric_index = strtoul((const char *)&argv[1][2], NULL, 16);\n        req_handle.command_path.mGroupId = strtoul((const char *)&argv[2][2], NULL, 16);\n        req_handle.command_path.mClusterId = strtoul((const char *)&argv[3][2], NULL, 16);\n        req_handle.command_path.mCommandId = strtoul((const char *)&argv[4][2], NULL, 16);\n        req_handle.command_path = {\n            0 /* EndpointId */, (chip::GroupId)strtoul((const char *)&argv[2][2], NULL, 16) /* GroupId */,\n            strtoul((const char *)&argv[3][2], NULL, 16) /* ClusterId */,\n            strtoul((const char *)&argv[4][2], NULL, 16) /* CommandId */, chip::app::CommandPathFlags::kGroupIdValid\n        };\n\n        if (argc > 5) {\n            console_buffer[0] = argc - 5;\n            for (int i = 0; i < (argc - 5); i++) {\n                if ((argv[5 + i][0] != '0') || (argv[5 + i][1] != 'x') ||\n                        (strlen((const char *)&argv[5 + i][2]) > 10)) {\n                    ESP_LOGE(TAG, \"Incorrect arguments. Check help for more details.\");\n                    return ESP_ERR_INVALID_ARG;\n                }\n                strcpy((console_buffer + 1 + 10 * i), &argv[5 + i][2]);\n            }\n\n            req_handle.request_data = console_buffer;\n        }\n\n        client::group_request_send(fabric_index, &req_handle);\n    } else {\n        ESP_LOGE(TAG, \"Incorrect arguments. Check help for more details.\");\n        return ESP_ERR_INVALID_ARG;\n    }\n\n    return ESP_OK;\n}\n\nstatic void app_driver_register_commands()\n{\n    /* Add console command for bound devices */\n    static const esp_matter::console::command_t bound_command = {\n        .name = \"bound\",\n        .description = \"This can be used to simulate on-device control for bound devices.\"\n        \"Usage: matter esp bound <bound_command>. \"\n        \"Bound commands: help, invoke\",\n        .handler = app_driver_bound_console_handler,\n    };\n    esp_matter::console::add_commands(&bound_command, 1);\n\n    /* Add console command for client to control non-bound devices */\n    static const esp_matter::console::command_t client_command = {\n        .name = \"client\",\n        .description = \"This can be used to simulate on-device control for client devices.\"\n        \"Usage: matter esp client <client_command>. \"\n        \"Client commands: help, invoke\",\n        .handler = app_driver_client_console_handler,\n    };\n    esp_matter::console::add_commands(&client_command, 1);\n}\n#endif // CONFIG_ENABLE_CHIP_SHELL\n\nstatic void send_command_success_callback(void *context, const ConcreteCommandPath &command_path,\n                                          const chip::app::StatusIB &status, TLVReader *response_data)\n{\n    ESP_LOGI(TAG, \"Send command success\");\n}\n\nstatic void send_command_failure_callback(void *context, CHIP_ERROR error)\n{\n    ESP_LOGI(TAG, \"Send command failure: err :%\" CHIP_ERROR_FORMAT, error.Format());\n}\n\nvoid app_driver_client_invoke_command_callback(client::peer_device_t *peer_device, client::request_handle_t *req_handle,\n                                               void *priv_data)\n{\n    if (!req_handle) {\n        return;\n    }\n    if (req_handle->type == esp_matter::client::INVOKE_CMD) {\n        char command_data_str[32];\n        // on_off light switch should support on_off cluster and identify cluster commands sending.\n        if (req_handle->command_path.mClusterId == OnOff::Id) {\n            strcpy(command_data_str, \"{}\");\n        } else if (req_handle->command_path.mClusterId == Identify::Id) {\n            if (req_handle->command_path.mCommandId == Identify::Commands::Identify::Id) {\n                if (!req_handle->request_data) {\n                    ESP_LOGE(TAG, \"Invalid request data\");\n                    return;\n                }\n                if (((char *)req_handle->request_data)[0] != 1) {\n                    ESP_LOGE(TAG, \"Number of parameters error\");\n                    return;\n                }\n                snprintf(command_data_str, sizeof(command_data_str), \"{\\\"0:U16\\\": %ld}\",\n                         strtoul((const char *)(req_handle->request_data) + 1, NULL, 16));\n            } else {\n                ESP_LOGE(TAG, \"Unsupported command\");\n                return;\n            }\n        } else {\n            ESP_LOGE(TAG, \"Unsupported cluster\");\n            return;\n        }\n        client::interaction::invoke::send_request(NULL, peer_device, req_handle->command_path, command_data_str,\n                                                  send_command_success_callback, send_command_failure_callback,\n                                                  chip::NullOptional);\n    }\n    return;\n}\n\nvoid app_driver_client_callback(client::peer_device_t *peer_device, client::request_handle_t *req_handle,\n                                void *priv_data)\n{\n    if (req_handle->type == esp_matter::client::INVOKE_CMD) {\n        app_driver_client_invoke_command_callback(peer_device, req_handle, priv_data);\n#ifdef CONFIG_SUBSCRIBE_TO_ON_OFF_SERVER_AFTER_BINDING\n    } else if (req_handle->type == esp_matter::client::SUBSCRIBE_ATTR) {\n        app_client_subscribe_command_callback(peer_device, req_handle, priv_data);\n#endif\n    }\n    return;\n}\nvoid app_driver_client_group_invoke_command_callback(uint8_t fabric_index, client::request_handle_t *req_handle,\n                                                     void *priv_data)\n{\n    if (req_handle->type != esp_matter::client::INVOKE_CMD) {\n        return;\n    }\n    char command_data_str[32];\n    // on_off light switch should support on_off cluster and identify cluster commands sending.\n    if (req_handle->command_path.mClusterId == OnOff::Id) {\n        strcpy(command_data_str, \"{}\");\n    } else if (req_handle->command_path.mClusterId == Identify::Id) {\n        if (req_handle->command_path.mCommandId == Identify::Commands::Identify::Id) {\n            if (!req_handle->request_data) {\n                ESP_LOGE(TAG, \"Invalid request data\");\n                return;\n            }\n            if (((char *)req_handle->request_data)[0] != 1) {\n                ESP_LOGE(TAG, \"Number of parameters error\");\n                return;\n            }\n            snprintf(command_data_str, sizeof(command_data_str), \"{\\\"0:U16\\\": %ld}\",\n                     strtoul((const char *)(req_handle->request_data) + 1, NULL, 16));\n        } else {\n            ESP_LOGE(TAG, \"Unsupported command\");\n            return;\n        }\n    } else {\n        ESP_LOGE(TAG, \"Unsupported cluster\");\n        return;\n    }\n    client::interaction::invoke::send_group_request(fabric_index, req_handle->command_path, command_data_str);\n}\n\nstatic void app_driver_button_toggle_cb(void *arg, void *data)\n{\n    ESP_LOGI(TAG, \"Toggle button pressed\");\n    client::request_handle_t req_handle;\n    req_handle.type = esp_matter::client::INVOKE_CMD;\n    req_handle.command_path.mClusterId = OnOff::Id;\n    req_handle.command_path.mCommandId = OnOff::Commands::Toggle::Id;\n\n    lock::ScopedChipStackLock lock(portMAX_DELAY);\n    client::cluster_update(switch_endpoint_id, &req_handle);\n}\n\napp_driver_handle_t app_driver_switch_init()\n{\n    /* Initialize button */\n\n    button_handle_t btns[BSP_BUTTON_NUM];\n    ESP_ERROR_CHECK(bsp_iot_button_create(btns, NULL, BSP_BUTTON_NUM));\n    ESP_ERROR_CHECK(iot_button_register_cb(btns[0], BUTTON_PRESS_DOWN, NULL, app_driver_button_toggle_cb, NULL));\n\n    /* Other initializations */\n#if CONFIG_ENABLE_CHIP_SHELL\n    app_driver_register_commands();\n#endif // CONFIG_ENABLE_CHIP_SHELL\n    client::set_request_callback(app_driver_client_callback,\n                                 app_driver_client_group_invoke_command_callback, NULL);\n\n    return (app_driver_handle_t)btns[0];\n}\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter",
+      "log",
+      "-5",
+      "--format=%H %cI %s",
+      "--",
+      "examples/light_switch",
+      "examples/rf_matter_switch",
+      "examples/rf_target_led"
+    ],
+    "codigo_saida": 0,
+    "saida": "bbeb4b934eab6cc642b40983189c9966adcd0403 2026-10-23T08:32:06Z Merge branch 'pr_1861' into 'main'\nd1f2de7e2bf01cf4063656cf7186998d6918e0c5 2026-10-19T16:05:21+05:30 examples: fixes for retval handling and performing cleanups\n219dcffa77c3ded4c2e9a719af72691100e29a28 2026-09-26T20:48:46-04:00 examples/light_switch: add ESP32-C6 Matter over Thread config and launchpad build\nb3f262db529ceed920367bb7954a6a0e20ab87e0 2026-08-26T14:20:31+05:30 components/esp_matter: enable groupcast cluster support\n9d521fbcafb2c3f2c067745fe3a355a80d199a2d 2026-08-13T15:13:42+05:30 examples: Fix door_lock,ota_provider sensor  and light_switch example builds\n"
+  },
+  {
+    "comando": [
+      "git",
+      "--no-optional-locks",
+      "-C",
+      "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip",
+      "show",
+      "HEAD:scripts/setup/constraints.txt"
+    ],
+    "codigo_saida": 0,
+    "saida": "#\n# This file is autogenerated by pip-compile with Python 3.12\n# by the following command:\n#\n#    pip-compile --allow-unsafe --output-file=constraints.txt --strip-extras requirements.all.txt\n#\nabout-time==4.2.1\n    # via alive-progress\nalive-progress==3.3.0\n    # via -r ../tests/requirements.txt\nanytree==2.8.0\n    # via -r requirements.memory.txt\nappdirs==1.4.4\n    # via -r requirements.all.txt\nappnope==0.1.3\n    # via -r requirements.all.txt\nasttokens==2.2.1\n    # via stack-data\nattrs==26.1.0\n    # via\n    #   jsonschema\n    #   referencing\nbackcall==0.2.0\n    # via ipython\nbluezoo==1.0.2 ; sys_platform == \"linux\"\n    # via -r ../tests/requirements.txt\nbuild==0.8.0\n    # via\n    #   -r requirements.all.txt\n    #   pip-tools\ncbor==1.0.0\n    # via -r requirements.zephyr.txt\ncbor2==5.4.6\n    # via -r requirements.zephyr.txt\ncertifi==2022.12.7\n    # via requests\ncffi==1.15.0 ; python_version < \"3.13\"\n    # via\n    #   -r requirements.all.txt\n    #   cryptography\ncharset-normalizer==3.0.1\n    # via requests\nclick==8.1.6\n    # via\n    #   -r ../tests/requirements.txt\n    #   -r requirements.build.txt\n    #   click-option-group\n    #   matter-idl\n    #   pip-tools\nclick-option-group==0.5.9\n    # via -r requirements.all.txt\ncolorama==0.4.6\n    # via\n    #   -r ../tests/requirements.txt\n    #   -r requirements.all.txt\n    #   west\ncoloredlogs==15.0.1\n    # via\n    #   -r ../tests/requirements.txt\n    #   -r requirements.all.txt\n    #   -r requirements.build.txt\n    #   bluezoo\n    #   matter-idl\ncryptography==43.0.0\n    # via -r requirements.all.txt\ncxxfilt==0.3.0\n    # via -r requirements.memory.txt\ndecorator==5.1.1\n    # via ipython\ndiskcache==5.4.0\n    # via -r ../tests/requirements.txt\ndistlib==0.3.6\n    # via virtualenv\ndocopt==0.6.2\n    # via pykwalify\nexecuting==1.2.0\n    # via stack-data\nfastcore==1.5.28\n    # via ghapi\nfilelock==3.9.0\n    # via virtualenv\nghapi==1.0.3\n    # via -r requirements.memory.txt\ngraphemeu==0.7.2\n    # via alive-progress\nhumanfriendly==10.0\n    # via coloredlogs\nidna==3.4\n    # via requests\nintelhex==2.3.0\n    # via -r requirements.zephyr.txt\nipython==8.11.0\n    # via -r requirements.all.txt\njedi==0.18.2\n    # via ipython\njinja2==3.0.3\n    # via\n    #   -r requirements.build.txt\n    #   matter-idl\njsonschema==4.26.0\n    # via -r requirements.zephyr.txt\njsonschema-specifications==2025.9.1\n    # via jsonschema\nlark==1.1.5\n    # via\n    #   -r requirements.build.txt\n    #   matter-idl\n    #   matter-yamltests\nlxml==6.0.4\n    # via -r requirements.build.txt\nmarkupsafe==2.1.2\n    # via jinja2\nmatplotlib-inline==0.1.6\n    # via ipython\nmobly==1.13\n    # via -r requirements.all.txt\nmypy==2.1.0\n    # via -r requirements.all.txt\nnumpy==1.26.4\n    # via pandas\npackaging==23.0\n    # via\n    #   build\n    #   fastcore\n    #   ghapi\n    #   west\npandas==2.2.3 ; platform_machine != \"aarch64\" and platform_machine != \"arm64\"\n    # via -r requirements.memory.txt\nparso==0.8.3\n    # via jedi\npep517==0.13.0\n    # via build\npexpect==4.8.0\n    # via ipython\npgi==0.0.11.2 ; sys_platform == \"linux\"\n    # via -r requirements.all.txt\npickleshare==0.7.5\n    # via ipython\npip-tools==7.0.0\n    # via -r requirements.all.txt\nplatformdirs==3.0.0\n    # via virtualenv\nportpicker==1.5.2\n    # via\n    #   -r requirements.all.txt\n    #   mobly\nprompt-toolkit==3.0.43\n    # via ipython\npsutil==5.9.4\n    # via portpicker\nptyprocess==0.7.0\n    # via pexpect\npure-eval==0.2.2\n    # via stack-data\npycparser==2.21\n    # via cffi\npygments==2.14.0\n    # via ipython\npykwalify==1.8.0\n    # via west\npyparsing==3.2.5\n    # via bluezoo\npython-dateutil==2.8.2\n    # via\n    #   pandas\n    #   pykwalify\npython-path==0.1.3\n    # via -r requirements.build.txt\npytz==2022.7.1\n    # via pandas\npyventus==0.7.1\n    # via bluezoo\npyyaml==6.0.1\n    # via\n    #   matter-yamltests\n    #   mobly\n    #   west\nreferencing==0.37.0\n    # via\n    #   jsonschema\n    #   jsonschema-specifications\nrequests==2.28.2\n    # via -r requirements.cirque.txt\nrpds-py==0.30.0\n    # via\n    #   jsonschema\n    #   referencing\nruamel-yaml==0.17.21\n    # via pykwalify\nsdbus==0.14.1.post0 ; sys_platform == \"linux\"\n    # via\n    #   -r ../tests/requirements.txt\n    #   bluezoo\nsix==1.16.0\n    # via\n    #   anytree\n    #   asttokens\n    #   python-dateutil\nstack-data==0.6.2\n    # via ipython\ntabulate==0.9.0\n    # via\n    #   -r ../tests/requirements.txt\n    #   -r requirements.memory.txt\ntornado==6.2\n    # via -r requirements.all.txt\ntraitlets==5.9.0\n    # via\n    #   ipython\n    #   matplotlib-inline\ntypes-pyyaml==6.0.12.20250915\n    # via -r ../tests/requirements.txt\ntyping-extensions==4.8.0\n    # via\n    #   mypy\n    #   pyventus\n    #   referencing\ntzdata==2025.2\n    # via pandas\nurllib3==1.26.14\n    # via requests\nvirtualenv==20.20.0\n    # via -r requirements.all.txt\nwatchdog==2.3.1\n    # via -r requirements.all.txt\nwcwidth==0.2.6\n    # via prompt-toolkit\nwebsockets==10.4\n    # via matter-yamltests\nwest==1.2.0\n    # via -r requirements.zephyr.txt\nwheel==0.38.4 ; sys_platform == \"linux\"\n    # via\n    #   -r requirements.all.txt\n    #   pip-tools\n\n# The following packages are considered to be unsafe in a requirements file:\npip==23.2.1\n    # via\n    #   fastcore\n    #   ghapi\n    #   pip-tools\nsetuptools==68.0.0\n    # via\n    #   pip-tools\n    #   west\n\n## MANUAL EDITS\n## These are here instead of \"requirements\" as they are not actually requirements\n## (otherwise some boostraps may fail) but rather real constraints: if they are\n## required, they MUST be like this for the reasons described.\n\n# Higher versions depend on proto-plus, which break\n# nanopb code generation (due to name conflict of the 'proto' module)\ngoogle-api-core==2.17.0\n\n# pydantic-core < 2.20 uses PyO3 0.21.x which does not support Python 3.13+\n# See: https://github.com/pydantic/pydantic/issues/11524\npydantic-core>=2.20.0,<3.0.0; python_version >= \"3.13\"\n\n# Removed constraints for\n#   mypy-protobuf\n#   protobuf\n#   types-protobuf\n# These reside in ./third_party/pigweed/repo/pw_protobuf_compiler/py/setup.cfg and\n# corresponding constraints list\n\n# removed `-e` constraints that pip-compile adds\n"
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "caminho_original": "/home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/01_spi/.pio/build/esp32dev/firmware.elf",
+    "tamanho_bytes": 6207604,
+    "sha256": "0745fa00b70b2c8133fee930732f223e4f55e127ac51de067082301d5df253d7",
+    "mtime": "2026-11-03T12:02:58.879628-03:00",
+    "natureza_data": "mtime; não data ensaio",
+    "incluido_no_zip": false
+  },
+  {
+    "caminho_original": "/home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/01_spi/.pio/build/esp32dev/firmware.map",
+    "tamanho_bytes": 9330183,
+    "sha256": "be0fe91d6fc7c232a90042ab81e91a6689d546b6e84a949683645e39f6a0c887",
+    "mtime": "2026-11-03T12:02:58.880634-03:00",
+    "natureza_data": "mtime; não data ensaio",
+    "incluido_no_zip": false
+  },
+  {
+    "caminho_original": "/home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/01_spi/.pio/build/esp32dev/firmware.bin",
+    "tamanho_bytes": 275088,
+    "sha256": "fa3ba0ed0a3a8247f254fd1f45cafa13a9c4f52463e0aa123bb482e7c341bb3f",
+    "mtime": "2026-11-03T12:02:59.022001-03:00",
+    "natureza_data": "mtime; não data ensaio",
+    "incluido_no_zip": false
+  },
+  {
+    "caminho_original": "/home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/02_rf/.pio/build/esp32dev/firmware.elf",
+    "tamanho_bytes": 6394212,
+    "sha256": "91ac0f9cde76e1d3d82e13944ffff164f5a5a3b2d8f64be69ea9b01a9375d88d",
+    "mtime": "2026-11-05T12:06:21.679755-03:00",
+    "natureza_data": "mtime; não data ensaio",
+    "incluido_no_zip": false
+  },
+  {
+    "caminho_original": "/home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/02_rf/.pio/build/esp32dev/firmware.map",
+    "tamanho_bytes": 9438720,
+    "sha256": "3b27ac3a96fc738d027da6cfd22323830393c570d94d4e42232390bb706005cd",
+    "mtime": "2026-11-05T12:06:21.681755-03:00",
+    "natureza_data": "mtime; não data ensaio",
+    "incluido_no_zip": false
+  },
+  {
+    "caminho_original": "/home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/02_rf/.pio/build/esp32dev/firmware.bin",
+    "tamanho_bytes": 285520,
+    "sha256": "617cf3e301946e3d422e2ce6d5bb0dcc1a8ef4803495977e7e811150cb2c9d06",
+    "mtime": "2026-11-05T12:06:21.817205-03:00",
+    "natureza_data": "mtime; não data ensaio",
+    "incluido_no_zip": false
+  },
+  {
+    "caminho_original": "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip/out/host/chip-tool",
+    "tamanho_bytes": 193402432,
+    "sha256": "8a861cd09ffa3c93bda6d1ea9129dcb8bd313766c6a49d479a64146f86150e4a",
+    "mtime": "2026-11-10T20:25:43.240723-03:00",
+    "natureza_data": "mtime; não data ensaio",
+    "incluido_no_zip": false
+  },
+  {
+    "caminho_original": "/home/luan.barros/esp/esp-matter/connectedhomeip/connectedhomeip/out/host/chip-cert",
+    "tamanho_bytes": 6108784,
+    "sha256": "37e60678788919548b93d1cd6d81ad5d9d3929a80977b3db1a80485d8356deba",
+    "mtime": "2026-11-10T20:23:57.410041-03:00",
+    "natureza_data": "mtime; não data ensaio",
+    "incluido_no_zip": false
+  }
+]

@@ -1,0 +1,102 @@
+[
+  [
+    "E42",
+    "3 de nov 15:39; ano/fuso não impressos",
+    "registro visual; data incompleta",
+    "Resumo SPI preservado: attempts=1000/failures=0",
+    "V0 SPI local a 100 kHz",
+    "PARTNUM=0x00 VERSION=0x14; SPI_TEST,attempts=1000,failures=0",
+    "N4; logs_selecionados/figura1-confirmacao-comunicacao-spi-cc1101.png",
+    "Dez readbacks individuais visíveis; fonte local compatível. Não certificar ano pelo mtime nem identidade integral do firmware"
+  ],
+  [
+    "E43",
+    "Nov 12/17 2026; horários de compilação em B1",
+    "Compile time; não data de execução",
+    "Artefatos das três aplicações recuperados",
+    "V1, V2 e alvo",
+    "SHA256 ELF igual ao declarado no app descriptor; prefixos iguais aos logs",
+    "referencias_sdk/Artefatos_Build.json",
+    "Fontes sem manifesto histórico; flash atual não lida"
+  ],
+  [
+    "E44",
+    "sem data civil recuperada no monitor",
+    "tempo relativo ao boot",
+    "Quatro ACTUATE registrados no alvo",
+    "alvo LED GPIO21",
+    "ACTUATE On/Off/On/Off; requests do commissioner 0x1B669",
+    "N3:403,429,459,485",
+    "Não prova observação óptica nem associação a cada tentativa RF"
+  ],
+  [
+    "E45",
+    "sem data civil recuperada no monitor",
+    "sequência textual e boots relativos",
+    "Clear, boot posterior e recadastro A/B",
+    "V2",
+    "clear em 1432; LEARN_SAVED a em 1632 e b em 1643",
+    "N1:1432–1472,1624–1660",
+    "Faltam status com zeros antes/depois do reset; não atribuir o boot automaticamente ao comando clear"
+  ],
+  [
+    "E46",
+    "2026-11-18T20:28:26.565-03:00 a 2026-11-18T20:35:16.637-03:00",
+    "timestamps host originais; América/São Paulo",
+    "Sessão salva pelo configurador USB",
+    "V3 operando com V2",
+    "B: LEARN_SAVED em 20:34:26.215-03:00; status e ações On/Off",
+    "N2:1–532, especialmente 404–449",
+    "A truncado; sem captura visual da GUI ou validação completa"
+  ],
+  [
+    "E47",
+    "25/11/2026; observação documental",
+    "data da coleta; não da alteração",
+    "Comparação confirma correção de CommandPathParams e manifesto do alvo",
+    "V2 e prepare_target.py",
+    "Atual com construtor explícito; .bak idêntico à base incompatível; manifesto presente",
+    "comparacoes/Comparacao_Versoes.csv e diffs",
+    "Data exata das edições históricas não recuperada"
+  ],
+  [
+    "E48",
+    "25/11/2026; observação documental",
+    "data da coleta; não data de build físico",
+    "Métricas encontradas, porém sem hooks no gateway atual",
+    "V4 separada",
+    "Instalador ainda procura SRC_DIRS \".\"; projeto usa SRC_DIRS_LIST",
+    "fontes/instrumentacao_posterior/tools/instalar_metricas.py; fontes/gateway_funcional/main/CMakeLists.txt",
+    "Aplicação anterior/restauração, correção do instalador e validação física não confirmadas"
+  ],
+  [
+    "E49",
+    "25/11/2026; observação documental",
+    "data da coleta; não data das alterações",
+    "SDKs e mudanças locais identificados",
+    "IDF/esp-matter/CHIP nos HEAD esperados",
+    "export.sh alterado; typing-extensions>=4.8,<5; headers presentes; args.gn host",
+    "referencias_sdk/Consultas_Git.json e diffs",
+    "Comandos históricos Fish/includes, datas e log integral host ausentes"
+  ],
+  [
+    "E50",
+    "25/11/2026; correlação documental",
+    "data da análise",
+    "46 requests de L4 correlatos no monitor local",
+    "V2",
+    "Mesmos exchange/session/request_message para os 46 registros",
+    "Correlacao_L4_Log_Local.csv",
+    "Não duplicar contagem; não certifica igualdade byte a byte de arquivos"
+  ],
+  [
+    "E51",
+    "25/11/2026",
+    "data da coleta documental",
+    "Coleta revisada e cronologia versão 2",
+    "pacote documental",
+    "Inventário, hashes, diferenças e pendências explicitados",
+    "README_COLETA.md; Conferencia_Final.json",
+    "Sem histórico integral desde 30/10 ou planilha individual das 150 tentativas"
+  ]
+]

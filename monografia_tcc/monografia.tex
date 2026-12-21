@@ -46,6 +46,10 @@
 \usepackage{fontspec}
 \usepackage{placeins}  % Para controlar posicionamento de floats (quadros, figuras)
 \usepackage{float}  % Para forçar posicionamento exato de floats
+\usepackage{needspace} % Mantém os excertos curtos junto de suas legendas
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\newcommand{\fontecodigo}[1]{\par{\centering\footnotesize Fonte: #1\par}}
 %-----------------------------------------------%
 % Capa
 %-----------------------------------------------%
@@ -114,6 +118,9 @@
 \input{capitulos/capitulo1.tex}
 \input{capitulos/capitulo2.tex}
 \input{capitulos/capitulo3.tex}
+\input{capitulos/desenvolvimento.tex}
+\input{capitulos/resultados.tex}
+\input{capitulos/conclusao.tex}
 % \input{capitulos/capitulo4.tex}
 
 
@@ -125,21 +132,21 @@
 %-----------------------------------------------%
 % Referências bibliográficas
 %-----------------------------------------------%
-\bibliography{referencias}
+\bibliography{abntex2-options,referencias}
 
 
 % %-----------------------------------------------%
 % % Apêndices
 % %-----------------------------------------------%
-% \begin{apendicesenv}
-% % Imprime uma página indicando o início dos apêndices
-% \partapendices
+\begin{apendicesenv}
+\partapendices
+\input{capitulos/apendice_rastreabilidade.tex}
 
 % \chapter{Meu primeiro apêndice}
 
 % Texto ou documento, elaborado pelo autor, a fim de complementar sua argumentação, sem prejuízo da unidade nuclear do trabalho. Os apêndices são identificados por letras maiúsculas ordenadas alfabeticamente, travessão e pelo respectivo título. 
 
-% \end{apendicesenv}
+\end{apendicesenv}
 
 % %-----------------------------------------------%
 % % Anexos

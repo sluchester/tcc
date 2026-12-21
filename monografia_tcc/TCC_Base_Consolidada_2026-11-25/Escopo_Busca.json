@@ -1,0 +1,22 @@
+[
+  {
+    "raiz": "/home/luan.barros/Downloads",
+    "filtro": "nomes pertinentes; excluídos builds/caches/submódulos grandes e chip-tool-tcc; logs de build coletados separadamente",
+    "encontrados": [
+      "/home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/teste1-bancada.log",
+      "/home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/docs/trials.csv"
+    ]
+  },
+  {
+    "raiz": "/home/luan.barros/esp",
+    "filtro": "nomes pertinentes; excluídos builds/caches/submódulos grandes e chip-tool-tcc; logs de build coletados separadamente",
+    "encontrados": [
+      "/home/luan.barros/esp/esp-matter/examples/rf_matter_switch/main/rf_adapter.cpp.bak"
+    ]
+  },
+  {
+    "raiz": "/home/luan.barros/esp-idf",
+    "filtro": "nomes pertinentes; excluídos builds/caches/submódulos grandes e chip-tool-tcc; logs de build coletados separadamente",
+    "encontrados": []
+  }
+]

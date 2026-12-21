@@ -1,0 +1,8 @@
+--- /home/luan.barros/cronologia_tcc_2026-11-24/fontes_referencia/gateway_ev1527/01_spi/platformio.ini
++++ /home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/01_spi/platformio.ini
+@@ -2,4 +2,4 @@
+ platform = espressif32@6.9.0
+ board = esp32dev
+ framework = arduino
+-monitor_speed = 115200
++monitor_speed = 115200

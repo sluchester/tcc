@@ -1,0 +1,40 @@
+--- /home/luan.barros/Downloads/Configurador_USB_Gateway_Matter_v1/configurador_usb/configurador.py
++++ /home/luan.barros/Downloads/Metricas_Gateway_RF_Matter_v1/metricas_gateway/configurador_usb/configurador.py
+@@ -24,6 +24,7 @@
+         self.refresh_at = None
+         self.clear_check_at = None
+         self.controls = []
++        self.metrics = None
+         root.title("Gateway Matter 433 MHz — Configurador USB")
+         root.geometry("980x760")
+         root.minsize(780, 650)
+@@ -82,6 +83,11 @@
+         self.log.configure(yscrollcommand=bar.set)
+         bar.pack(side="right", fill="y")
+         self.log.pack(side="left", fill="both", expand=True)
++        from painel_ensaios import Panel
++        self.metrics = Panel(self)
++        menu = tk.Menu(root)
++        menu.add_command(label="Ensaios de desempenho…", command=self.metrics.show)
++        root.configure(menu=menu)
+         self.scan()
+         self.update_controls()
+         root.after(50, self.poll)
+@@ -162,6 +168,8 @@
+                 self.refresh_at = now + 2
+             elif kind == "line":
+                 self.append(value)
++                if self.metrics:
++                    self.metrics.receive(value)
+                 event, commands = self.session.receive(value, now)
+                 for command in commands:
+                     self.link.send(command)
+@@ -208,7 +216,7 @@
+         self.update_controls()
+ 
+     def update_controls(self):
+-        ready = self.connected and not self.session.pending and self.refresh_at is None
++        ready = self.connected and not self.session.pending and self.refresh_at is None and not (self.metrics and self.metrics.busy)
+         for button in self.controls:
+             button.configure(state="normal" if ready else "disabled")
+         for widget in (self.ports, self.scan_button, self.baud_box):

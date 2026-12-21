@@ -1,0 +1,62 @@
+\chapter{Fundamentação teórica}\label{cap:fundamentacao}
+
+\section{Radiofrequência e contexto regulatório}
+
+O espectro de radiofrequências é compartilhado e sua utilização está sujeita a regras de coexistência. No Brasil, a Anatel estabelece condições para equipamentos de radiocomunicação de radiação restrita por meio da Resolução nº 680/2017 e dos requisitos técnicos aplicáveis \cite{Anatel2017,Anatel2018}. A discussão regulatória contextualiza o projeto; não constitui ensaio de conformidade nem comprovação de homologação da montagem.
+
+Controles remotos e outros dispositivos de baixa potência utilizam a região de 433 MHz \cite{DavidAlandeOliveiraFerreira2018}. A frequência de sintonia configurada no CC1101 e a frequência de portadora efetivamente medida em um transmissor são grandezas distintas. Este trabalho caracteriza digitalmente o controle utilizado e não calcula alcance máximo ou potência transmitida a partir de modelos teóricos sem os parâmetros de medição necessários.
+
+\section{Modulação e recepção dos comandos RF}
+
+Na modulação por chaveamento de amplitude (ASK), símbolos digitais são representados por amplitudes diferentes da portadora. A modulação liga-desliga (OOK) é um caso particular no qual a portadora é alternadamente transmitida e suprimida. Na recepção, o CC1101 pode disponibilizar o sinal demodulado em uma saída digital no modo serial assíncrono; cabe ao ESP32 medir intervalos, interpretar o perfil temporal e reconhecer os códigos \cite{TexasCC1101,TexasDN022}.
+
+A orientação das antenas, os obstáculos, a interferência e a configuração do receptor influenciam a recepção. Por isso, resultados funcionais a distâncias específicas descrevem apenas as condições ensaiadas; não fornecem, por si, sensibilidade calibrada, perda de quadros ou alcance máximo.
+
+\section{Código fixo, identificação e segurança}\label{codigo_fixo}
+
+A modulação define como a informação é transportada; código fixo designa um padrão lógico reproduzível entre acionamentos equivalentes. A repetibilidade permite cadastrar um comando e reconhecê-lo em recepções posteriores mesmo quando durações medidas apresentam pequenas variações. Neste trabalho, essa propriedade associa os botões do controle às ações do alvo Matter. A interpretação do formato é previamente delimitada no firmware; cadastrar novos valores não equivale a descobrir automaticamente outros protocolos.
+
+Uma transmissão reproduzível também pode ser capturada e reutilizada sem autorização. Os mecanismos de segurança da comunicação Matter não acrescentam autenticação criptográfica à entrada RF legada \cite{Ghanem2022}. Sistemas de código rolante modificam os valores transmitidos entre acionamentos; sua implementação não integra o protótipo e permanece como tema de trabalho futuro.
+
+\section{Interoperabilidade e protocolo Matter}
+
+Equipamentos residenciais de diferentes gerações podem utilizar interfaces incompatíveis entre si \cite{Belli2024,Mota2024}. O Matter oferece um modelo de aplicação comum sobre IP. Nesse modelo, um nó contém endpoints, que agrupam clusters, atributos, comandos e eventos. O cluster OnOff define comandos para solicitar os estados ligado e desligado, além do atributo que representa esse estado \cite{MatterSpecification2024,MatterOnOff2022}.
+
+Um cliente de cluster inicia uma solicitação; um servidor a processa. Isso distingue o comando enviado pelo gateway, a resposta da interação Matter e a atuação física do alvo. Uma resposta de sucesso não mede o instante de mudança do LED. Neste protótipo, o gateway é cliente OnOff e o segundo ESP32 é servidor; o LED permite observar a ação solicitada.
+
+O Matter utiliza IPv6 e pode operar sobre Wi-Fi, Ethernet e Thread \cite{MatterSpecification2024}. O Bluetooth Low Energy pode ser empregado em determinadas formas de comissionamento, mas não foi a via usada para inserir os dois nós desta bancada na rede operacional.
+
+\subsection{Comissionamento e operação dos nós Matter}
+
+O commissioner inclui administrativamente um dispositivo em uma \textit{fabric}. O processo envolve autenticação inicial, atestação e instalação de credenciais operacionais; sessões operacionais autenticadas são tratadas pela pilha Matter \cite{MatterSpecification2024}. O ensaio funcional deste trabalho não auditou esses mecanismos criptográficos.
+
+Na bancada, os dois ESP32 já estavam conectados ao Wi-Fi antes do comissionamento \textit{on-network} por IP com o \textit{chip-tool} \cite{EspressifMatterFAQ}. Depois da inclusão na mesma fabric, uma lista de controle de acesso (ACL) no alvo autorizou o gateway a invocar OnOff, enquanto um binding no gateway identificou o nó e o endpoint de destino \cite{MatterAccessControl,EspressifLightSwitch}. Essas configurações são distintas do cadastro dos códigos RF. Durante a operação, o \textit{chip-tool} não precisa intermediar cada pressão do controle.
+
+A Tabela~\ref{tab:preparacao-matter} separa preparação, operação e verificação, evitando atribuir ao cadastro RF a função de comissionamento.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Etapas de preparação e operação da bancada Matter}\label{tab:preparacao-matter}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} X X}
+\hline
+Etapa & Finalidade & Aplicação na bancada \\
+\hline
+Modelo & Definir cliente e servidor do cluster & Gateway cliente OnOff; alvo servidor com LED \\
+Rede e fabric & Conectar e comissionar os nós & Wi-Fi e \textit{chip-tool} \textit{on-network} \\
+ACL e binding & Autorizar e indicar destino & ACL no alvo; binding no gateway \\
+Cadastro RF & Associar entradas a funções & A→On e B→Off em NVS \\
+Operação & Solicitar ação ao alvo & Gateway envia On ou Off pela rede local \\
+Verificação & Distinguir os resultados & Registros da interação e observação do LED \\
+\hline
+\end{tabularx}
+\fonteproprioautor
+\end{table}
+
+\subsection{Gateway de comandos e distinção em relação à Matter Bridge}
+
+Uma \textit{Matter Bridge} representa dispositivos de outra tecnologia por endpoints do próprio nó de ponte \cite{EspressifMatterBridge}. O protótipo deste trabalho adota outro arranjo: o controle RF fornece uma entrada para um cliente OnOff que solicita ações a um servidor Matter remoto. O cadastro dos botões não cria dispositivos \textit{bridged} nem transforma o controle em nó Matter independente.
+
+\section{Plataforma esp-matter}
+
+A plataforma esp-matter integra a implementação aberta do Matter às ferramentas do ESP-IDF \cite{EspressifMatterIntro}. O exemplo oficial \textit{light\_switch} serviu de referência para a interação do cliente OnOff com o alvo vinculado \cite{EspressifLightSwitch}. O uso dessa referência técnica não atribui ao exemplo o código autoral de recepção RF, decodificação ou cadastro persistente.

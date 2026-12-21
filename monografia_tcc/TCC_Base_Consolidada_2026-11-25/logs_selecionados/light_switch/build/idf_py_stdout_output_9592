@@ -1,0 +1,392 @@
+Command: /home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python /home/luan.barros/esp-idf/tools/idf_monitor.py -p /dev/ttyACM0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/luan.barros/esp/esp-matter/examples/light_switch/build/light_switch.elf /home/luan.barros/esp/esp-matter/examples/light_switch/build/bootloader/bootloader.elf -m '/home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python' '/home/luan.barros/esp-idf/tools/idf.py' '-p' '/dev/ttyACM0'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15820
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.2-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov 12 2026 14:53:25[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.0[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (36) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 esp_secure_cert  unknown          3f 06 0000d000 00002000[0m
+[0;32mI (63) boot:  1 nvs              WiFi data        01 02 00010000 0000c000[0m
+[0;32mI (69) boot:  2 nvs_keys         NVS keys         01 04 0001c000 00001000[0m
+[0;32mI (76) boot:  3 otadata          OTA data         01 00 0001d000 00002000[0m
+[0;32mI (82) boot:  4 phy_init         RF data          01 01 0001f000 00001000[0m
+[0;32mI (89) boot:  5 ota_0            OTA app          00 10 00020000 001e0000[0m
+[0;32mI (95) boot:  6 ota_1            OTA app          00 11 00200000 001e0000[0m
+[0;32mI (102) boot:  7 fctry            WiFi data        01 02 003e0000 00006000[0m
+[0;32mI (109) boot: End of partition table[0m
+[0;32mI (112) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=3a5ach (239020) map[0m
+[0;32mI (205) esp_image: segment 1: paddr=0005a5d4 vaddr=3ffbdb60 size=05a44h ( 23108) load[0m
+[0;32mI (214) esp_image: segment 2: paddr=00060020 vaddr=400d0020 size=11f348h (1176392) map[0m
+[0;32mI (633) esp_image: segment 3: paddr=0017f370 vaddr=3ffc35a4 size=00624h (  1572) load[0m
+[0;32mI (634) esp_image: segment 4: paddr=0017f99c vaddr=40080000 size=1c514h (115988) load[0m
+[0;32mI (685) esp_image: segment 5: paddr=0019beb8 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (699) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (699) boot: Disabling RNG early entropy source...[0m
+[0;32mI (710) cpu_start: Multicore app[0m
+[0;32mI (718) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (718) cpu_start: Pro cpu start user code[0m
+[0;32mI (719) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (720) app_init: Application information:[0m
+[0;32mI (724) app_init: Project name:     light_switch[0m
+[0;32mI (728) app_init: App version:      1.0[0m
+[0;32mI (732) app_init: Compile time:     Nov 12 2026 14:52:38[0m
+[0;32mI (737) app_init: ELF file SHA256:  a4304e382...[0m
+[0;32mI (741) app_init: ESP-IDF:          v6.0.2-dirty[0m
+[0;32mI (746) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (750) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (754) efuse_init: Chip rev:         v3.0[0m
+[0;32mI (758) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (764) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM[0m
+[0;32mI (769) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM[0m
+[0;32mI (774) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM[0m
+[0;32mI (779) heap_init: At 3FFD5688 len 0000A978 (42 KiB): DRAM[0m
+[0;32mI (784) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (790) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (795) heap_init: At 4009C514 len 00003AEC (14 KiB): IRAM[0m
+[0;32mI (802) spi_flash: detected chip: generic[0m
+[0;32mI (804) spi_flash: flash io: dio[0m
+[0;32mI (812) coexist: coex firmware version: 6f3d08c[0m
+[0;32mI (814) main_task: Started on CPU0[0m
+[0;32mI (814) main_task: Calling app_main()[0m
+[0;32mI (844) button: IoT Button Version: 4.2.3[0m
+[0;32mI (854) app_main: Switch created with endpoint_id 1[0m
+[0;32mI (864) wifi:wifi driver task: 3ffdbda8, prio:23, stack:6656, core=0[0m
+[0;32mI (874) wifi:wifi firmware version: 00ad238[0m
+[0;32mI (874) wifi:wifi certification version: v7.0[0m
+[0;32mI (874) wifi:config NVS flash: enabled[0m
+[0;32mI (874) wifi:config nano formatting: disabled[0m
+[0;32mI (884) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (884) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (894) wifi:Init management short buffer num: 32[0m
+[0;32mI (894) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (894) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (904) wifi:Init static rx buffer num: 10[0m
+[0;32mI (904) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (914) wifi_init: rx ba win: 6[0m
+[0;32mI (914) wifi_init: accept mbox: 6[0m
+[0;32mI (914) wifi_init: tcpip mbox: 32[0m
+[0;32mI (914) wifi_init: udp mbox: 6[0m
+[0;32mI (924) wifi_init: tcp mbox: 6[0m
+[0;32mI (924) wifi_init: tcp tx win: 5760[0m
+[0;32mI (924) wifi_init: tcp rx win: 5760[0m
+[0;32mI (934) wifi_init: tcp mss: 1440[0m
+[0;32mI (934) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (934) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (964) chip[DL]: NVS set: chip-counters/reboot-count = 8 (0x8)[0m
+[0;32mI (964) BTDM_INIT: BT controller compile version [e02a38e][0m
+[0;32mI (964) BTDM_INIT: Using main XTAL as clock source[0m
+[0;32mI (964) BTDM_INIT: Bluetooth MAC: 7c:87:ce:23:37:b2[0m
+[0;32mI (974) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (1334) CHIP[DL]: BLE host-controller synced[0m
+[1;31mE (1844) chip[DL]: Long dispatch time: 877 ms, for event type 2[0m
+[0;32mI (1844) chip[DL]: Starting ESP WiFi layer[0m
+[0;32mI (1844) wifi:mode : sta (7c:87:ce:23:37:b0)[0m
+[0;32mI (1844) wifi:enable tsf[0m
+[0;33mW (1844) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (1854) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 43[0m
+[0;32mI (1854) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (1854) chip[DL]: I (1864) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+Posting ESPSystemEvent: Wifi Event with eventId : 2
+[0;32mI (1874) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (1884) chip[SVR]: Initializing session resumption storage...[0m
+[0;32mI (1884) chip[SVR]: Initializing subscription resumption storage...[0m
+[0;32mI (1894) chip[SVR]: Server initializing...[0m
+[0;32mI (1894) chip[TS]: Last Known Good Time: 2023-10-14T01:16:48[0m
+[0;32mI (1904) chip[DMG]: AccessControl: initializing[0m
+[0;32mI (1904) chip[DMG]: Examples::AccessControlDelegate::Init[0m
+[0;32mI (1914) chip[DMG]: AccessControl: setting[0m
+[0;32mI (1914) chip[DMG]: DefaultAclStorage: initializing[0m
+[0;32mI (1924) chip[DMG]: DefaultAclStorage: 0 entries loaded[0m
+[0;32mI (1924) chip[SVR]: WARNING: mTestEventTriggerDelegate is null[0m
+[0;32mI (1954) chip[DMG]: AccessControlCluster: initializing[0m
+[0;32mI (1964) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (1964) chip[DIS]: Updating services using commissioning mode 1[0m
+[0;32mI (1964) chip[DIS]: CHIP minimal mDNS configured as 'Commissionable node device'; instance name: 63A4FF7464104F62.[0m
+[0;32mI (1974) chip[DIS]: mDNS service published: _matterc._udp[0m
+[0;32mI (1974) chip[IN]: CASE Server enabling CASE session setups[0m
+[0;32mI (1984) chip[SVR]: Joining Multicast groups[0m
+[0;32mI (1984) chip[SVR]: Server Listening...[0m
+[0;32mI (1994) chip[DL]: WIFI_EVENT_STA_START[0m
+[0;33mW (1994) wifi:Haven't to connect to a suitable AP now![0m
+I (2esp_wifi_connect() failed: ESP_ERR_WIFI_CONN
+[5n[0;32mI (2014) chip[DL]: Configuring CHIPoBLE advertising (interval 25 ms, connectable)[0m
+[0;32mI (2024) NimBLE: GAP procedure initiated: advertise; [0m
+[0;32mI (2024) NimBLE: disc_mode=2[0m
+[0;32mI (2034) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=40 adv_itvl_max=40[0m
+[0;32mI (2034) NimBLE: [0m
+
+[0;32mI (2034) chip[DL]: CHIPoBLE advertising started[0m
+[0;32mI (2034) app_main: Commissioning window opened[0m
+> I (2994) main_task: Returned from app_main()
+[0ndating network status: Error ESP32:0x0500300F
+I (etwork when uptoli: Wifi Event with eventId : 5
+[0;32mI (6454) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (6474) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (6474) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (6474) chip[DL]: Failed to get confidating network status: Error ESP32:0x0500300F[0m
+[0;32mI (6514) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (6514) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (6614) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (6614) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (6624) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (6624) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (6634) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (6644) chip[DL]: Done driving station state, nothing else to do...[0m
+ork when updating network status: Error ESto get configured netwvpolent: Wifi Event with eventId : 5
+[0;32mI (11454) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (11454) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (11464) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (11474) chip[DL]: Failed to geork when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (11514) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (11514) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (11614) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (11614) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (11624) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (11624) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (11634) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (11634) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Errored to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (16454) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (16454) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (16464) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (16464) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (16514) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (16514) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (16614) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (16614) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (16624) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (16624) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (16634) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (16634) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: EFailed to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (21454) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (21454) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (21464) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (21464) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (21504) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (21514) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (21614) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (21614) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (21614) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (21624) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (21634) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (21634) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Erroled to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (26454) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (26454) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (26464) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (26464) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (26494) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (26514) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (26614) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (26614) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (26614) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (26624) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (26634) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (26634) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error ESPo get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (31444) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (31464) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (31464) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (31464) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (31504) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (31504) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (31604) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (31614) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (31614) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (31614) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (31634) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (31634) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (31964) chip[DL]: bleAdv Timeout : Start slow advertisement[0m
+[0;32mI (31964) chip[DL]: Configuring CHIPoBLE advertising (interval 500 ms, connectable)[0m
+[0;32mI (31964) chip[DL]: Device already advertising, stop active advertisement and restart[0m
+[0;32mI (31974) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (31984) NimBLE: GAP procedure initiated: advertise; [0m
+[0;32mI (31984) NimBLE: disc_mode=2[0m
+[0;32mI (31994) NimBLE:  adv_channel_map=0 own_addr_type=1 adv_filter_policy=0 adv_itvl_min=800 adv_itvl_max=800[0m
+[0;32mI (31994) NimBLE: [0m
+
+rk when updating network status: Error ESPo get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (36444) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (36454) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (36464) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (36464) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (36504) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (36504) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (36604) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (36604) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (36614) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (36614) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (36624) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (36634) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error ESP3 get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (41444) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (41454) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (41454) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (41454) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (41504) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (41504) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (41604) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (41604) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (41604) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (41614) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (41624) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (41624) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error ESPo get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (46434) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (46454) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (46454) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (46454) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (46494) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (46494) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (46594) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (46604) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (46604) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (46604) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (46614) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (46624) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error E to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (51434) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (51444) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (51444) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (51454) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (51494) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (51494) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (51594) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (51594) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (51604) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (51604) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (51614) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (51614) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error ESto get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (56434) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (56444) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (56444) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (56444) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (56494) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (56494) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (56594) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (56594) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (56594) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (56594) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (56614) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (56614) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Erroled to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (61424) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (61434) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (61444) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (61444) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (61484) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (61484) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (61584) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (61584) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (61594) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (61594) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (61604) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (61604) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Errored to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (66424) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (66434) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (66434) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (66434) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (66484) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (66484) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (66584) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (66584) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (66584) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (66594) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (66604) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (66604) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Errored to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (71414) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (71434) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (71434) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (71434) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (71474) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (71474) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (71574) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (71584) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (71584) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (71584) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (71594) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (71604) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status:: Failed to get configured netwoeolint: Wifi Event with eventId : 5
+[0;32mI (76414) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (76424) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (76434) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (76434) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (76474) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (76474) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (76574) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (76574) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (76584) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (76584) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (76594) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (76594) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: Error ESP3 get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (81414) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (81424) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (81424) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (81424) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (81474) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (81474) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (81574) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (81574) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (81574) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (81584) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (81594) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (81594) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status: EFailed to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (86404) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (86424) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (86424) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (86424) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (86464) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (86464) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (86564) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (86574) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (86574) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (86574) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (86584) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (86594) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status]: Failed to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (91404) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (91414) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (91414) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (91424) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (91464) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (91464) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (91564) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (91564) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (91574) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (91574) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (91584) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (91584) chip[DL]: Done driving station state, nothing else to do...[0m
+rk when updating network status:  Failed to get configured netwoepolnt: Wifi Event with eventId : 5
+[0;32mI (96404) chip[DL]: WIFI_EVENT_STA_DISCONNECTED[0m
+[0;32mI (96414) chip[DL]: WiFi station state change: Connecting -> Connecting_Failed[0m
+[0;33mW (96414) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (96414) chip[DL]: Failed to getrk when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (96454) chip[DL]: Next WiFi station reconnect in 100 ms[0m
+[0;32mI (96464) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;33mW (96564) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (96564) chip[DL]: Attempting to connect WiFi station interface[0m
+[0;32mI (96564) chip[DL]: WiFi station state change: NotConnected -> Connecting[0m
+[0;33mW (96564) wifi:Haven't to connect to a suitable AP now![0m
+[1;31mE (96584) chip[DL]: Failed to get configured network when updating network status: Error ESP32:0x0500300F[0m
+[0;32mI (96584) chip[DL]: Done driving station state, nothing else to do...[0m

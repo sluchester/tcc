@@ -59,7 +59,7 @@
 
 % Pacotes de citações
 \RequirePackage[brazilian,hyperpageref]{backref}	 % Paginas com as citações na bibl
-\RequirePackage[alf]{abntex2cite}	% Citações padrão ABNT
+\RequirePackage[alf,no-abnt-option-file]{abntex2cite}	% Citações padrão ABNT; arquivo de opções declarado explicitamente no documento
 
 
 %-----------------------------------------------%

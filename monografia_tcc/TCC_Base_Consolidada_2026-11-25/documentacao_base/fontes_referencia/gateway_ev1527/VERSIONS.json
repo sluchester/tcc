@@ -1,0 +1,9 @@
+{
+  "esp_matter_commit": "b43e5a8808f6c3cafa33fd5bfa1576bf74dc2fb7",
+  "esp_idf": "v6.0.2",
+  "platformio_espressif32": "6.9.0",
+  "rc_switch": "2.6.4",
+  "cc1101_driver_tag": "v2.5.7",
+  "cc1101_driver_commit": "b8c6af4c7c2214cd77a4e9b2e2cb37b24b393605",
+  "status": "proposta experimental; compilacao de firmware e testes fisicos pendentes"
+}

@@ -1,0 +1,16 @@
+{
+  "comando": [
+    "readelf",
+    "--debug-dump=rawline",
+    "/home/luan.barros/esp/esp-matter/examples/rf_matter_switch/build/esp-idf/main/CMakeFiles/__idf_main.dir/rf_adapter.cpp.obj"
+  ],
+  "sha256_objeto": "70e93af0153e58a4e9d4b4b613e112eb2d444b006c9fd9167c77bfb617dc658a",
+  "saida_selecionada": [
+    "  DWARF Version:               4",
+    "  Entry\tDir\tTime\tSize\tName",
+    "  1\t1\t0\t0\trf_adapter.cpp",
+    "  7\t1\t0\t0\tev1527.hpp",
+    "  57\t1\t0\t0\trf_profile.h"
+  ],
+  "limite": "DWARF 4 identifica fontes/headers e caminhos; não fornece checksums MD5 do texto. Objeto não incluído."
+}

@@ -1,82 +1,36 @@
 \chapter{Introdução}\label{cap:introducao}
 
-A automação residencial tem evoluído com a incorporação de dispositivos conectados destinados ao controle, monitoramento,
- conforto, segurança e eficiência energética. Paralelamente à expansão da Internet das Coisas (IoT), diferentes tecnologias de 
- comunicação foram empregadas na construção desses sistemas, o que resultou em um ambiente composto por dispositivos com 
- diferentes protocolos, interfaces e formas de operação. Essa heterogeneidade constitui um dos desafios para a 
- interoperabilidade em residências inteligentes, principalmente quando equipamentos de gerações anteriores precisam coexistir 
- com plataformas mais recentes \cite{Mota2024}.
+A automação residencial reúne equipamentos de diferentes fabricantes, gerações e protocolos. Essa heterogeneidade dificulta a interoperabilidade quando dispositivos antigos precisam coexistir com plataformas atuais \cite{Belli2024,Mota2024}. Entre as interfaces legadas estão controles remotos de radiofrequência (RF) na região de 433 MHz. Ferreira e Ribeiro \citeyear{DavidAlandeOliveiraFerreira2018} examinaram o uso de módulos dessa faixa em monitoramento residencial.
 
-Entre os equipamentos ainda utilizados encontram-se dispositivos de radiofrequência que operam na região de 433 MHz, presentes 
-em aplicações como sensores, alarmes, interruptores, tomadas controladas e sistemas de acionamento remoto. \cite
-{DavidAlandeOliveiraFerreira2018} demonstram a aplicação de módulos de RF em 433 MHz em um sistema de monitoramento residencial 
-e analisam aspectos relacionados à transmissão, à potência recebida e ao alcance da comunicação, evidenciando a aplicabilidade 
-dessa faixa em sistemas de baixo custo destinados ao ambiente doméstico.
+Parte desses controles transmite comandos de código fixo: uma mesma função pode ser reconhecida novamente pelo padrão lógico recebido. A repetibilidade permite o cadastro de um comando, mas também torna possível sua captura e reprodução indevida. Sistemas de código rolante alteram o valor transmitido entre acionamentos e oferecem outra abordagem de proteção \cite{Ghanem2022}. Este trabalho limita-se ao código fixo e a uma demonstração não crítica com LED.
 
-Parte desses sistemas emprega modulações simples, como Amplitude Shift Keying (ASK) e On-Off Keying (OOK), e utiliza diferentes 
-estratégias para representar os comandos transmitidos. Entre elas encontram-se sistemas de código fixo, nos quais um determinado 
-comando apresenta uma sequência de transmissão reproduzível, e sistemas de código rolante, nos quais informações transmitidas 
-são modificadas entre acionamentos como parte de mecanismos destinados a dificultar ataques de repetição. Estudos sobre sistemas 
-de código rolante demonstram que sua implementação introduz mecanismos adicionais relacionados à segurança e ao estado da 
-comunicação entre transmissor e receptor \cite{Ghanem2022}.
+O Matter fornece um modelo de aplicação para dispositivos em rede IP \cite{MatterSpecification2024}. Um controle RF legado não executa essa pilha. Neste trabalho, a investigação concentra-se no uso desse controle como entrada para o acionamento de um dispositivo Matter: o CC1101 recebe o sinal, o ESP32 reconhece um código cadastrado e solicita a ação correspondente a um alvo na rede local. O controle remoto não precisa ser modificado.
 
-Neste trabalho, o escopo é deliberadamente restrito a dispositivos baseados em código fixo. Essa escolha não implica que essa 
-técnica apresente maior segurança em relação ao código rolante. Pelo contrário, a repetibilidade dos comandos constitui uma 
-limitação conhecida em aplicações nas quais a proteção contra reprodução não autorizada é requisito fundamental. Entretanto, a 
-mesma característica possibilita investigar, de maneira controlada, a captura, a identificação, o armazenamento, o mapeamento e 
-a retransmissão de comandos por um gateway intermediário. Dessa forma, é possível concentrar o estudo no problema de 
-interoperabilidade entre dispositivos legados e plataformas modernas, sem incorporar ao protótipo mecanismos proprietários de 
-geração, autenticação ou sincronização de códigos variáveis.
+O protótipo emprega uma placa ESP32-WROOM-32 e um módulo CC1101. O gateway desempenha a função de cliente OnOff; um segundo ESP32 executa o servidor Matter e aciona um LED. O cadastro local associa dois códigos às funções predefinidas de ligar e desligar. Comissionamento, permissões de acesso e binding preparam a comunicação entre os nós. A implementação tomou como referência o exemplo oficial \textit{light\_switch} da Espressif \cite{EspressifLightSwitch}.
 
-A interoperabilidade tornou-se um tema central na automação residencial devido à existência de ecossistemas desenvolvidos por 
-diferentes fabricantes. O protocolo Matter surgiu com o objetivo de estabelecer uma camada comum para a comunicação entre 
-dispositivos de casa inteligente, utilizando tecnologias baseadas em IP e um modelo de dados compartilhado. Trabalhos como os de 
-\cite{Zegeye2023}, \cite{Belli2024} e \cite{Mota2024} discutem o uso do Matter como alternativa para reduzir a fragmentação e 
-ampliar a interoperabilidade entre dispositivos e plataformas de automação residencial.
+\section{Justificativa}\label{justificativa}
 
-Entretanto, dispositivos RF legados em 433 MHz não implementam nativamente a pilha Matter. Para incorporá-los a esse ecossistema 
-torna-se necessária uma camada intermediária capaz de interpretar ou reproduzir sua interface de radiofrequência e 
-representá-los de acordo com o modelo de dispositivos do Matter. Nesse contexto, o conceito de ponte, ou \textit{Matter Bridge}, 
-permite que dispositivos que utilizam tecnologias externas ao Matter sejam representados dentro de uma rede compatível por meio 
-de pontos de extremidade associados às suas funcionalidades.
+A proposta investiga o reaproveitamento de um controle RF de código fixo como interface de acionamento de um alvo Matter. O elemento intermediário configurável permite relacionar uma entrada legada a uma aplicação de automação padronizada. No recorte adotado, a validação funcional verifica a associação entre os códigos cadastrados e as ações observadas no alvo. A persistência é uma propriedade implementada no fonte; sua verificação experimental completa constitui uma etapa documental ainda pendente.
 
-Diante desse cenário, este trabalho propõe o desenvolvimento e a avaliação experimental de um gateway destinado à integração de 
-dispositivos residenciais legados de radiofrequência em 433 MHz, baseados em código fixo, com ecossistemas compatíveis com 
-Matter. A solução utiliza um microcontrolador da família ESP32 associado ao transceptor CC1101 para a interface de 
-radiofrequência e emprega a pilha esp-matter para a comunicação com o ecossistema Matter. Um aplicativo de configuração 
-complementa a solução, permitindo cadastrar dispositivos, associar comandos de radiofrequência às suas respectivas funções e 
-realizar o mapeamento dessas funções para pontos de extremidade Matter.
+A investigação não pressupõe compatibilidade com todos os controles de 433 MHz nem implementa a transmissão RF acionada por Matter. Como comandos de código fixo continuam reproduzíveis, a demonstração com LED não comprova adequação a funções críticas de controle de acesso \cite{Ghanem2022}.
 
-\subsection{Justificativa}
-\label{jusitificativa}
+\section{Problema de pesquisa}\label{problema_pesquisa}
 
-A substituição integral de dispositivos residenciais legados por equipamentos nativamente compatíveis com tecnologias atuais pode aumentar o custo de adoção da automação e levar ao descarte de equipamentos que ainda apresentam funcionalidade adequada. Uma alternativa consiste em utilizar um gateway capaz de atuar como intermediário entre a interface RF já existente e um protocolo moderno de interoperabilidade.
+Como receber e reconhecer comandos de um controle remoto de código fixo na região de 433 MHz e traduzi-los, por meio de um gateway com cadastro persistente, em ações de ligar e desligar um dispositivo Matter na rede local?
 
-A escolha do código fixo delimita o problema experimental e permite investigar a comunicação nas duas direções. No sentido RF–Matter, o gateway pode reconhecer um comando previamente cadastrado e converter o evento para uma representação correspondente no ecossistema Matter. No sentido Matter–RF, um comando recebido pela interface Matter pode ser associado à retransmissão do sinal de código fixo previamente caracterizado. Essa possibilidade torna o código fixo adequado ao estudo da arquitetura de integração proposta e permite avaliar aspectos como taxa de sucesso, latência, confiabilidade e comportamento da comunicação entre os diferentes componentes do sistema.
+\section{Objetivos}\label{objetivos}
 
-O código rolante permanece relevante para sistemas que exigem maior proteção contra ataques de repetição, porém sua implementação envolve questões adicionais que ultrapassam o objetivo principal deste trabalho. Sua utilização em gateways de interoperabilidade, incluindo a investigação de diferentes famílias de código rolante e sua aplicação em ambientes residenciais, é considerada uma possibilidade de continuidade da pesquisa.
+\subsection{Objetivo geral}\label{objetivo_geral}
 
-\subsection{Problema de pesquisa}
-\label{problema_pesquisa}
+Desenvolver e validar funcionalmente um protótipo de gateway baseado em ESP32 e CC1101, capaz de receber comandos de um controle remoto de código fixo na região de 433 MHz e traduzi-los em comandos Matter para o acionamento de um dispositivo na rede local.
 
-Considerando a existência de dispositivos residenciais legados que utilizam comunicação em 433 MHz e código fixo, e considerando a necessidade de interoperabilidade com plataformas modernas de automação, estabelece-se o seguinte problema de pesquisa:
+\subsection{Objetivos específicos}\label{objetivo_especificos}
 
-\textbf{Como integrar dispositivos residenciais legados de radiofrequência em 433 MHz baseados em código fixo a um ecossistema compatível com Matter por meio de um gateway configurável?}
-
-\subsection{Objetivo Geral}
-\label{objetivo_geral}
-
-Desenvolver e avaliar experimentalmente um gateway capaz de integrar dispositivos residenciais legados que utilizam radiofrequência em 433 MHz e código fixo a ecossistemas compatíveis com o protocolo Matter.
-
-\subsection{Objetivos Específicos}
-\label{objetivo_especificos}
-
-\begin{itemize}
-    \item caracterizar a comunicação em 433 MHz empregada pelos dispositivos de código fixo selecionados para os ensaios;
-    \item desenvolver o hardware do gateway utilizando um microcontrolador ESP32 e um transceptor CC1101;
-    \item implementar mecanismos de recepção, captura, identificação, armazenamento e retransmissão de comandos de código fixo;
-    \item desenvolver uma interface de configuração para cadastrar dispositivos e associar comandos de radiofrequência às respectivas funcionalidades;
-    \item implementar a representação dos dispositivos legados por meio de uma ponte Matter utilizando a pilha esp-matter;
-    \item validar experimentalmente a comunicação nos sentidos RF–Matter e Matter–RF;
-    \item avaliar o desempenho da solução por meio de métricas definidas para os ensaios, incluindo taxa de sucesso e latência de operação.
-\end{itemize}
+\begin{enumerate}
+    \item Caracterizar os códigos e as temporizações dos sinais do controle remoto selecionado para os ensaios.
+    \item Montar o gateway com ESP32 e CC1101 para recepção e processamento dos sinais RF.
+    \item Implementar a decodificação e o reconhecimento dos códigos cadastrados, com tratamento das repetições transmitidas pelo controle.
+    \item Implementar o cadastro, a exclusão e o armazenamento persistente dos códigos, associados às funções predefinidas de ligar e desligar.
+    \item Enviar comandos OnOff a um alvo Matter comissionado e vinculado ao gateway por meio da pilha esp-matter.
+    \item Validar o fluxo RF→Matter pela atuação observada no LED do alvo e verificar a manutenção do cadastro após reinicialização.
+\end{enumerate}

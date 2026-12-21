@@ -1,0 +1,139 @@
+[
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/rf_matter_switch/sdkconfig",
+    "copia": "configuracoes/rf_matter_switch/sdkconfig",
+    "linhas": [
+      3878,
+      3880
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/rf_matter_switch/main/custom_provider/dynamic_commissionable_data_provider.cpp",
+    "copia": "fontes/gateway_funcional/main/custom_provider/dynamic_commissionable_data_provider.cpp",
+    "linhas": [
+      30
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/rf_matter_switch/build/log/idf_py_stdout_output_31405",
+    "copia": "logs_selecionados/rf_matter_switch/build/idf_py_stdout_output_31405",
+    "linhas": [
+      118,
+      773,
+      1546
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/rf_target_led/sdkconfig",
+    "copia": "configuracoes/rf_target_led/sdkconfig",
+    "linhas": [
+      3870,
+      3872
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/rf_target_led/build/log/idf_py_stdout_output_51045",
+    "copia": "logs_selecionados/rf_target_led/build/idf_py_stdout_output_51045",
+    "linhas": [
+      147,
+      152,
+      181
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/light_switch/sdkconfig",
+    "copia": "configuracoes/light_switch/sdkconfig",
+    "linhas": [
+      3878,
+      3880
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/light_switch/main/custom_provider/dynamic_commissionable_data_provider.cpp",
+    "copia": "fontes/matter_sem_rf/main/custom_provider/dynamic_commissionable_data_provider.cpp",
+    "linhas": [
+      30
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/light_switch/build/log/idf_py_stdout_output_10027",
+    "copia": "logs_selecionados/light_switch/build/idf_py_stdout_output_10027",
+    "linhas": [
+      313,
+      332,
+      356,
+      649,
+      654,
+      673,
+      702,
+      1050
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/light_switch/build/log/idf_py_stdout_output_16584",
+    "copia": "logs_selecionados/light_switch/build/idf_py_stdout_output_16584",
+    "linhas": [
+      157,
+      162,
+      189,
+      351,
+      374,
+      561,
+      584
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/light_switch/build/log/idf_py_stdout_output_67743",
+    "copia": "logs_selecionados/light_switch/build/idf_py_stdout_output_67743",
+    "linhas": [
+      115
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/light_switch/build/log/idf_py_stdout_output_69866",
+    "copia": "logs_selecionados/light_switch/build/idf_py_stdout_output_69866",
+    "linhas": [
+      122,
+      435
+    ]
+  },
+  {
+    "original": "/home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/README.md",
+    "copia": "fontes/diagnosticos_spi_rf/README.md",
+    "linhas": [
+      204,
+      210
+    ]
+  },
+  {
+    "original": "/home/luan.barros/Downloads/Configurador_USB_Gateway_Matter_v1/configurador_usb/gateway-sessao-teste1.txt",
+    "copia": "logs_selecionados/gateway-sessao-teste1.txt",
+    "linhas": [
+      122,
+      319
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/rf_matter_switch/main/Kconfig.projbuild",
+    "copia": "fontes/gateway_funcional/main/Kconfig.projbuild",
+    "linhas": [
+      13,
+      29
+    ]
+  },
+  {
+    "original": "/home/luan.barros/esp/esp-matter/examples/light_switch/main/Kconfig.projbuild",
+    "copia": "fontes/matter_sem_rf/main/Kconfig.projbuild",
+    "linhas": [
+      13,
+      29
+    ]
+  },
+  {
+    "original": "/home/luan.barros/Downloads/Gateway_EV1527_Matter_Codigos/gateway_ev1527/README.md",
+    "copia": "fontes/diagnosticos_spi_rf/README.md",
+    "linhas": [
+      207
+    ]
+  }
+]

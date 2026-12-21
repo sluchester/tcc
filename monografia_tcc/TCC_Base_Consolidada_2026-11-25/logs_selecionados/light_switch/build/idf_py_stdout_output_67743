@@ -1,0 +1,171 @@
+Command: /home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python /home/luan.barros/esp-idf/tools/idf_monitor.py -p /dev/ttyUSB0 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 /home/luan.barros/esp/esp-matter/examples/light_switch/build/light_switch.elf /home/luan.barros/esp/esp-matter/examples/light_switch/build/bootloader/bootloader.elf -m '/home/luan.barros/.espressif/python_env/idf6.0_py3.13_env/bin/python' '/home/luan.barros/esp-idf/tools/idf.py' '-p' '/dev/ttyUSB0'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15820
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.2-dirty 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Nov 17 2026 17:16:25[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.0[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (36) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (43) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (50) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 nvs              WiFi data        01 02 0000d000 00006000[0m
+[0;32mI (63) boot:  1 phy_init         RF data          01 01 00013000 00001000[0m
+[0;32mI (69) boot:  2 factory          factory app      00 00 00020000 003e0000[0m
+[0;32mI (76) boot: End of partition table[0m
+[0;32mI (79) esp_image: segment 0: paddr=00020020 vaddr=3f400020 size=36b5ch (224092) map[0m
+[0;32mI (167) esp_image: segment 1: paddr=00056b84 vaddr=3ffbdb60 size=06018h ( 24600) load[0m
+[0;32mI (176) esp_image: segment 2: paddr=0005cba4 vaddr=40080000 size=03474h ( 13428) load[0m
+[0;32mI (182) esp_image: segment 3: paddr=00060020 vaddr=400d0020 size=112d5ch (1125724) map[0m
+[0;32mI (583) esp_image: segment 4: paddr=00172d84 vaddr=40083474 size=18ecch (102092) load[0m
+[0;32mI (626) esp_image: segment 5: paddr=0018bc58 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (640) boot: Loaded app from partition at offset 0x20000[0m
+[0;32mI (640) boot: Disabling RNG early entropy source...[0m
+[0;32mI (651) cpu_start: Multicore app[0m
+[0;32mI (659) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (659) cpu_start: Pro cpu start user code[0m
+[0;32mI (659) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (661) app_init: Application information:[0m
+[0;32mI (665) app_init: Project name:     light_switch[0m
+[0;32mI (669) app_init: App version:      1.0[0m
+[0;32mI (673) app_init: Compile time:     Nov 17 2026 17:15:35[0m
+[0;32mI (678) app_init: ELF file SHA256:  cded949ea...[0m
+[0;32mI (682) app_init: ESP-IDF:          v6.0.2-dirty[0m
+[0;32mI (687) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (690) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (694) efuse_init: Chip rev:         v3.0[0m
+[0;32mI (698) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (705) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM[0m
+[0;32mI (710) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM[0m
+[0;32mI (715) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM[0m
+[0;32mI (720) heap_init: At 3FFD51F8 len 0000AE08 (43 KiB): DRAM[0m
+[0;32mI (725) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (730) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (736) heap_init: At 4009C340 len 00003CC0 (15 KiB): IRAM[0m
+[0;32mI (743) spi_flash: detected chip: generic[0m
+[0;32mI (745) spi_flash: flash io: dio[0m
+[0;32mI (753) coexist: coex firmware version: 6f3d08c[0m
+[0;32mI (754) main_task: Started on CPU0[0m
+[0;32mI (754) main_task: Calling app_main()[0m
+[0;32mI (804) target: ENDPOINT=1[0m
+[0;32mI (824) wifi:wifi driver task: 3ffdb818, prio:23, stack:6656, core=0[0m
+[0;32mI (834) wifi:wifi firmware version: 00ad238[0m
+[0;32mI (834) wifi:wifi certification version: v7.0[0m
+[0;32mI (834) wifi:config NVS flash: enabled[0m
+[0;32mI (834) wifi:config nano formatting: disabled[0m
+[0;32mI (844) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (844) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (854) wifi:Init management short buffer num: 32[0m
+[0;32mI (854) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (854) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (864) wifi:Init static rx buffer num: 10[0m
+[0;32mI (864) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (874) wifi_init: rx ba win: 6[0m
+[0;32mI (874) wifi_init: accept mbox: 6[0m
+[0;32mI (874) wifi_init: tcpip mbox: 32[0m
+[0;32mI (874) wifi_init: udp mbox: 6[0m
+[0;32mI (884) wifi_init: tcp mbox: 6[0m
+[0;32mI (884) wifi_init: tcp tx win: 5760[0m
+[0;32mI (884) wifi_init: tcp rx win: 5760[0m
+[0;32mI (894) wifi_init: tcp mss: 1440[0m
+[0;32mI (894) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (894) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (914) chip[DL]: NVS set: chip-counters/reboot-count = 2 (0x2)[0m
+[0;32mI (914) BTDM_INIT: BT controller compile version [e02a38e][0m
+[0;32mI (914) BTDM_INIT: Using main XTAL as clock source[0m
+[0;32mI (914) BTDM_INIT: Bluetooth MAC: 94:b5:55:f8:9c:3a[0m
+[0;32mI (924) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (1284) CHIP[DL]: BLE host-controller synced[0m
+[1;31mE (1784) chip[DL]: Long dispatch time: 867 ms, for event type 2[0m
+[0;32mI (1784) chip[DL]: Starting ESP WiFi layer[0m
+[0;32mI (1784) wifi:mode : sta (94:b5:55:f8:9c:38)[0m
+[0;32mI (1784) wifi:enable tsf[0m
+[0;33mW (1784) wifi:Haven't to connect to a suitable AP now![0m
+[0;32mI (1794) chip[DL]: I (1794) chip[DL]: Attempting to connect WiFi station interface[0m
+Posting ESPSystemEvent: Wifi Event with eventId : 43I (1804) chip[DL]: WiFi station state change: NotConnected -> Connecting
+[0;32mI (1804) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (1814) wifi:new:<2,1>, old:<1,0>, ap:<255,255>, sta:<2,1>, prof:1, snd_ch_cfg:0x0I (1814) chip[SVR]: [0m
+
+Initializing session resumption storage...
+[0;32mI (1824) wifi:I (1824) chip[SVR]: state: init -> auth (0xb0)Initializing subscription resumption storage...[0m
+
+[0;32mI (1844) chip[SVR]: Server initializing...[0m
+[0;32mI (1844) chip[TS]: Last Known Good Time: 2023-10-14T01:16:48[0m
+[0;32mI (1844) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (1844) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 2[0m
+[0;32mI (1854) chip[DL]: Posting ESPSystemEvent: Wifi Event with eventId : 43[0m
+[0;32mI (1854) chip[FP]: Fabric index 0x1 was retrieved from storage. Compressed FabricId 0x799A1E91DCD7C33A, FabricId 0x0000000000000001, NodeId 0x0000000000005164, VendorId 0xFFF1[0m
+[0;32mI (1864) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (1874) chip[DMG]: AccessControl: initializing[0m
+[0;32mI (1884) chip[DMG]: Examples::AccessControlDelegate::Init[0m
+[0;32mI (1894) chip[DMG]: AccessControl: setting[0m
+[0;32mI (1894) chip[DMG]: DefaultAclStorage: initializing[0m
+[0;32mI (1904) chip[DMG]: DefaultAclStorage: 1 entries loaded[0m
+[0;32mI (1904) chip[SVR]: WARNING: mTestEventTriggerDelegate is null[0m
+[0;32mI (1914) wifi:connected with SMART_LOCKER_TESTE, aid = 2, channel 2, 40U, bssid = [CAMPO_SENSIVEL_REDACTADO]
+[0;32mI (1914) wifi:security: WPA2-PSK, phy: bgn, rssi: -58, cipher(pairwise:0x3, group:0x3), pmf:0[0m
+[0;32mI (1934) wifi:pm start, type: 1[0m
+
+[0;32mI (1934) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (1934) chip[ZCL]: Boot reason: 1[0m
+[0;32mI (1944) chip[ZCL]: Endpoint 1 On/off already set to new value[0m
+[0;32mI (1944) chip[DL]: I (1944) chip[SVR]: Posting ESPSystemEvent: Wifi Event with eventId : 4[0m
+SCENE_DEBUG: RegisterSceneHandler ep=1 handler=0x3ffca560 listEmpty=0
+[0;32mI (1954) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 9[0m
+[0;32mI (1964) chip[DMG]: AccessControlCluster: initializing[0m
+[0;32mI (1974) chip[SVR]: Fabric already commissioned. Disabling BLE advertisement[0m
+[0;32mI (1974) chip[IN]: CASE Server enabling CASE session setups[0m
+[0;32mI (1984) chip[SVR]: Joining Multicast groups[0m
+[0;32mI (1994) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (1994) chip[SVR]: Server Listening...[0m
+[0;32mI (1994) chip[DL]: WIFI_EVENT_STA_START[0m
+[0;32mI (2004) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (2004) chip[DL]: WIFI station state change: Connecting_Succeeded -> Connected[0m
+[5n[0;32mI (2024) chip[DL]: WiFi station interface connected[0m
+[0;32mI (2034) chip[DL]: Done driving station state, nothing else to do...[0m
+[0;32mI (2034) chip[DL]: Updating advertising data[0m
+[0;32mI (2034) NimBLE: GAP procedure initiated: stop advertising.[0m
+
+[0;32mI (2054) chip[DL]: BLE deinit successful and memory reclaimed[0m
+> I (2974) main_task: Returned from app_main()
+[0;32mI (3014) esp_netif_handlers: sta ip: 192.168.0.102, mask: 255.255.255.0, gw: 192.168.0.1[0m
+[0;32mI (3014) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 0[0m
+[0;32mI (3014) chip[DL]: IP_EVENT_STA_GOT_IP[0m
+[0;32mI (3034) chip[DL]: IPv4 address changed on WiFi station interface: 192.168.0.102/255.255.255.0 gateway 192.168.0.1[0m
+[0;32mI (3034) chip[DL]: IPv4 Internet connectivity ESTABLISHED[0m
+[0;32mI (3044) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (3054) chip[DIS]: Updating services using commissioning mode 0[0m
+[0;32mI (3054) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000005164[0m
+[0;32mI (3064) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000005164.[0m
+[0;32mI (3074) chip[DIS]: mDNS service published: _matter._tcp[0m
+
+
+> [0nI (3814) chip[DL]: Posting ESPSystemEvent: IP Event with eventId : 3
+[0;32mI (3814) chip[DL]: IP_EVENT_GOT_IP6[0m
+[0;32mI (3814) chip[DL]: IPv6 addr available. Ready on WIFI_STA_DEF interface: fe80:0000:0000:0000:96b5:55ff:fef8:9c38[0m
+[0;32mI (3834) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (3844) chip[DIS]: Updating services using commissioning mode 0[0m
+[0;32mI (3854) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000005164[0m
+[0;32mI (3854) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000005164.[0m
+[0;32mI (3874) chip[DIS]: mDNS service published: _matter._tcp[0m
+[0;32mI (3874) chip[DIS]: CHIP minimal mDNS started advertising.[0m
+[0;32mI (3884) chip[DIS]: Updating services using commissioning mode 0[0m
+[0;32mI (3894) chip[DIS]: Advertise operational node 799A1E91DCD7C33A-0000000000005164[0m
+[0;32mI (3894) chip[DIS]: CHIP minimal mDNS configured as 'Operational device'; instance name: 799A1E91DCD7C33A-0000000000005164.[0m
+[0;32mI (3914) chip[DIS]: mDNS service published: _matter._tcp[0m
+[0;32mI (3914) chip[SVR]: Server initialization complete[0m
+[0;32mI (3924) chip[IM]: No subscriptions to resume[0m
+
+
+Error: -1
+> 

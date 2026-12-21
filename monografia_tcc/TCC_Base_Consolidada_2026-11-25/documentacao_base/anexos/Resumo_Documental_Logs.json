@@ -1,0 +1,101 @@
+{
+  "catalog": [
+    {
+      "source": "L1",
+      "filename": "logs-comissionamento-matter(1).txt",
+      "bytes": 136205,
+      "lines": 1487,
+      "sha256": "f221ef9cf742ea9889dc7024064f757adfff203dc69c7dbc5f519bd9ad2c8f70",
+      "host_first": 1794594259.656,
+      "host_last": 1794594422.199,
+      "host_first_local": "2026-11-13T15:24:19.656000-03:00",
+      "host_last_local": "2026-11-13T15:27:02.199000-03:00",
+      "counts": {
+        "matter_resultado": 1,
+        "commissioning_concluido": 1,
+        "servidor_commissioning_concluido": 1
+      }
+    },
+    {
+      "source": "L2",
+      "filename": "logs-comissionamento-esp2-led.txt",
+      "bytes": 74533,
+      "lines": 796,
+      "sha256": "dc73ad50c285244e4bacecc7d563e8eda2b4aa06b52bdcfdd0f613b3a6087f2e",
+      "host_first": 1794948582.752,
+      "host_last": 1794948597.933,
+      "host_first_local": "2026-11-17T17:49:42.752000-03:00",
+      "host_last_local": "2026-11-17T17:49:57.933000-03:00",
+      "counts": {
+        "matter_resultado": 2,
+        "compilacao_boot": 1,
+        "compilacao_app": 1,
+        "elf_hash_parcial": 1,
+        "erro_console": 1,
+        "servidor_commissioning_concluido": 1
+      }
+    },
+    {
+      "source": "L3",
+      "filename": "logs-comissionamento2-esp-led-onoff-completo-total.txt",
+      "bytes": 145084,
+      "lines": 1702,
+      "sha256": "7ccac2248711ee89cbc3272b7fdc7d9c2dd5fb6f08c8e63798d53047496af1e6",
+      "host_first": 1794953010.217,
+      "host_last": 1794953374.797,
+      "host_first_local": "2026-11-17T19:03:30.217000-03:00",
+      "host_last_local": "2026-11-17T19:09:34.797000-03:00",
+      "counts": {
+        "compilacao_boot": 1,
+        "compilacao_app": 2,
+        "elf_hash_parcial": 2,
+        "erro_console": 2,
+        "console_bound": 8,
+        "matter_resultado": 7,
+        "callback_sucesso": 7,
+        "acl_subject_gateway": 1,
+        "binding_lido": 1,
+        "binding_node": 1
+      }
+    },
+    {
+      "source": "L4",
+      "filename": "logs-controle-esp-matter-funcional.txt",
+      "bytes": 65002,
+      "lines": 646,
+      "sha256": "8f3df0557a741cb0676d412db2a1f7b569cc12023bbbae8c322cfc43a3537b5e",
+      "host_first": null,
+      "host_last": null,
+      "host_first_local": null,
+      "host_last_local": null,
+      "counts": {
+        "compilacao_boot": 1,
+        "compilacao_app": 1,
+        "elf_hash_parcial": 1,
+        "identidade_radio": 1,
+        "estado_radio": 1,
+        "erro_console": 1,
+        "console_rf": 7,
+        "rf_status": 1,
+        "rf_dispatch_integro": 19,
+        "matter_resultado": 46,
+        "callback_sucesso": 46,
+        "rf_press_integro": 13
+      }
+    }
+  ],
+  "functional": {
+    "exchanges": 46,
+    "origins": {
+      "console_rf_action": 6,
+      "nao_reconstruida": 27,
+      "press_rf_integro": 13
+    },
+    "statuses": {
+      "0x0": 46
+    },
+    "actual_retries": 7,
+    "exchanges_with_retries": 4,
+    "response_occurrences": 47
+  }
+}
